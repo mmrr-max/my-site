@@ -605,6 +605,16 @@ html{overflow-x:hidden}
 .dp .acts a.cp{display:inline-flex;align-items:center;text-decoration:none}
 @media(max-width:1120px){.gnav{display:none}.burger{display:grid}}
 </style>
+<style>
+/* スマホ修正2：メニューの文字の重なり・世界観ページの立ち絵の縦横比 */
+.menu a{flex-wrap:wrap;align-items:baseline;column-gap:14px;row-gap:0}
+.menu a b{font-size:clamp(30px,8.4vw,58px);line-height:1.1}
+.menu a small{white-space:nowrap;font-size:14px}
+.wk .fs a{flex:1 1 0;min-width:0;max-width:44%;margin:0 -3%;display:flex;align-items:flex-end;justify-content:center}
+.wk .fs .fg{width:100%;height:100%;object-fit:contain;object-position:bottom}
+.wb .fs .fg{flex:0 1 auto;min-width:0;object-fit:contain;object-position:bottom}
+@media(max-width:600px){.wk .fs a{flex:0 0 46%;max-width:none;margin:0 -8%}.wk .fs a:nth-child(2){z-index:2}}
+</style>
 <main id="app"></main>
 <div class="lb" id="lb" role="dialog" aria-modal="true"></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
