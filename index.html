@@ -549,6 +549,7 @@ html{overflow-x:hidden}
 </style>
 <div id="bgfx" aria-hidden="true"></div>
 <div id="wipe" aria-hidden="true"></div>
+<div id="cur" aria-hidden="true"></div>
 <button id="totop" aria-label="ページの一番上へ"><i></i><span>TOP</span></button>
 <style>
 /* 背景の動き：揺らぐ光のにじみ・漂う光の粒・タップではじけるエフェクト */
@@ -745,6 +746,30 @@ html.ura.ushi{--accent:#ff4a68!important;--acc2:#8a0016!important;--bg:#05030a!i
 @keyframes uraf{0%{opacity:1}20%{opacity:.2}35%{opacity:1}55%{opacity:.6}100%{opacity:0}}
 @keyframes urab{0%{transform:scale(1.3) skewX(-12deg);opacity:0}25%{transform:scale(1) skewX(8deg);opacity:1}45%{transform:translateX(-10px)}60%{transform:translateX(8px) skewX(-4deg)}100%{transform:none;opacity:0}}
 @keyframes uras{0%{transform:translateX(-30%)}50%{transform:translateX(20%)}100%{transform:translateX(-10%);opacity:0}}
+</style>
+<style>
+/* ノイズ（フィルムの粒）・走査線・グリッチ */
+#grain{position:fixed;inset:-50%;z-index:16;pointer-events:none;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27220%27%20height%3D%27220%27%3E%3Cfilter%20id%3D%27n%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%27.85%27%20numOctaves%3D%272%27%20stitchTiles%3D%27stitch%27/%3E%3CfeColorMatrix%20values%3D%270%200%200%200%201%20%200%200%200%200%201%20%200%200%200%200%201%20%200%200%200%201.1%200%27/%3E%3C/filter%3E%3Crect%20width%3D%27100%25%27%20height%3D%27100%25%27%20filter%3D%27url%28%23n%29%27/%3E%3C/svg%3E") 0 0/220px 220px;opacity:.07;mix-blend-mode:overlay;animation:grain .9s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}17%{transform:translate(-6%,4%)}33%{transform:translate(5%,-7%)}50%{transform:translate(-3%,8%)}67%{transform:translate(7%,2%)}83%{transform:translate(-8%,-3%)}100%{transform:translate(2%,6%)}}
+#scan{position:fixed;inset:0;z-index:16;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.16) 0 1px,transparent 1px 3px);opacity:.35;mix-blend-mode:multiply}
+html.ura #grain{opacity:.12}html.ushi #grain{opacity:.1}
+.glt{animation:glt .38s steps(2,end)}
+@keyframes glt{0%{text-shadow:3px 0 rgba(0,255,255,.7),-3px 0 rgba(255,0,80,.7);transform:translate(-2px,1px);clip-path:inset(10% 0 55% 0)}
+25%{text-shadow:-4px 0 rgba(0,255,255,.7),4px 0 rgba(255,0,80,.7);transform:translate(3px,-1px);clip-path:inset(60% 0 8% 0)}
+50%{text-shadow:2px 0 rgba(0,255,255,.6),-2px 0 rgba(255,0,80,.6);transform:translate(-1px,0);clip-path:inset(30% 0 30% 0)}
+75%{text-shadow:-1px 0 rgba(0,255,255,.5),1px 0 rgba(255,0,80,.5);transform:none;clip-path:inset(0 0 0 0)}100%{text-shadow:none;transform:none;clip-path:none}}
+.glti{animation:glti .42s steps(2,end)}
+@keyframes glti{0%{clip-path:inset(12% 0 60% 0);translate:-8px 0;filter:hue-rotate(60deg) saturate(2)}30%{clip-path:inset(55% 0 20% 0);translate:10px 0;filter:hue-rotate(-40deg)}60%{clip-path:inset(0 0 0 0);translate:-3px 0;filter:none}100%{clip-path:none;translate:0 0}}
+/* ページ切り替え：グリッチ */
+.glo{position:fixed;inset:0;z-index:50;pointer-events:none;overflow:hidden}
+.glo i{position:absolute;left:-10%;right:-10%;top:var(--y);height:var(--h);background:var(--c);mix-blend-mode:screen;animation:glo .46s steps(3,end) var(--d) both}
+@keyframes glo{0%{transform:translateX(var(--x));opacity:1}50%{transform:translateX(calc(var(--x) * -1));opacity:.8}100%{transform:none;opacity:0}}
+.glo b{position:absolute;inset:0;background:var(--bg);animation:glob .32s steps(2,end) both}
+@keyframes glob{0%{opacity:.85}50%{opacity:.4}100%{opacity:0}}
+/* ページ切り替え：レースのカーテン */
+#cur{position:fixed;z-index:50;left:0;right:0;top:0;height:110vh;pointer-events:none;transform:translateY(-112%);background:linear-gradient(var(--acc2),color-mix(in srgb,var(--acc2) 70%,#000))}
+#cur::after{content:"";position:absolute;left:0;right:0;bottom:-22px;height:22px;background:radial-gradient(circle at 50% 0,color-mix(in srgb,var(--acc2) 70%,#000) 11px,transparent 11.5px) 0 0/24px 22px repeat-x}
+#cur::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.06) 0 2px,transparent 2px 26px)}
 </style>
 <main id="app"></main>
 <div class="lb" id="lb" role="dialog" aria-modal="true"></div>
@@ -1142,7 +1167,7 @@ function route(keep) {
   document.querySelectorAll('[data-nav]').forEach(a => a.classList.toggle('on', a.dataset.nav === nav));
   document.title = title ? `${title} | ${SITE.en || SITE.title}` : (SITE.en || SITE.title);
   if (nav === 'relations') drawRel();
-  if (!keep) { window.scrollTo({top: 0, behavior: 'instant'}); if (!calm) { app.animate([{opacity: 0}, {opacity: 0, offset: .35}, {opacity: 1}], {duration: 700}); if (routed) $('#wipe').animate([{transform: 'translateX(calc(-100% - 400px)) skewX(-14deg)'}, {transform: 'translateX(calc(100vw + 400px)) skewX(-14deg)'}], {duration: 750, easing: 'cubic-bezier(.6,0,.3,1)'}); } }
+  if (!keep) { window.scrollTo({top: 0, behavior: 'instant'}); if (!calm) pageFx(routed ? ((SITE.fx && SITE.fx.transition) || 'glitch') : 'fade', app); }
   routed = true;
   onScroll();
 }
@@ -1203,6 +1228,40 @@ document.addEventListener('dragstart', e => { if (e.target.tagName === 'IMG') e.
 document.addEventListener('error', e => { const el = e.target; if (el.tagName !== 'IMG' || !el.dataset.c) return; const c = C(el.dataset.c); if (c) el.outerHTML = fig({...c, image: '', icon: ''}, el.dataset.face === '1'); }, true);
 addEventListener('hashchange', () => route());
 
+
+/* ページ切り替えの演出（SITE.fx.transition で選べる：glitch / ribbon / curtain / fade） */
+function pageFx(t, app) {
+  if (t === 'ribbon') { app.animate([{opacity: 0}, {opacity: 0, offset: .35}, {opacity: 1}], {duration: 700}); $('#wipe').animate([{transform: 'translateX(calc(-100% - 400px)) skewX(-14deg)'}, {transform: 'translateX(calc(100vw + 400px)) skewX(-14deg)'}], {duration: 750, easing: 'cubic-bezier(.6,0,.3,1)'}); return; }
+  if (t === 'curtain') { app.animate([{opacity: 0}, {opacity: 0, offset: .5}, {opacity: 1}], {duration: 900}); $('#cur').animate([{transform: 'translateY(-112%)'}, {transform: 'translateY(0)', offset: .45}, {transform: 'translateY(0)', offset: .55}, {transform: 'translateY(-112%)'}], {duration: 900, easing: 'cubic-bezier(.7,0,.3,1)'}); return; }
+  if (t === 'glitch') {
+    const g = document.createElement('div'); g.className = 'glo'; g.setAttribute('aria-hidden', 'true');
+    const cs = getComputedStyle(document.documentElement), cols = [cs.getPropertyValue('--accent').trim(), cs.getPropertyValue('--acc2').trim(), 'rgba(0,255,255,.55)', 'rgba(255,255,255,.5)'];
+    g.innerHTML = '<b></b>' + Array.from({length: 9}, (_, i) => `<i style="--y:${(Math.random() * 96).toFixed(1)}%;--h:${(2 + Math.random() * 14).toFixed(0)}px;--x:${(Math.random() * 30 - 15).toFixed(0)}%;--d:${(Math.random() * .12).toFixed(2)}s;--c:${cols[i % cols.length]}"></i>`).join('');
+    document.body.appendChild(g); setTimeout(() => g.remove(), 650);
+    app.animate([{opacity: 0, transform: 'translateX(-10px)', clipPath: 'inset(42% 0 40% 0)'}, {opacity: 1, transform: 'translateX(8px)', clipPath: 'inset(8% 0 62% 0)', offset: .2}, {transform: 'translateX(-5px)', clipPath: 'inset(58% 0 6% 0)', offset: .4}, {transform: 'translateX(2px)', clipPath: 'inset(0 0 0 0)', offset: .6}, {opacity: 1, transform: 'none', clipPath: 'inset(0 0 0 0)'}], {duration: 460, easing: 'linear'});
+    return;
+  }
+  app.animate([{opacity: 0}, {opacity: 1}], {duration: 450});
+}
+/* 雰囲気：ノイズ・走査線・ときどき走るグリッチ（SITE.fx.noise / SITE.fx.glitch で切り替え） */
+(() => {
+  if (calm) return; const FX = SITE.fx || {};
+  if (FX.noise !== false) { const n = document.createElement('div'); n.id = 'grain'; n.setAttribute('aria-hidden', 'true'); document.body.appendChild(n);
+    if (FX.scanlines) { const sc = document.createElement('div'); sc.id = 'scan'; sc.setAttribute('aria-hidden', 'true'); document.body.appendChild(sc); } }
+  if (FX.glitch === false) return;
+  const inView = el => { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight && r.width > 0; };
+  const tick = () => {
+    if (!document.hidden) {
+      const img = Math.random() < .35;
+      const L = [...document.querySelectorAll(img ? '.kvf .fg, .vis .fg, .today .tv .fg, .wk .fs .fg' : '.sh .e, .logo b, .kvt h1, .info h1, .wk h1, .today h3')].filter(inView);
+      const el = L[Math.floor(Math.random() * L.length)];
+      if (el) { const c = img ? 'glti' : 'glt'; el.classList.remove(c); void el.offsetWidth; el.classList.add(c); setTimeout(() => el.classList.remove(c), 450); }
+    }
+    const ura = document.documentElement.classList.contains('ura');
+    setTimeout(tick, (ura ? 900 : 2600) + Math.random() * (ura ? 1200 : 3400));
+  };
+  setTimeout(tick, 2500);
+})();
 /* ===== 隠し要素 ===== */
 const ROOT = document.documentElement;
 const setMode = (cls, on) => { ROOT.classList.toggle(cls, on); dispatchEvent(new Event('oc-theme')); };
