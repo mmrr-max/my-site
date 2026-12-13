@@ -10,7 +10,7 @@ const SITE = {
   en: "OC ARCHIVE",
   sub: "うちの子 総合アーカイブ",
   author: "み",
-  intro: "改札で待つ恋人たち、修道院の天使、白と黒の遊撃隊、霧の町の探偵と怪盗。ばらばらの世界に生きるうちの子たちを、ひとつにまとめました。",
+  intro: "ばらばらの世界に生きるうちの子たちを、ひとつにまとめました。",
   // キャラごとのネガティブプロンプトが空のときに使う、共通のネガティブプロンプト
   negative: "lowres, worst quality, low quality, bad anatomy, bad hands, extra fingers, missing fingers, blurry, jpeg artifacts, watermark, signature, text"
 };
