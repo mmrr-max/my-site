@@ -1046,7 +1046,7 @@ html.ushi .todm{display:none}
 .clr .more{color:#e8c66a;border-color:#e8c66a}
 .clr .more:hover,.er-fin .more:hover{color:#120c11!important;background:#e8c66a!important}
 /* 金のしるし（全解除した人だけが使える） */
-html.gold:not(.ura):not(.ushi){--accent:#e8c66a!important;--acc2:#8a6a1e!important;--line:#4a3a1c!important}
+html.gold:not(.ura):not(.ushi){color-scheme:light!important;--bg:#fbf6ea!important;--ink:#3b2c18!important;--sub:#8c7652!important;--card:#fffdf7!important;--line:#e7d6ac!important;--accent:#b8862a!important;--acc2:#c99a3a!important;--acc3:#7a5a1c!important;--en:"Cinzel Decorative"!important}
 html.gold .logo b{text-shadow:0 0 14px rgba(232,198,106,.55)}
 html.gold .logo::after{content:"";position:absolute;left:-2px;top:-12px;width:20px;height:12px;background:#e8c66a;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2020%2012%27%3E%3Cpath%20d%3D%27M0%2012L2%202l5%205%203-7%203%207%205-5%202%2010z%27/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2020%2012%27%3E%3Cpath%20d%3D%27M0%2012L2%202l5%205%203-7%203%207%205-5%202%2010z%27/%3E%3C/svg%3E") center/contain no-repeat;rotate:-18deg}
 html.gold .logo{position:relative}
@@ -1064,6 +1064,33 @@ html.gold .logo{position:relative}
 .dbc em{font-style:normal;color:var(--accent);font-size:11px}
 html.dbgfrag .frag{opacity:1!important;animation:none;outline:2px dashed var(--accent);outline-offset:2px}
 code{font-family:ui-monospace,monospace;background:var(--card);padding:1px 5px;border:1px solid var(--line)}
+</style>
+<style>
+/* ===== 金のしるし：白と金の「天上」モード ===== */
+html.gold:not(.ura):not(.ushi) body{background-color:#fbf6ea;background-image:radial-gradient(ellipse at 50% -10%,rgba(255,236,180,.9),transparent 60%),url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2780%27%20height%3D%2780%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23c99a3a%27%20stroke-opacity%3D%27.16%27%3E%3Cpath%20d%3D%27M40%208c6%2014%2018%2026%2032%2032-14%206-26%2018-32%2032-6-14-18-26-32-32%2014-6%2026-18%2032-32z%27/%3E%3Ccircle%20cx%3D%2740%27%20cy%3D%2740%27%20r%3D%273%27/%3E%3C/g%3E%3C/svg%3E");background-size:100% 900px,80px 80px;background-repeat:no-repeat,repeat}
+html.gold:not(.ura):not(.ushi) .kv{background:radial-gradient(ellipse at 70% 40%,rgba(255,226,150,.85),transparent 55%),conic-gradient(from 0deg at 70% 42%,rgba(201,154,58,.18) 0 4deg,transparent 4deg 18deg,rgba(201,154,58,.14) 18deg 22deg,transparent 22deg 40deg,rgba(201,154,58,.18) 40deg 44deg,transparent 44deg 60deg,rgba(201,154,58,.14) 60deg 64deg,transparent 64deg 90deg,rgba(201,154,58,.18) 90deg 94deg,transparent 94deg 120deg,rgba(201,154,58,.14) 120deg 124deg,transparent 124deg 150deg,rgba(201,154,58,.18) 150deg 154deg,transparent 154deg 180deg,rgba(201,154,58,.14) 180deg 184deg,transparent 184deg 210deg,rgba(201,154,58,.18) 210deg 214deg,transparent 214deg 240deg,rgba(201,154,58,.14) 240deg 244deg,transparent 244deg 270deg,rgba(201,154,58,.18) 270deg 274deg,transparent 274deg 300deg,rgba(201,154,58,.14) 300deg 304deg,transparent 304deg 330deg,rgba(201,154,58,.18) 330deg 334deg,transparent 334deg),linear-gradient(180deg,#fffaf0,#f5ead0)!important;color:var(--ink)}
+html.gold:not(.ura):not(.ushi) .kv .ring{opacity:.7;filter:sepia(1) saturate(2.2) hue-rotate(-10deg) brightness(.85)}
+html.gold:not(.ura):not(.ushi) .kv .fade{background:linear-gradient(transparent,#fbf6ea)!important}
+html.gold:not(.ura):not(.ushi) .kvt h1{color:#3b2c18!important;text-shadow:0 0 24px rgba(255,220,140,.9),2px 2px 0 #e2c27a!important}
+html.gold:not(.ura):not(.ushi) .vis .fg,html.gold:not(.ura):not(.ushi) .kvf .fg{filter:drop-shadow(0 18px 30px rgba(140,100,30,.3))}
+html.gold:not(.ura):not(.ushi) .sh .e{color:#3b2c18;text-shadow:0 0 18px rgba(255,214,120,.8),1px 1px 0 #e7cf96}
+html.gold:not(.ura):not(.ushi) .sh .j{background:linear-gradient(100deg,#a87824,#e2bd62 50%,#a87824);color:#fffaf0;text-shadow:0 1px 0 rgba(90,60,10,.4)}
+html.gold:not(.ura):not(.ushi) .hd.solid{background:rgba(251,246,234,.9)!important}
+html.gold:not(.ura):not(.ushi) .ft{background:linear-gradient(180deg,#f3e7c8,#ead8a8)!important;color:#3b2c18}
+html.gold:not(.ura):not(.ushi) .ft::before{background:#f3e7c8!important}
+html.gold:not(.ura):not(.ushi) .todm{color:#7a5a1c;text-shadow:0 0 10px rgba(255,250,235,.9)}
+html.gold:not(.ura):not(.ushi) .menu{background:radial-gradient(ellipse at 50% 0%,rgba(255,226,150,.7),transparent 60%),#fbf6ea!important;color:var(--ink)}
+html.gold:not(.ura):not(.ushi) .more{color:#9a6e1e;border-color:#b8862a}
+html.gold:not(.ura):not(.ushi) .more:hover{background:#b8862a;color:#fffaf0}
+html.gold:not(.ura):not(.ushi) .card,html.gold:not(.ura):not(.ushi) .cc,html.gold:not(.ura):not(.ushi) .today,html.gold:not(.ura):not(.ushi) .sdc,html.gold:not(.ura):not(.ushi) .ac,html.gold:not(.ura):not(.ushi) .news li,html.gold:not(.ura):not(.ushi) .voice .vb{box-shadow:0 10px 26px rgba(150,110,40,.14)!important}
+html.gold:not(.ura):not(.ushi) #embers{mix-blend-mode:multiply;opacity:.8}
+html.gold:not(.ura):not(.ushi) #season{filter:drop-shadow(0 0 1.5px rgba(150,110,40,.8))}
+html.gold:not(.ura):not(.ushi) #sky{opacity:0!important}
+html.gold:not(.ura):not(.ushi) #bgmb,html.gold:not(.ura):not(.ushi) #totop{background:rgba(255,252,242,.92);box-shadow:0 6px 18px rgba(150,110,40,.25)}
+html.gold:not(.ura):not(.ushi) .toast{background:#3b2c18;color:#fbf0d4}
+html.gold:not(.ura):not(.ushi) .achp{background:rgba(255,252,242,.96);color:var(--ink)}
+html.gold:not(.ura):not(.ushi) .gnav a b,html.gold:not(.ura):not(.ushi) .logo b{color:#8a6118}
+html.gold:not(.ura):not(.ushi) ::selection{background:#e2bd62;color:#fff}
 </style>
 <main id="app"></main>
 <div class="lb" id="lb" role="dialog" aria-modal="true"></div>
@@ -1694,6 +1721,9 @@ const TRACKS = {
     mel: [72, 0, 71, 0, 75, 0, 74, 0, 70, 0, 0, 69, 0, 0, 66, 0, 72, 0, 71, 0, 78, 0, 77, 0, 75, 0, 0, 0, 0, 0, 0, 0], melInst: 'box', melVol: .12},
   ushi: {name: '丑三つ時', spb: .6, chords: [[45, 52, 57, 60], [41, 48, 53, 57], [38, 45, 50, 53], [40, 47, 52, 56]], arp: [0, -1, 2, -1, 3, -1, 2, -1], arpInst: 'box', arpVol: .08,
     mel: [69, 0, 0, 0, 0, 0, 68, 0, 65, 0, 0, 0, 0, 0, 0, 0, 64, 0, 0, 0, 62, 0, 0, 0, 64, 0, 0, 0, 0, 0, 0, 0], melInst: 'box', melVol: .11},
+  gold: {name: '天上の調べ', spb: .26, chords: [[60, 67, 72, 76], [57, 64, 69, 72], [53, 60, 65, 69], [55, 62, 67, 71]], arp: [0, 1, 2, 3, 2, 3, 2, 1], arpInst: 'bell', arpVol: .045,
+    bass: {steps: [0], notes: [[48], [45], [41], [43]]}, hit: {steps: [0], inst: 'organ', vol: .02, len: 2},
+    mel: [84, 0, 0, 83, 84, 0, 88, 0, 86, 0, 0, 84, 83, 0, 81, 0, 81, 0, 0, 79, 81, 0, 84, 0, 83, 0, 0, 0, 0, 0, 0, 0], melInst: 'bell', melVol: .07},
   abyss: {name: '最深部', spb: .8, chords: [[36, 43, 51], [35, 42, 50], [36, 43, 51], [37, 44, 52]], hit: {steps: [0], inst: 'organ', vol: .045, len: 6.3},
     mel: [84, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 83, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], melInst: 'bell', melVol: .05},
 };
@@ -1701,23 +1731,23 @@ const BGM = {on: false, ctx: null, el: null, timer: null, step: 0, next: 0, out:
 function bgmWant() {
   if (BGM.force && TRACKS[BGM.force]) return BGM.force;
   const R = document.documentElement.classList, h = location.hash.slice(1) || 'home';
-  if (h === 'abyss') return 'abyss'; if (R.contains('ura')) return 'ura'; if (R.contains('ushi')) return 'ushi';
+  if (h === 'abyss') return 'abyss'; if (R.contains('ura')) return 'ura'; if (R.contains('ushi')) return 'ushi'; if (R.contains('gold')) return 'gold';
   let w = null; if (h.startsWith('c-')) w = W((C(h.slice(2)) || {}).world); else if (h.startsWith('w-')) w = W(h.slice(2));
   const k = w && (w.bgm || w.id); return TRACKS[k] ? k : 'main';
 }
 let noiseBuf = null;
 function bgmTone(t, midi, vol, len, inst, detune) {
-  const c = BGM.ctx, f = 440 * Math.pow(2, (midi - 69) / 12) * (detune ? 1 + (Math.random() - .5) * .012 : 1);
-  const env = (o, g, a, peak, dec, stopAt) => { g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(peak, t + a); g.gain.exponentialRampToValueAtTime(.0001, t + dec); o.connect(g); g.connect(BGM.out); o.start(t); o.stop(stopAt || t + dec + .05); };
+  const c = BGM.ctx, OUT = BGM.bus, f = 440 * Math.pow(2, (midi - 69) / 12) * (detune ? 1 + (Math.random() - .5) * .012 : 1);
+  const env = (o, g, a, peak, dec, stopAt) => { g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(peak, t + a); g.gain.exponentialRampToValueAtTime(.0001, t + dec); o.connect(g); g.connect(OUT); o.start(t); o.stop(stopAt || t + dec + .05); };
   if (inst === 'box' || inst === 'bell') {
     const parts = inst === 'box' ? [[1, 1], [2.01, .3], [3.98, .12]] : [[1, 1], [2.76, .4], [5.4, .2], [8.93, .08]];
     parts.forEach(([m, a]) => { const o = c.createOscillator(), g = c.createGain(); o.type = 'sine'; o.frequency.value = f * m; env(o, g, .005, vol * a, t + (inst === 'bell' ? len * 1.4 : len) / m); });
   } else if (inst === 'pluck' || inst === 'bass') {
     const o = c.createOscillator(), lp = c.createBiquadFilter(), g = c.createGain(); o.type = 'triangle'; o.frequency.value = f; lp.type = 'lowpass';
     lp.frequency.setValueAtTime(inst === 'bass' ? 700 : 3200, t); lp.frequency.exponentialRampToValueAtTime(inst === 'bass' ? 200 : 600, t + .3); o.connect(lp);
-    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .004); g.gain.exponentialRampToValueAtTime(.0001, t + (inst === 'bass' ? .45 : .35)); lp.connect(g); g.connect(BGM.out); o.start(t); o.stop(t + .5);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .004); g.gain.exponentialRampToValueAtTime(.0001, t + (inst === 'bass' ? .45 : .35)); lp.connect(g); g.connect(OUT); o.start(t); o.stop(t + .5);
   } else if (inst === 'organ') {
-    const g = c.createGain(), lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1800; g.connect(lp); lp.connect(BGM.out);
+    const g = c.createGain(), lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1800; g.connect(lp); lp.connect(OUT);
     g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .08); g.gain.setValueAtTime(vol, t + len); g.gain.exponentialRampToValueAtTime(.0001, t + len + .5);
     [[1, 'sine', 1], [2, 'sine', .5], [1, 'square', .12], [4, 'sine', .15]].forEach(([m, ty, a]) => { const o = c.createOscillator(), og = c.createGain(); o.type = ty; o.frequency.value = f * m; og.gain.value = a; o.connect(og); og.connect(g); o.start(t); o.stop(t + len + .6); });
   } else if (inst === 'epiano') {
@@ -1725,12 +1755,11 @@ function bgmTone(t, midi, vol, len, inst, detune) {
   }
 }
 function bgmDrum(t, soft) {
-  const c = BGM.ctx; if (!noiseBuf) { noiseBuf = c.createBuffer(1, c.sampleRate * .3, c.sampleRate); const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }
+  const c = BGM.ctx, OUT = BGM.bus; if (!noiseBuf) { noiseBuf = c.createBuffer(1, c.sampleRate * .3, c.sampleRate); const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }
   const s = c.createBufferSource(), hp = c.createBiquadFilter(), g = c.createGain(); s.buffer = noiseBuf; hp.type = 'highpass'; hp.frequency.value = soft ? 5000 : 1800;
-  g.gain.setValueAtTime(soft ? .025 : .05, t); g.gain.exponentialRampToValueAtTime(.0001, t + (soft ? .08 : .14)); s.connect(hp); hp.connect(g); g.connect(BGM.out); s.start(t); s.stop(t + .2);
+  g.gain.setValueAtTime(soft ? .025 : .05, t); g.gain.exponentialRampToValueAtTime(.0001, t + (soft ? .08 : .14)); s.connect(hp); hp.connect(g); g.connect(OUT); s.start(t); s.stop(t + .2);
 }
 function bgmSched() {
-  if (BGM.switching) return;
   const T = TRACKS[BGM.track] || TRACKS.main, c = BGM.ctx;
   while (BGM.next < c.currentTime + .4) {
     const s = BGM.step, pos = s % 8, bar = Math.floor(s / 8) % T.chords.length, ch = T.chords[bar], t = BGM.next + (T.swing && pos % 2 ? T.swing * T.spb : 0);
@@ -1742,11 +1771,17 @@ function bgmSched() {
     BGM.next += T.spb; BGM.step++;
   }
 }
+/* 曲ごとに音の通り道（bus）を分けて、切り替えるときは前の曲の残響ごと消す */
+function bgmNewBus() {
+  const c = BGM.ctx, old = BGM.bus, now = c.currentTime;
+  if (old) { old.gain.cancelScheduledValues(now); old.gain.setValueAtTime(old.gain.value, now); old.gain.linearRampToValueAtTime(0, now + .35); setTimeout(() => { try { old.disconnect(); } catch (e) {} }, 800); }
+  const g = c.createGain(); g.gain.setValueAtTime(0, now); g.gain.linearRampToValueAtTime(1, now + .4); g.connect(BGM.out); BGM.bus = g;
+  BGM.dl.delayTime.value = .33; BGM.fb.gain.cancelScheduledValues(now); BGM.fb.gain.setValueAtTime(0, now); BGM.fb.gain.setValueAtTime(.38, now + .5);
+}
 function bgmUpdate() {
   const want = bgmWant(); if (want === BGM.track) return;
-  if (!BGM.on || !BGM.ctx || SITE.bgm) { BGM.track = want; return; }
-  BGM.switching = true; const c = BGM.ctx; BGM.master.gain.setTargetAtTime(0, c.currentTime, .12);
-  setTimeout(() => { BGM.track = bgmWant(); BGM.step = 0; BGM.next = c.currentTime + .05; BGM.switching = false; if (BGM.on) { BGM.master.gain.setTargetAtTime(.55, c.currentTime, .15); toast('♪ ' + TRACKS[BGM.track].name); } }, 550);
+  BGM.track = want; if (!BGM.on || !BGM.ctx || SITE.bgm) return;
+  bgmNewBus(); BGM.step = 0; BGM.next = BGM.ctx.currentTime + .1; toast('♪ ' + TRACKS[BGM.track].name);
 }
 addEventListener('oc-theme', () => setTimeout(bgmUpdate, 50));
 function bgmToggle() {
@@ -1756,10 +1791,10 @@ function bgmToggle() {
     if (!BGM.ctx) { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) { toast('このブラウザでは音が出せません'); BGM.on = false; return; } BGM.ctx = new AC();
       const c = BGM.ctx, master = c.createGain(), dl = c.createDelay(), fb = c.createGain(), wet = c.createGain(), lp = c.createBiquadFilter();
       master.gain.value = .55; dl.delayTime.value = .33; fb.gain.value = .38; wet.gain.value = .35; lp.type = 'lowpass'; lp.frequency.value = 2600;
-      BGM.out = c.createGain(); BGM.out.connect(master); BGM.out.connect(dl); dl.connect(lp); lp.connect(fb); fb.connect(dl); lp.connect(wet); wet.connect(master); master.connect(c.destination); BGM.master = master; }
-    BGM.ctx.resume(); BGM.track = bgmWant(); BGM.step = 0; BGM.master.gain.cancelScheduledValues(BGM.ctx.currentTime); BGM.master.gain.setTargetAtTime(.55, BGM.ctx.currentTime, .05);
+      BGM.out = c.createGain(); BGM.dl = dl; BGM.fb = fb; BGM.out.connect(master); BGM.out.connect(dl); dl.connect(lp); lp.connect(fb); fb.connect(dl); lp.connect(wet); wet.connect(master); master.connect(c.destination); BGM.master = master; }
+    BGM.ctx.resume(); BGM.track = bgmWant(); BGM.step = 0; BGM.master.gain.cancelScheduledValues(BGM.ctx.currentTime); BGM.master.gain.setTargetAtTime(.55, BGM.ctx.currentTime, .05); bgmNewBus();
     BGM.next = BGM.ctx.currentTime + .08; clearInterval(BGM.timer); BGM.timer = setInterval(bgmSched, 100); bgmSched(); toast('♪ ' + TRACKS[BGM.track].name);
-  } else { clearInterval(BGM.timer); if (BGM.ctx) BGM.master.gain.setTargetAtTime(0, BGM.ctx.currentTime, .15); }
+  } else { clearInterval(BGM.timer); if (BGM.ctx) { const now = BGM.ctx.currentTime; BGM.master.gain.cancelScheduledValues(now); BGM.master.gain.setTargetAtTime(0, now, .15); if (BGM.bus) { const old = BGM.bus; BGM.bus = null; old.gain.setTargetAtTime(0, now, .1); setTimeout(() => { try { old.disconnect(); } catch (e) {} }, 800); } } }
   b.classList.toggle('on', BGM.on); b.setAttribute('aria-pressed', BGM.on); b.setAttribute('aria-label', BGM.on ? 'BGMを止める' : 'BGMを流す');
   if (BGM.on) ach('bgm');
 }
