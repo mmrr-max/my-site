@@ -558,17 +558,17 @@ const NEWS = [
 ];
 
 // ---------- 配布プロンプト ----------
-// 今まで配布したプロンプトをここに並べると、「PROMPT」ページに表示されます
-// title＝タイトル / cat＝分類（自由）/ date＝配布日 / desc＝説明 / tags＝タグ / prompt＝本文 / negative＝ネガティブ（省略可）
-// image＝見本画像（images フォルダ、省略可）/ url＝配布先のページ（省略可）/ added を書くと更新履歴に載ります
+// 配布しているページへのリンク集。「PROMPT」ページに並びます
+// title＝タイトル / url＝配布先のページ（PixAIなど）/ cat＝分類（自由）/ date＝配布日 / desc＝説明 / tags＝タグ
+// image＝見本画像（images フォルダ、省略可）/ added を書くと更新履歴に載ります
+// prompt / negative は書いた場合だけ「プロンプトを見る」として表示されます（基本は省略でOK）
 const PROMPTS = [
   {
-    title: "サンプル：アイコン用の構図",
-    cat: "構図", date: "2026.12.14",
-    desc: "これは見本です。消して、実際に配布したプロンプトに書き換えてください。",
-    tags: ["アイコン", "バストアップ"],
-    prompt: "1.3::icon, close-up portrait, head and shoulders, face centered in the frame, looking at viewer, plain soft background, enough space around the head for a circle crop::,",
-    negative: "1.2::full body, cowboy shot, lower body, legs, cropped head, head out of frame, multiple views, hands covering face::",
-    image: "", url: ""
+    title: "サンプル：配布プロンプトのタイトル",
+    url: "",
+    cat: "キャラ", date: "2026.12.14",
+    desc: "これは見本です。url に配布ページのアドレスを入れると「配布ページを開く」ボタンになります。",
+    tags: ["魔法少女"],
+    image: ""
   }
 ];

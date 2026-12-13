@@ -608,6 +608,11 @@ html{overflow-x:hidden}
 .dp .ptx{max-height:220px}
 .dp .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .dp .acts a.cp{display:inline-flex;align-items:center;text-decoration:none}
+.dp .imw{display:block;overflow:hidden}.dp .imw .im{transition:transform .5s}.dp .imw[href]:hover .im{transform:scale(1.04)}
+.dp h3 .tl{text-decoration:none}.dp h3 .tl:hover{color:var(--accent)}
+.dp .go{display:flex;align-items:center;gap:12px;margin-top:6px;padding:12px 16px;text-decoration:none;border:1px solid var(--accent);border-radius:2px;background:color-mix(in srgb,var(--accent) 8%,transparent);transition:background .2s,color .2s}
+.dp .go:hover{background:var(--accent);color:var(--bg)}.dp .go:hover small,.dp .go:hover em{color:var(--bg)}
+.dp .go b{display:block;font-size:15px}.dp .go small{display:block;font-size:12px;color:var(--sub)}.dp .go em{margin-left:auto;font-style:normal;font-size:20px;color:var(--accent)}
 @media(max-width:1120px){.gnav{display:none}.burger{display:grid}}
 </style>
 <style>
@@ -1027,17 +1032,19 @@ async function shareChar(c) {
 /* 配布プロンプト */
 const PL = () => typeof PROMPTS === 'undefined' ? [] : PROMPTS;
 let pf2 = 'all', pq = '';
+const host = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return ''; } };
 function dpCard(p, i) {
-  return `<article class="dp">${p.image ? `<img class="im" src="${esc(p.image)}" alt="${esc(p.title)}" loading="lazy">` : ''}<div class="bd2">
-    <h3>${esc(p.title)}</h3><div class="meta">${p.cat ? `<span class="ct">${esc(p.cat)}</span>` : ''}${p.date ? `<time>${esc(ymd(p.date) || p.date)}</time>` : ''}${(p.tags || []).map(t => `<span>#${esc(t)}</span>`).join('')}</div>
+  const u = p.url, ext = u ? ` href="${esc(u)}" target="_blank" rel="noopener"` : '';
+  return `<article class="dp">${p.image ? `<a class="imw"${ext}${u ? '' : ' tabindex="-1"'}><img class="im" src="${esc(p.image)}" alt="${esc(p.title)}" loading="lazy"></a>` : ''}<div class="bd2">
+    <h3>${u ? `<a${ext} class="tl">${esc(p.title)}</a>` : esc(p.title)}</h3><div class="meta">${p.cat ? `<span class="ct">${esc(p.cat)}</span>` : ''}${p.date ? `<time>${esc(ymd(p.date) || p.date)}</time>` : ''}${(p.tags || []).map(t => `<span>#${esc(t)}</span>`).join('')}</div>
     ${p.desc ? `<p>${esc(p.desc)}</p>` : ''}
-    <details${i === 0 ? '' : ''}><summary>プロンプトを見る</summary><p class="ptx">${esc(p.prompt || '')}</p>${p.negative ? `<small style="display:block;margin:10px 0 6px;color:var(--sub);font-size:13px">ネガティブ</small><p class="ptx">${esc(p.negative)}</p>` : ''}</details>
-    <div class="acts"><button class="cp" data-dcopy="${i}">プロンプトをコピー</button>${p.negative ? `<button class="cp sub" data-dneg="${i}">ネガティブをコピー</button>` : ''}${p.url ? `<a class="cp sub" href="${esc(p.url)}" target="_blank" rel="noopener">配布ページ</a>` : ''}</div>
+    ${u ? `<a class="go"${ext}><span><b>配布ページを開く</b><small>${esc(host(u))}</small></span><em>↗</em></a>` : '<p class="note">リンクはまだ設定されていません</p>'}
+    ${p.prompt ? `<details><summary>プロンプトを見る</summary><p class="ptx">${esc(p.prompt)}</p>${p.negative ? `<small style="display:block;margin:10px 0 6px;color:var(--sub);font-size:13px">ネガティブ</small><p class="ptx">${esc(p.negative)}</p>` : ''}<div class="acts"><button class="cp sub" data-dcopy="${i}">プロンプトをコピー</button>${p.negative ? `<button class="cp sub" data-dneg="${i}">ネガティブをコピー</button>` : ''}</div></details>` : ''}
   </div></article>`;
 }
 function dpList() {
   const q = pq.trim().toLowerCase();
-  const r = PL().map((p, i) => [p, i]).filter(([p]) => (pf2 === 'all' || p.cat === pf2) && (!q || [p.title, p.desc, p.cat, p.prompt, ...(p.tags || [])].join(' ').toLowerCase().includes(q)));
+  const r = PL().map((p, i) => [p, i]).filter(([p]) => (pf2 === 'all' || p.cat === pf2) && (!q || [p.title, p.desc, p.cat, p.prompt, p.url, ...(p.tags || [])].join(' ').toLowerCase().includes(q)));
   return r.length ? r.map(([p, i]) => dpCard(p, i)).join('') : '<p class="empty">見つかりませんでした</p>';
 }
 const promptsPage = () => { const cats = [...new Set(PL().map(p => p.cat).filter(Boolean))];
