@@ -89,6 +89,8 @@ const WORLDS = [
 // 画像がまだ images フォルダに無いキャラは、自動で仮のシルエットが表示されます
 // prompt は画像生成用のプロンプト。look＝容姿 / outfit＝服装/ negative＝ネガティブ（空なら上の SITE.negative を使う）
 //   look と outfit が両方空のキャラは、プロンプト欄自体が表示されません
+// colors はイメージカラー。["#カラーコード", "色の名前"] を並べる（省略するとカードの色だけ表示）
+// 誕生日はプロフィールに ["誕生日", "2月14日"] と書くと、誕生日カレンダーに載ります
 // variants は立ち絵の差分。[{ label: "ボタンの名前", image: "画像" }, ...] の形で、1つ目が最初に表示される
 // added は追加した日。書くと自動で更新履歴に載り、7日間「NEW」マークが付きます
 const CHARS = [
@@ -96,6 +98,7 @@ const CHARS = [
   {
     id: "riko", en: "RIKO NANASE", added: "2026.12.08", name: "七瀬 莉子", short: "莉子", kana: "ななせ りこ", world: "kaisatsu",
     role: "ツンデレ彼女", color: "#4f5f86", image: "images/riko.webp", icon: "images/riko_icon.webp",
+    colors: [["#3b4a6b", "紺"], ["#8b7468", "アッシュブラウン"], ["#1c1c22", "黒"], ["#e9e4dc", "白"]],
     prompt: { look: "1girl, solo, ash brown hair, medium hair, straight hair, inward curl, swept bangs, black hairclip, dark brown eyes, tsurime, silver earrings", outfit: "navy blue sweater, cable knit sweater, white collared shirt, collar peeking out, black pleated skirt, miniskirt, black pantyhose, black loafers, black shoulder bag, dog keychain", negative: "" },
     tags: ["口が悪い", "照れると耳から赤い", "甘いもの好き（と言わない）"],
     catch: "「別に、あんたのために早く来たわけじゃないから。……電車が、たまたま早かっただけ」",
@@ -105,6 +108,7 @@ const CHARS = [
   {
     id: "hinata", en: "HINATA INUKAI", added: "2026.12.08", name: "犬飼 陽太", short: "陽太", kana: "いぬかい ひなた", world: "kaisatsu",
     role: "犬系元気彼氏", color: "#c99f74", image: "images/hinata.webp", icon: "images/hinata_icon.webp",
+    colors: [["#cfa98a", "ミルクティー"], ["#f1e6cf", "クリーム"], ["#5b7aa6", "デニム"], ["#d8c6a8", "ベージュ"]],
     prompt: { look: "1boy, solo, light brown hair, fluffy hair, messy hair, medium hair, ahoge, light brown eyes, tareme, smile, fang", outfit: "cream hoodie, oversized hoodie, denim jacket, open jacket, layered clothes, beige pants, wide pants, white sneakers, black backpack, cat keychain", negative: "" },
     tags: ["全力", "しっぽが見える", "料理上手"],
     catch: "「莉子ちゃーん！おはよ！今日も会えてうれしい！」",
@@ -116,6 +120,7 @@ const CHARS = [
   {
     id: "marie", en: "MARIE", added: "2026.12.08", name: "マリー", short: "マリー", kana: "表は天使、裏は毒舌", world: "lumiere",
     role: "宿坊のメイド", color: "#e3a1b6", image: "images/marie.webp", icon: "images/marie_icon.webp",
+    colors: [["#f3b9cb", "淡いピンク"], ["#ffffff", "白"], ["#1d1a1f", "黒"]],
     variants: [{ label: "表の顔", image: "images/marie.webp" }, { label: "裏の顔", image: "images/marie_ura.webp" }],
     prompt: { look: "girl, young adult, 1.3::long hair reaching the waist, pale pink hair, fluffy wavy hair, low two side up, soft bangs::, 1.2::the side tails and the long hair falling freely over the shoulders::, 1.25::droopy eyes, rose pink eyes, glossy eyes with multiple highlights, long eyelashes::, 1.2::very thin simple line eyebrows::, round soft face, porcelain pale skin, light blush,", outfit: "1.2::small pink ribbons on the two side up, a small short white sister veil with frilled edges pinned at the back of the head behind the hair ties::, 1.15::a white rounded collar, a small silver cross pendant::, 1.3::a classical maid dress, a black dress with puffy short sleeves and an above-the-knee hem, white lace trim along the collar and sleeves, a layered petticoat with pink lace peeking out at the hem::, 1.25::a white frilled apron with a scalloped hem and a large pink bow at the chest, the corner of a deck of playing cards peeking out of the apron pocket, a small white prayer book hanging at the waist on a pink ribbon::, 1.2::white thigh-high socks with small pink ribbons at the top, black platform strap shoes::, 1.1::modest neat outfit::,", negative: "thick eyebrows, tsurime, long veil, full nun habit, veil covering the hair, twintails, ponytail, short hair, red eyes, long skirt, child, aged down" },
     tags: ["微笑みの天使", "寄付金を一円単位で計算", "カードのイカサマ"],
@@ -126,6 +131,7 @@ const CHARS = [
   {
     id: "misa", en: "MISA", added: "2026.12.08", name: "ミサ", short: "ミサ", kana: "表はお人形、裏は酒豪", world: "lumiere",
     role: "宿坊のメイド", color: "#8b7ea3", image: "images/misa.webp", icon: "images/misa_icon.webp",
+    colors: [["#1d1a1f", "黒"], ["#ffffff", "白"], ["#9b8fb0", "くすんだラベンダー"]],
     variants: [{ label: "表の顔", image: "images/misa.webp" }, { label: "裏の顔", image: "images/misa_ura.webp" }],
     prompt: { look: "1girl, solo, black hair, bob cut, blunt bangs, short hair, lavender eyes, half-closed eyes, expressionless", outfit: "long black nun veil, white trim, white high collar, black neck ribbon, black cross choker, black maid dress, long sleeves, ankle-length dress, white long apron, black lace gloves, black pantyhose, garter belt, black lace-up boots, ankle boots", negative: "" },
     tags: ["無口", "底なしの酒豪", "いつも半目"],
@@ -138,6 +144,7 @@ const CHARS = [
   {
     id: "lionel", en: "LIONEL", added: "2026.12.08", name: "ライオネル", short: "ライオネル", kana: "白獅子・大剣", world: "reversi",
     role: "白・隊長", color: "#d6d4cf", image: "images/lionel.webp", icon: "images/lionel_icon.webp",
+    colors: [["#f4f4f2", "白"], ["#1b1b1b", "黒"], ["#9a9a9a", "グレー"]],
     prompt: { look: "1boy, solo, white hair, voluminous hair, lion mane hair, shoulder-length hair, grey eyes, grin, tall", outfit: "white military coat, black trim, white cape, white fur collar, black aiguillette, huge sword, white greatsword, lion head crossguard, black blade edge, military uniform, insignia on left chest, black and white theme", negative: "lowres, worst quality, low quality, bad anatomy, bad hands, extra fingers, missing fingers, blurry, jpeg artifacts, watermark, signature, text, red, blue, green, yellow, pink, purple, orange, brown, gold, colorful, colored eyes" },
     tags: ["豪快", "部下は家族", "作戦無視の突撃"],
     catch: "「彩術が怖い？　大丈夫だ、俺たちには効かねえ！」",
@@ -147,6 +154,7 @@ const CHARS = [
   {
     id: "sable", en: "SABLE", added: "2026.12.08", name: "セーブル", short: "セーブル", kana: "黒豹・大鎌", world: "reversi",
     role: "黒・副隊長", color: "#3a3a3a", image: "images/sable.webp", icon: "images/sable_icon.webp",
+    colors: [["#1b1b1b", "黒"], ["#f4f4f2", "白"], ["#9a9a9a", "グレー"]],
     prompt: { look: "1girl, solo, black hair, long hair, straight hair, high ponytail, silver eyes, sharp eyes, expressionless", outfit: "black military uniform, tight-fitting uniform, white trim, long black waist sash, white aiguillette, huge scythe, black scythe, curved blade, white blade edge, military uniform, insignia on left chest, black and white theme", negative: "lowres, worst quality, low quality, bad anatomy, bad hands, extra fingers, missing fingers, blurry, jpeg artifacts, watermark, signature, text, red, blue, green, yellow, pink, purple, orange, brown, gold, colorful, colored eyes" },
     tags: ["冷静", "予備の作戦", "隊長としか呼ばない"],
     catch: "「隊長。……作戦は、先ほど説明しましたよね」",
@@ -156,6 +164,7 @@ const CHARS = [
   {
     id: "odette", en: "ODETTE", added: "2026.12.08", name: "オデット", short: "オデット", kana: "白鳥・騎槍", world: "reversi",
     role: "白・突撃兵", color: "#dcdad6", image: "images/odette.webp", icon: "images/odette_icon.webp",
+    colors: [["#f4f4f2", "白"], ["#1b1b1b", "黒"], ["#9a9a9a", "グレー"]],
     prompt: { look: "1girl, solo, white hair, hair bun, single hair bun, white feather hair ornament, grey eyes, serious", outfit: "white military jacket, black trim, white feather skirt, tutu, swan neck collar, white ballet boots, lance, white lance, conical lance, feather decoration, military uniform, insignia on left chest, black and white theme", negative: "lowres, worst quality, low quality, bad anatomy, bad hands, extra fingers, missing fingers, blurry, jpeg artifacts, watermark, signature, text, red, blue, green, yellow, pink, purple, orange, brown, gold, colorful, colored eyes" },
     tags: ["双子の姉", "一直線", "妹にだけ甘い"],
     catch: "「参ります。……一直線に」",
@@ -165,6 +174,7 @@ const CHARS = [
   {
     id: "odile", en: "ODILE", added: "2026.12.08", name: "オディール", short: "オディール", kana: "黒鳥・大弓", world: "reversi",
     role: "黒・弓兵", color: "#353535", image: "images/odile.webp", icon: "images/odile_icon.webp",
+    colors: [["#1b1b1b", "黒"], ["#f4f4f2", "白"], ["#9a9a9a", "グレー"]],
     prompt: { look: "1girl, solo, black hair, hair bun, single hair bun, loose strand of hair, sidelocks, black feather hair ornament, silver eyes, smirk", outfit: "black military jacket, white trim, black feather skirt, tutu, black ballet boots, huge bow (weapon), black bow, black swan wing design, black feather arrows, white bowstring, military uniform, insignia on left chest, black and white theme", negative: "lowres, worst quality, low quality, bad anatomy, bad hands, extra fingers, missing fingers, blurry, jpeg artifacts, watermark, signature, text, red, blue, green, yellow, pink, purple, orange, brown, gold, colorful, colored eyes" },
     tags: ["双子の妹", "いたずら好き", "一本も外さない"],
     catch: "「お姉さまが『参ります』なら、わたしは『帰ります』。ふふっ」",
@@ -174,6 +184,7 @@ const CHARS = [
   {
     id: "merino", en: "MERINO", added: "2026.12.08", name: "メリノ", short: "メリノ", kana: "白羊・大盾", world: "reversi",
     role: "白・守備兵", color: "#e0ddd6", image: "images/merino.webp", icon: "images/merino_icon.webp",
+    colors: [["#f4f4f2", "白"], ["#1b1b1b", "黒"], ["#9a9a9a", "グレー"]],
     prompt: { look: "1boy, solo, very tall, white hair, curly hair, fluffy hair, ram horn hair ornament, grey eyes, tareme, sleepy, gentle smile", outfit: "oversized white military uniform, fluffy white collar, black belt, black gloves, black combat boots, huge shield, white tower shield, ram head emblem, black iron rim, military uniform, insignia on left chest, black and white theme", negative: "lowres, worst quality, low quality, bad anatomy, bad hands, extra fingers, missing fingers, blurry, jpeg artifacts, watermark, signature, text, red, blue, green, yellow, pink, purple, orange, brown, gold, colorful, colored eyes" },
     tags: ["部隊でいちばん大きい", "ごはん係", "おっとり"],
     catch: "「だいじょうぶ。みんな、ぼくの後ろにいてね」",
@@ -183,6 +194,7 @@ const CHARS = [
   {
     id: "garm", en: "GARM", added: "2026.12.08", name: "ガルム", short: "ガルム", kana: "黒狼・大斧", world: "reversi",
     role: "黒・斬り込み兵", color: "#2f2f2f", image: "images/garm.webp", icon: "images/garm_icon.webp",
+    colors: [["#1b1b1b", "黒"], ["#f4f4f2", "白"], ["#9a9a9a", "グレー"]],
     prompt: { look: "1boy, solo, black hair, wolf cut, spiked hair, silver eyes, glaring, small fang", outfit: "black hooded uniform, wolf ear hood, fur-trimmed hood, torn sleeves, white fang necklace, black combat boots, huge axe, black battle axe, wolf head blade, white fangs, military uniform, insignia on left chest, black and white theme", negative: "lowres, worst quality, low quality, bad anatomy, bad hands, extra fingers, missing fingers, blurry, jpeg artifacts, watermark, signature, text, red, blue, green, yellow, pink, purple, orange, brown, gold, colorful, colored eyes" },
     tags: ["血の気が多い", "メリノにだけ素直", "野菜が嫌い"],
     catch: "「どけ。……メリノの前に立つやつは、全部たたき割る」",
@@ -192,6 +204,7 @@ const CHARS = [
   {
     id: "arpeggio", en: "ARPEGGIO", added: "2026.12.08", name: "アルペジオ", short: "アルペジオ", kana: "白鍵・ガトリング", world: "reversi",
     role: "白・制圧射撃兵", color: "#d9d7d2", image: "images/arpeggio.webp", icon: "images/arpeggio_icon.webp",
+    colors: [["#f4f4f2", "白"], ["#1b1b1b", "黒"], ["#9a9a9a", "グレー"]],
     prompt: { look: "1girl, solo, petite, white hair, short twintails, black hair ribbon, grey eyes, big round eyes, open mouth, smile", outfit: "white military jacket, black trim, piano keys pattern pleated skirt, piano keys necktie, white thighhighs, black platform boots, gatling gun, huge white gatling gun, piano keys ammo belt, military uniform, insignia on left chest, black and white theme", negative: "lowres, worst quality, low quality, bad anatomy, bad hands, extra fingers, missing fingers, blurry, jpeg artifacts, watermark, signature, text, red, blue, green, yellow, pink, purple, orange, brown, gold, colorful, colored eyes" },
     tags: ["部隊の最年少", "歌いながら撃つ", "おしゃべり"],
     catch: "「いっくよー！　ドレミファソラシドー！！」",
@@ -201,6 +214,7 @@ const CHARS = [
   {
     id: "flat", en: "FLAT", added: "2026.12.08", name: "フラット", short: "フラット", kana: "黒鍵・対物ライフル", world: "reversi",
     role: "黒・狙撃兵", color: "#333333", image: "images/flat.webp", icon: "images/flat_icon.webp",
+    colors: [["#1b1b1b", "黒"], ["#f4f4f2", "白"], ["#9a9a9a", "グレー"]],
     prompt: { look: "1boy, solo, black hair, low ponytail, long bangs, hair over one eye, silver eyes, half-closed eyes", outfit: "black long coat, military coat, piano keys pattern hem, white trim, black headphones around neck, black long boots, anti-materiel rifle, black sniper rifle, white metronome ornament, military uniform, insignia on left chest, black and white theme", negative: "lowres, worst quality, low quality, bad anatomy, bad hands, extra fingers, missing fingers, blurry, jpeg artifacts, watermark, signature, text, red, blue, green, yellow, pink, purple, orange, brown, gold, colorful, colored eyes" },
     tags: ["一発しか撃たない", "耳がいい", "片目に前髪"],
     catch: "「……一発でいい。余計な音は、いらない」",
@@ -210,6 +224,7 @@ const CHARS = [
   {
     id: "chizuru", en: "CHIZURU", added: "2026.12.08", name: "千鶴", short: "千鶴", kana: "白鶴・大太刀", world: "reversi",
     role: "白・剣士", color: "#dbd9d4", image: "images/chizuru.webp", icon: "images/chizuru_icon.webp",
+    colors: [["#f4f4f2", "白"], ["#1b1b1b", "黒"], ["#9a9a9a", "グレー"]],
     prompt: { look: "1girl, solo, white hair, very long hair, hime cut, small black hair ornament, grey eyes, sharp eyes, downcast eyes", outfit: "white kimono-style uniform, wide sleeves, black sleeve ends, black hakama skirt, pleated skirt, white tabi, black platform sandal boots, odachi, white sheath, black hilt wrap, military uniform, insignia on left chest, black and white theme", negative: "lowres, worst quality, low quality, bad anatomy, bad hands, extra fingers, missing fingers, blurry, jpeg artifacts, watermark, signature, text, red, blue, green, yellow, pink, purple, orange, brown, gold, colorful, colored eyes" },
     tags: ["凛としている", "刀を抜くと少し笑う", "怒らせてはいけない"],
     catch: "「参ります。……刃を抜いたら、戻りませんので」",
@@ -219,6 +234,7 @@ const CHARS = [
   {
     id: "yata", en: "YATA", added: "2026.12.08", name: "八咫", short: "八咫", kana: "鴉・金砕棒", world: "reversi",
     role: "黒・重撃兵", color: "#2c2c2c", image: "images/yata.webp", icon: "images/yata_icon.webp",
+    colors: [["#1b1b1b", "黒"], ["#f4f4f2", "白"], ["#9a9a9a", "グレー"]],
     prompt: { look: "1boy, solo, black hair, messy hair, medium hair, short ponytail, silver eyes, narrowed eyes, smile, crow mask on side of head, black beak half mask", outfit: "black kimono-style uniform, black feather shoulder pads, white sash, white trim, black one-tooth geta boots, kanabo, black spiked club, white spike tips, military uniform, insignia on left chest, black and white theme", negative: "lowres, worst quality, low quality, bad anatomy, bad hands, extra fingers, missing fingers, blurry, jpeg artifacts, watermark, signature, text, red, blue, green, yellow, pink, purple, orange, brown, gold, colorful, colored eyes" },
     tags: ["飄々", "お調子者", "千鶴さんとさん付け"],
     catch: "「まあまあ。金砕棒で殴れば、だいたい片付くって」",
@@ -230,6 +246,7 @@ const CHARS = [
   {
     id: "shion", en: "SHION KIRISHIMA", added: "2026.12.08", name: "霧島 シオン", short: "シオン", kana: "きりしま しおん", world: "muto",
     role: "探偵", color: "#6c7480", image: "images/shion.webp", icon: "images/shion_icon.webp",
+    colors: [["#7d838c", "灰色"], ["#1d1d22", "黒"]],
     prompt: { look: "1girl, solo, grey hair, bob cut, grey eyes, serious, expressionless", outfit: "detective, black inverness coat, grey vest, white shirt, black necktie, black gloves, holding magnifying glass, victorian clothes", negative: "" },
     tags: ["0勝41敗", "笑わない", "嘘を見抜く"],
     catch: "「今夜こそ捕まえます。……何ですか、そのバラは」",
@@ -239,6 +256,7 @@ const CHARS = [
   {
     id: "renard", en: "RENARD", added: "2026.12.08", name: "ルナール", short: "ルナール", kana: "怪盗", world: "muto",
     role: "怪盗", color: "#a8c1d8", image: "images/renard.webp", icon: "images/renard_icon.webp",
+    colors: [["#ffffff", "白"], ["#c9ced6", "銀"], ["#a9c8e6", "淡い青"]],
     prompt: { look: "1boy, solo, silver hair, medium hair, pale blue eyes, confident smile, white masquerade mask", outfit: "phantom thief, white tailcoat, white top hat, white cape, pale blue lining, silver crescent moon brooch, white gloves, holding white rose", negative: "" },
     tags: ["キザ", "白いバラ", "仮面を外さない"],
     catch: "「ごきげんよう、探偵さん。今夜も素敵なしかめ面だ」",
@@ -248,6 +266,7 @@ const CHARS = [
   {
     id: "reiji", en: "REIJI KUON", added: "2026.12.08", name: "久遠 レイジ", short: "レイジ", kana: "くおん れいじ", world: "muto",
     role: "探偵", color: "#b39d7c", image: "images/reiji.webp", icon: "images/reiji_icon.webp",
+    colors: [["#cdb895", "ベージュ"], ["#1d1d22", "黒"]],
     prompt: { look: "1boy, solo, light brown hair, messy hair, brown eyes, sleepy eyes, half-closed eyes, lollipop in mouth", outfit: "detective, beige trench coat, loose black necktie, white shirt, black pants, hands in pockets", negative: "" },
     tags: ["順位1位", "やる気がない天才", "いちご味の飴"],
     catch: "「だる……犯人？　そこの三番目の人。じゃ、帰って寝るわ」",
@@ -257,6 +276,7 @@ const CHARS = [
   {
     id: "crow", en: "CROW", added: "2026.12.08", name: "クロウ", short: "クロウ", kana: "怪盗", world: "muto",
     role: "怪盗（元助手）", color: "#ad2f3a", image: "images/crow.webp", icon: "images/crow_icon.webp",
+    colors: [["#1d1d22", "黒"], ["#b3242f", "赤"]],
     prompt: { look: "1boy, solo, black hair, short hair, red eyes, grin", outfit: "phantom thief, black hooded cape, red lining, black feathers, red scarf, black domino mask, black gloves, black boots", negative: "" },
     tags: ["0勝15敗の相手", "屋根から屋根へ", "今でも先輩呼び"],
     catch: "「先輩、今夜も待ち伏せ？　いい加減、俺のこと好きすぎじゃない？」",
@@ -266,6 +286,7 @@ const CHARS = [
   {
     id: "karen", en: "KAREN SHIRAYURI", added: "2026.12.08", name: "白百合 カレン", short: "カレン", kana: "しらゆり かれん", world: "muto",
     role: "探偵", color: "#c7a24d", image: "images/karen.webp", icon: "images/karen_icon.webp",
+    colors: [["#c9a24d", "金"], ["#24305e", "紺"], ["#c8a27a", "タン"]],
     prompt: { look: "1girl, solo, blonde hair, long hair, drill hair, blue eyes, confident smile, pointing at viewer", outfit: "detective, tan capelet, navy dress, deerstalker, white gloves, holding gold magnifying glass, victorian clothes", negative: "" },
     tags: ["お嬢さま", "推理はよく外す", "直感だけは当たる"],
     catch: "「犯人は、あなたですわ！　……え？　違いますの？」",
@@ -275,6 +296,7 @@ const CHARS = [
   {
     id: "tiara", en: "TIARA", added: "2026.12.08", name: "ティアラ", short: "ティアラ", kana: "昼は桜瀬ももか", world: "muto",
     role: "怪盗（ルナールの弟子）", color: "#e07ca4", image: "images/tiara.webp", icon: "images/tiara_icon.webp",
+    colors: [["#f08fb5", "ピンク"], ["#1d1d22", "黒"], ["#ffffff", "白"]],
     prompt: { look: "1girl, solo, petite, pink hair, twintails, pink eyes, smile, one eye closed", outfit: "phantom thief, mini top hat, black top hat, pink ribbon, white domino mask, black tailcoat, pink lining, frilled skirt, white gloves, holding playing card, ace of hearts", negative: "" },
     tags: ["昼は居眠り転校生", "ハートのエース", "嘘が下手"],
     catch: "「ごきげんよう、お嬢さま探偵さん！　今夜も、ティアラさまの勝ちだよ☆」",
@@ -284,6 +306,7 @@ const CHARS = [
   {
     id: "aoi", en: "AOI KAGAMI", added: "2026.12.08", name: "鏡見 アオイ", short: "アオイ", kana: "かがみ あおい", world: "muto",
     role: "探偵", color: "#3d6aa8", image: "images/aoi.webp", icon: "images/aoi_icon.webp",
+    colors: [["#3b6fc4", "青"], ["#24305e", "紺"], ["#ffffff", "白"]],
     prompt: { look: "1girl, solo, dark blue hair, short hair, blue eyes, monocle, monocle chain, expressionless", outfit: "detective, navy coat, white blouse, blue ribbon tie, navy skirt, holding notebook, black boots", negative: "" },
     tags: ["双子の姉", "手帳に全部記録", "片眼鏡"],
     catch: "「家に帰るまでが、勝負です。……夕飯は、あなたの好きなシチューですけど」",
@@ -293,6 +316,7 @@ const CHARS = [
   {
     id: "akane", en: "AKANE KAGAMI", added: "2026.12.08", name: "鏡見 アカネ", short: "アカネ", kana: "怪盗ミラージュ", world: "muto",
     role: "怪盗ミラージュ", color: "#cf4e3e", image: "images/akane.webp", icon: "images/akane_icon.webp",
+    colors: [["#c93a35", "赤"], ["#1d1d22", "黒"], ["#ffffff", "白"]],
     prompt: { look: "1boy, solo, dark blue hair, short hair, blue eyes, grin", outfit: "phantom thief, black cape, red lining, white shirt, red vest, black domino mask, black gloves, black boots", negative: "" },
     tags: ["双子の弟", "変装の名人", "鏡文字の予告状"],
     catch: "「姉ちゃん、今日のわたし、ちゃんと姉ちゃんに見えてた？」",
@@ -303,6 +327,7 @@ const CHARS = [
   {
     id: "kurumi", en: "KURUMI", added: "2026.12.13", name: "くるみ", short: "くるみ", kana: "くるみ", world: "other",
     role: "魔法少女", color: "#f4a7c3", image: "images/kurumi.webp", icon: "images/kurumi_icon.webp",
+    colors: [["#f7b2cc", "ベビーピンク"], ["#ffffff", "白"], ["#e7cf9c", "シャンパンゴールド"], ["#1a1a1a", "黒"]],
     prompt: { look: "girl, 1.3::slender petite body, soft round face, fair pale skin::,\n1.3::long high twintails reaching the thighs, soft bouncy loose curls along the whole length, straight blunt bangs, champagne gold hair with a glossy sheen, thin pink and white satin ribbons braided through the twintails with small bows at the tips::,\n1.25::a large oversized baby pink satin ribbon bow on each side of the head at the base of the twintails, long ribbon tails flowing over the curls::,\n1.3::large round glossy black eyes, bright yellow five-pointed star-shaped pupils, a sweet innocent smile while the eyes stay fixed and unmoving, a faint dangerous gleam, a hidden motive behind the smile, a faint blush::,\n1.25::a pair of large white feathered angel wings with a faint pink tint at the tips, a small pink satin ribbon bow on the upper edge of each wing::,", outfit: "1.3::magical girl hime lolita with an angelic touch, a pink fitted bodice with a frilled white heart-shaped neckline, white satin ribbon lacing crisscrossing the front with a small black bow, puffed pink sleeves with white frills, a large baby pink chest bow with a small black star brooch::,\n1.25::a voluminous pink and white tiered skirt with scalloped lace and tiny black ribbon bows, a white lace petticoat, a wide white waist ribbon with a large back bow and a thin black ribbon around the knot, a short white cape with a baby pink lining, a fluffy white collar trim, a pink neck bow with a small gold star charm::,\n1.2::white frilled gloves, a pink satin ribbon loosely wound around the left forearm, white thighhighs with lace tops and small pink side bows, pink platform mary janes with thick white soles and white ribbon straps with small black bows::,\n1.15::pink and white palette, baby pink and black accents::,\n1.1::modest neat outfit::", negative: "1.15::round pupils, heart pupils, colored eyes, red eyes, blue eyes, half-closed eyes::, 1.15::short hair, low twintails, straight hair, dark hair, white hair::, 1.1::black wings, bat wings, demon wings::, 1.1::black dress, blue clothes::, 1.1::nude, cleavage, lewd, upskirt::, bad hands, extra digits, fused fingers" },
     tags: [],
     catch: "",
@@ -312,6 +337,7 @@ const CHARS = [
   {
     id: "choco", en: "CHOCO", added: "2026.12.13", name: "ちょこ", short: "ちょこ", kana: "ちょこ", world: "other",
     role: "魔法少女", color: "#9e1b32", image: "images/choco.webp", icon: "images/choco_icon.webp",
+    colors: [["#a3203a", "クリムゾン"], ["#1a1a1a", "黒"], ["#6e1730", "ワインレッド"], ["#ffffff", "白"]],
     prompt: { look: "girl, 1.3::slender petite body, soft round face, fair pale skin::,\n1.3::very long wine red hair reaching the thighs, deep burgundy with a gentle sheen, half-up hairstyle with the upper hair tied back, the lower hair falling loose in soft bouncy curls, thick heavy blunt bangs just above the eyes parted slightly at the center, thin black and white satin ribbons braided into the curls with small bows at the tips::,\n1.25::a large oversized black satin ribbon bow at the back of the head over the half-up knot, long ribbon tails flowing over the curls::,\n1.3::large sharp upturned eyes with heavy half-lidded eyelids, jitome, black irises, ring pupils, a bright white c-shaped arc with a small dot at one end in the center of each iris, spinner eyes::,\n1.25::a cold indifferent expression, closed lips with a faint bored curl at one corner, a small fang peeking out, the eyes fixed on the viewer, a faint dangerous gleam, a hidden jealous edge::,\n1.25::a pair of large black bat-like demon wings with a faint crimson tint along the membrane, a small white satin ribbon bow on the upper edge of each wing::,", outfit: "1.3::magical girl gothic princess, hime lolita and gothic lolita with a demonic touch, a crimson fitted bodice with a black frilled heart-shaped neckline, white satin ribbon lacing crisscrossing the front with a small red bow, puffed crimson sleeves with black frills and white lace cuffs, a large black chest bow with a small white star brooch::,\n1.25::a voluminous crimson and black tiered skirt with scalloped lace hems and tiny white ribbon bows, a black lace petticoat, a wide black waist ribbon with a large back bow and a thin white ribbon around the knot, a black hooded cape with a crimson lining, the hood down behind the neck, a fluffy black hood trim, a crimson neck bow with a small silver star charm::,\n1.2::black gloves with lace cuffs, a red satin ribbon loosely wound around the left forearm, black thighhighs with white lace tops and small crimson side ribbons, black platform mary janes with thick crimson soles and white ribbon straps::,\n1.15::crimson and black palette, white and red accents::,\n1.1::modest neat outfit::", negative: "1.2::round pupils, star-shaped pupils, heart pupils, highlights in eyes, wide open eyes, round eyes::, 1.15::short hair, twin tails, straight hair, black hair, pink hair, blonde hair::, 1.15::hair clipping through the hood, hair through clothes::, 1.1::white wings, feathered wings, angel wings, halo::, 1.1::smile, cheerful, open mouth::, 1.1::blue clothes, pink clothes::, 1.1::nude, cleavage, lewd, upskirt::, bad hands, extra digits, fused fingers" },
     tags: [],
     catch: "",
@@ -321,6 +347,7 @@ const CHARS = [
   {
     id: "marron", en: "MARRON", added: "2026.12.13", name: "まろん", short: "まろん", kana: "まろん", world: "other",
     role: "魔法少女", color: "#a8c6e6", image: "images/marron.webp", icon: "images/marron_icon.webp",
+    colors: [["#b9d4ee", "ペールブルー"], ["#ffffff", "白"], ["#7f93ad", "スモーキーブルー"], ["#d9bfa3", "ミルクティー"]],
     prompt: { look: "girl, 1.3::slender petite body, soft round face, fair pale skin, a faint blush::,\n1.3::very long milk tea hair reaching the thighs, soft warm beige brown with a gentle sheen, two side up with the upper hair gathered into two side tails, the lower hair falling loose with soft bouncy curls, thick heavy blunt bangs just above the eyes, a heart-shaped ahoge, thin pale blue and white satin ribbons braided through the side tails and curls with small bows at the tips::,\n1.25::a large oversized pale blue satin ribbon bow on each side of the head at the base of the side tails, long ribbon tails flowing over the curls::,\n1.3::large round glossy black eyes with heavy half-lidded eyelids, jitome, drowsy look, small pale blue heart-shaped pupils, a lazy stare with a small sweet smile at the corner of the lips, the eyes fixed on the viewer, a faint dangerous gleam::,\n1.25::a pair of large white feathered angel wings with a faint pale blue tint at the tips, a small smoky blue satin ribbon bow on the upper edge of each wing::,", outfit: "1.3::magical girl gothic princess, hime lolita and gothic lolita with an angelic touch, a pale blue fitted bodice with a frilled white heart-shaped neckline, black satin ribbon lacing crisscrossing the front with a small smoky blue bow, puffed pale blue sleeves with white frills and black lace cuffs, a large smoky blue chest bow with a small black star brooch::,\n1.25::a voluminous pale blue and white tiered skirt with scalloped black lace hems and tiny black ribbon bows, a white lace petticoat, a wide black waist ribbon with a large back bow and a thin white ribbon around the knot, a short white cape with a smoky blue lining, a fluffy white collar trim, a pale blue neck bow with a small silver star charm::,\n1.2::white frilled gloves, a pale blue satin ribbon loosely wound around the left forearm, white thighhighs with black lace tops and small smoky blue side bows, pale blue platform mary janes with thick black soles and white ribbon straps with small black bows::,\n1.15::pale blue and white palette, black and smoky blue accents::,\n1.1::modest neat outfit::", negative: "1.15::round pupils, star-shaped pupils, colored eyes, blue eyes, wide open eyes, energetic expression::, 1.15::short hair, twin tails, straight hair, dark hair, white hair, pink hair::, 1.1::black wings, bat wings, demon wings::, 1.1::pink clothes, red clothes::, 1.1::nude, cleavage, lewd, upskirt::, bad hands, extra digits, fused fingers" },
     tags: [],
     catch: "",
@@ -330,6 +357,7 @@ const CHARS = [
   {
     id: "muu", en: "MUU", added: "2026.12.13", name: "むう", short: "むう", kana: "むう", world: "other",
     role: "魔法少女", color: "#2f6b4f", image: "images/muu.webp", icon: "images/muu_icon.webp",
+    colors: [["#2e6a4a", "フォレストグリーン"], ["#1a1a1a", "黒"], ["#2ecf86", "エメラルド"], ["#ffffff", "白"]],
     prompt: { look: "girl, 1.3::slender petite body, soft round face, fair pale skin::,\n1.3::medium length deep green hair, dark blue-green with a gentle sheen, high twintails tied at the nape, soft bouncy curls along the twintails and loose ends, thin light blunt bangs cut just above the eyebrows, both eyes fully visible, thin black and white satin ribbons braided into the twintails with small bows at the tips::,\n1.25::a large oversized black satin ribbon bow on each side of the head at the base of the twintails, long ribbon tails flowing over the curls::,\n1.3::large round eyes with sharp upturned outer corners, tsurime, black irises, x-shaped pupils, a bold bright emerald green x mark in the center of each iris, symbol-shaped pupils::,\n1.25::a defiant confident smirk with one corner of the lips raised, a small fang peeking out, a competitive stubborn look, the eyes fixed on the viewer, a faint dangerous gleam, a hidden jealous edge::,\n1.25::a pair of large black bat-like demon wings with a faint emerald tint along the membrane, a small white satin ribbon bow on the upper edge of each wing::,", outfit: "1.3::magical girl gothic princess, hime lolita and gothic lolita with a demonic touch, a forest green fitted bodice with a black frilled heart-shaped neckline, white satin ribbon lacing crisscrossing the front with a small emerald bow, puffed forest green sleeves with black frills and white lace cuffs, a large black chest bow with a small white star brooch::,\n1.25::a voluminous forest green and black tiered skirt with scalloped lace hems and tiny white ribbon bows, a black lace petticoat, a wide black waist ribbon with a large back bow and a thin emerald ribbon around the knot, a black hooded cape with a forest green lining, the hood down behind the neck, a fluffy black hood trim, an emerald neck bow with a small silver star charm::,\n1.2::black gloves with lace cuffs, a white satin ribbon loosely wound around the left forearm, black thighhighs with white lace tops and small emerald side ribbons, black platform mary janes with thick forest green soles and white ribbon straps::,\n1.15::forest green and black palette, white and emerald accents::,\n1.1::modest neat outfit::", negative: "1.2::round pupils, star-shaped pupils, heart pupils, cross-shaped pupils, colored eyes, half-closed eyes::, 1.15::long hair, low twintails, straight hair, black hair, light green hair, blonde hair::, 1.15::hair clipping through the hood, hair through clothes::, 1.1::white wings, feathered wings, angel wings, halo::, 1.1::sweet smile, gentle expression::, 1.1::pink clothes, red clothes, blue clothes::, 1.1::nude, cleavage, lewd, upskirt::, bad hands, extra digits, fused fingers" },
     tags: [],
     catch: "",
@@ -339,6 +367,7 @@ const CHARS = [
   {
     id: "suzu", en: "SUZU", added: "2026.12.13", name: "すず", short: "すず", kana: "すず", world: "other",
     role: "魔法少女", color: "#eedb6a", image: "images/suzu.webp", icon: "images/suzu_icon.webp",
+    colors: [["#f2e57a", "レモンイエロー"], ["#ffffff", "白"], ["#e3cf9b", "シャンパンゴールド"], ["#c7bfb3", "グレージュ"]],
     prompt: { look: "girl, 1.3::slender petite body, soft round face, fair pale skin, a deep blush::,\n1.3::very long greige hair reaching the thighs, soft grayish beige with a gentle sheen, hair down, soft bouncy loose curls along the whole length, long bangs parted slightly at the center so both eyes stay visible, thin lemon yellow and white satin ribbons braided through the curls with small bows at the tips::,\n1.25::a large oversized lemon yellow satin ribbon bow on the right side of the head with long ribbon tails, a smaller white ribbon bow on the left side::,\n1.3::large round glossy black eyes with soft droopy outer corners, tareme, small pale yellow crescent moon shaped pupils, worried downturned eyebrows, troubled eyebrows, a shy timid expression with a small nervous smile, a faint dangerous gleam in the eyes, a hidden obsessive edge::,\n1.25::a pair of large white feathered angel wings with a faint lemon tint at the tips, a small champagne gold satin ribbon bow on the upper edge of each wing::,", outfit: "1.3::magical girl princess, hime lolita and classic lolita with an angelic touch, a lemon yellow fitted bodice with a frilled white heart-shaped neckline, black satin ribbon lacing crisscrossing the front with a small champagne gold bow, puffed lemon yellow sleeves with white frills and thin black lace cuffs, a large white chest bow with a small champagne gold star brooch::,\n1.25::a voluminous lemon yellow and white tiered skirt with scalloped white lace hems and tiny black ribbon bows, a white lace petticoat, a wide black waist ribbon with a large back bow and a thin champagne gold ribbon around the knot, a short white cape with a lemon yellow lining, a fluffy white collar trim, a lemon yellow neck bow with a small champagne gold star charm::,\n1.2::white frilled gloves, a lemon yellow satin ribbon loosely wound around the left forearm, white thighhighs with lace tops and small lemon yellow side bows, lemon yellow platform mary janes with thick white soles and white ribbon straps with small black bows::,\n1.15::lemon yellow and white palette, black and champagne gold accents::,\n1.1::modest neat outfit::", negative: "1.15::round pupils, star-shaped pupils, heart pupils, colored eyes, tsurime, half-closed eyes::, 1.15::short hair, twin tails, ponytail, straight hair, dark hair, blonde hair, white hair::, 1.1::confident smirk, cold expression::, 1.1::black wings, bat wings, demon wings::, 1.1::pink clothes, blue clothes::, 1.1::nude, cleavage, lewd, upskirt::, bad hands, extra digits, fused fingers" },
     tags: [],
     catch: "",
@@ -348,6 +377,7 @@ const CHARS = [
   {
     id: "koko", en: "KOKO", added: "2026.12.13", name: "ここ", short: "ここ", kana: "ここ", world: "other",
     role: "魔法少女", color: "#2a8c8c", image: "images/koko.webp", icon: "images/koko_icon.webp",
+    colors: [["#1f8a8a", "ティール"], ["#1a1a1a", "黒"], ["#4fd6dc", "アクア"], ["#bfd8cf", "ミントアッシュ"]],
     prompt: { look: "girl, 1.3::slender petite body, soft round face, fair pale skin::,\n1.3::semi-long mint ash hair reaching the shoulder blades, soft grayish pale mint green with a gentle sheen, high ponytail tied at the top of the back of the head with soft bouncy curls, swept side bangs combed to the right, both eyes fully visible, thin black and white satin ribbons braided into the ponytail with small bows at the tips::,\n1.25::a large oversized black satin ribbon bow at the base of the high ponytail, long ribbon tails flowing over the curls::,\n1.3::large round eyes with sharp upturned outer corners, sharp eyes, black irises, triangle pupils, a solid aqua blue upward-pointing triangle as the pupil of each eye, symbol-shaped pupils::,\n1.25::a teasing little devil smirk with one corner of the lips raised, a small fang peeking out, a sharp-tongued disdainful look, looking down along her nose at the viewer, a faint dangerous gleam, a hidden jealous edge::,\n1.25::a pair of large black bat-like demon wings with a faint aqua tint along the membrane, a small white satin ribbon bow on the upper edge of each wing::,", outfit: "1.3::magical girl gothic princess, hime lolita and gothic lolita with a demonic touch, a teal fitted bodice with a black frilled heart-shaped neckline, white satin ribbon lacing crisscrossing the front with a small aqua bow, puffed teal sleeves with black frills and white lace cuffs, a large black chest bow with a small white star brooch::,\n1.25::a voluminous teal and black tiered skirt with scalloped lace hems and tiny white ribbon bows, a black lace petticoat, a wide black waist ribbon with a large back bow and a thin aqua ribbon around the knot, a black hooded cape with a teal lining, the hood down behind the neck, a fluffy black hood trim, an aqua neck bow with a small silver star charm::,\n1.2::black gloves with lace cuffs, a white satin ribbon loosely wound around the left forearm, black thighhighs with white lace tops and small aqua side ribbons, black platform mary janes with thick teal soles and white ribbon straps::,\n1.15::teal and black palette, white and aqua accents::,\n1.1::modest neat outfit::", negative: "1.2::round pupils, star-shaped pupils, heart pupils, x-shaped pupils, colored eyes, half-closed eyes::, 1.15::long hair, twin tails, low ponytail, blunt bangs, dark green hair, black hair, blonde hair::, 1.15::hair clipping through the hood, ponytail through the hood, hair through clothes::, 1.1::white wings, feathered wings, angel wings, halo::, 1.1::shy expression, gentle smile::, 1.1::pink clothes, red clothes, forest green clothes::, 1.1::nude, cleavage, lewd, upskirt::, bad hands, extra digits, fused fingers" },
     tags: [],
     catch: "",
@@ -357,6 +387,7 @@ const CHARS = [
   {
     id: "uni", en: "UNI", added: "2026.12.13", name: "うに", short: "うに", kana: "うに", world: "other",
     role: "魔法少女", color: "#b6a3dc", image: "images/uni.webp", icon: "images/uni_icon.webp",
+    colors: [["#b9a6dc", "ラベンダー"], ["#ffffff", "白"], ["#c9a6e8", "ライラック"], ["#1a1a1a", "黒"]],
     prompt: { look: "girl, 1.3::slender graceful body, refined elegant face, fair pale skin, a light blush::,\n1.3::very long lavender ash hair reaching the thighs, soft grayish lavender with a gentle sheen, a high side ponytail on the left side of the head falling over the shoulder, soft bouncy loose curls along the ponytail and the loose lower hair, long bangs parted slightly at the center so both eyes stay visible, thin lilac and white satin ribbons braided through the ponytail and curls with small bows at the tips::,\n1.25::a large oversized lilac satin ribbon bow at the base of the side ponytail, long ribbon tails flowing over the curls::,\n1.3::tsurime, large clear black irises, cross pupils, a bright pale lilac four-pointed cross in the center of each iris, symbol-shaped pupils::,\n1.25::a composed elegant smile with the lips gently curved, flawless ojou-sama poise, the eyes fixed on the viewer, a faint dangerous gleam, a hidden possessive edge behind the perfect smile::,\n1.25::a pair of large white feathered angel wings with a faint lilac tint at the tips, a small black satin ribbon bow on the upper edge of each wing::,", outfit: "1.3::magical girl gothic princess, hime lolita and gothic lolita with an angelic touch, a lavender fitted bodice with a frilled white heart-shaped neckline, black satin ribbon lacing crisscrossing the front with a small lilac bow, puffed lavender sleeves with white frills and black lace cuffs, a large lilac chest bow with a small black star brooch::,\n1.25::a voluminous lavender and white tiered skirt with scalloped black lace hems and tiny black ribbon bows, a white lace petticoat, a wide black waist ribbon with a large back bow and a thin lilac ribbon around the knot, a short white cape with a lilac lining, a fluffy white collar trim, a lavender neck bow with a small silver star charm::,\n1.2::white frilled gloves, a lilac satin ribbon loosely wound around the left forearm, white thighhighs with black lace tops and small lilac side bows, lavender platform mary janes with thick black soles and white ribbon straps with small black bows::,\n1.15::lavender and white palette, black and lilac accents::,\n1.1::modest neat outfit::", negative: "1.2::round pupils, star-shaped pupils, heart pupils, x-shaped pupils, triangle pupils, colored eyes, half-closed eyes, tareme::, 1.15::short hair, twin tails, high ponytail at the back, straight hair, dark hair, white hair, blonde hair::, 1.1::black wings, bat wings, demon wings::, 1.1::smirk, shy expression::, 1.1::pink clothes, blue clothes, yellow clothes::, 1.1::nude, cleavage, lewd, upskirt::, bad hands, extra digits, fused fingers" },
     tags: [],
     catch: "",
@@ -366,6 +397,7 @@ const CHARS = [
   {
     id: "nene", en: "NENE", added: "2026.12.13", name: "ねね", short: "ねね", kana: "ねね", world: "other",
     role: "魔法少女", color: "#ef8a4b", image: "images/nene.webp", icon: "images/nene_icon.webp",
+    colors: [["#ef7d3c", "柿色"], ["#1a1a1a", "黒"], ["#f4977f", "サーモン"], ["#f3c9a4", "ストロベリーブロンド"]],
     prompt: { look: "girl, 1.3::slender petite body, soft round face, fair pale skin, a faint blush::,\n1.3::semi-long strawberry blonde hair, pale golden blonde with a soft pink-orange tint and a gentle sheen, double bun, two high buns on both sides of the head with a curled twintail falling from each bun down to the chest, long bangs parted at the center and swept to both sides, both eyes fully visible, thin black and white satin ribbons braided into the twintails with small bows at the tips::,\n1.25::a large oversized black satin ribbon bow at the base of each bun, long ribbon tails flowing over the curls::,\n1.3::large round eyes with soft droopy outer corners and a sharp gaze, tareme, very dark black irises with no highlights, spiral eyes, swirl pupils, a bold salmon pink spiral in the center of each eye, no catchlights::,\n1.25::a serene dreamy smile slightly too wide, a small fang peeking out, a carefree own-pace look, the eyes fixed on the viewer, a faint dangerous gleam, a hidden jealous and obsessive edge::,\n1.25::a pair of large black bat-like demon wings with a faint persimmon orange tint along the membrane, a small white satin ribbon bow on the upper edge of each wing::,", outfit: "1.3::magical girl gothic princess, hime lolita and gothic lolita with a demonic touch, a persimmon orange fitted bodice with a black frilled heart-shaped neckline, white satin ribbon lacing crisscrossing the front with a small salmon bow, puffed persimmon orange sleeves with black frills and white lace cuffs, a large black chest bow with a small white star brooch::,\n1.25::a voluminous persimmon orange and black tiered skirt with scalloped lace hems and tiny white ribbon bows, a black lace petticoat, a wide black waist ribbon with a large back bow and a thin salmon ribbon around the knot, a black hooded cape with a persimmon orange lining, the hood down behind the neck, a fluffy black hood trim, a salmon neck bow with a small silver star charm::,\n1.2::black gloves with lace cuffs, a white satin ribbon loosely wound around the left forearm, black thighhighs with white lace tops and small salmon side ribbons, black platform mary janes with thick persimmon orange soles and white ribbon straps::,\n1.15::persimmon orange and black palette, white and salmon accents::,\n1.1::modest neat outfit::", negative: "1.2::round pupils, star-shaped pupils, heart pupils, x-shaped pupils, triangle pupils, highlights in eyes, catchlights, colored eyes, half-closed eyes::, 1.15::long hair, no buns, single bun, high ponytail, straight hair, dark hair, red hair::, 1.1::white wings, feathered wings, angel wings, halo::, 1.1::cold expression, angry, scared::, 1.1::red clothes, pink clothes, yellow clothes::, 1.1::nude, cleavage, lewd, upskirt::, bad hands, extra digits, fused fingers" },
     tags: [],
     catch: "",
@@ -375,6 +407,7 @@ const CHARS = [
   {
     id: "piko", en: "PIKO", added: "2026.12.13", name: "ぴこ", short: "ぴこ", kana: "ぴこ", world: "other",
     role: "魔法少女", color: "#d9d9e0", image: "images/piko.webp", icon: "images/piko_icon.webp",
+    colors: [["#ffffff", "白"], ["#d9d9de", "ホワイトグレー"], ["#a7a9b0", "シルバーグレー"], ["#1a1a1a", "黒"]],
     prompt: { look: "girl, 1.3::slender petite body, soft round face, fair pale skin, a faint blush::,\n1.3::super long pure white hair reaching the knees, soft silver gray shading in the curls, low twintails tied at the nape, soft bouncy loose curls along the whole length, straight blunt bangs, thin silver gray and white satin ribbons braided into the twintails with small bows at the tips::,\n1.25::a large oversized white satin ribbon bow with a thin silver gray edge on each side of the head at the base of the twintails, long ribbon tails flowing over the curls::,\n1.3::large round wide open eyes, very dark black irises with no highlights, exclamation mark pupils, symbol-shaped pupils, a bold white exclamation mark as the pupil of each eye, no catchlights::,\n1.3::a bright cheerful wide smile, wide and unmoving, open mouth, black mouth interior, the inside of the mouth completely black, a faint dangerous gleam, hidden madness behind the sunny face::,\n1.25::a pair of large white feathered angel wings with a faint silver gray tint at the tips, a small black satin ribbon bow on the upper edge of each wing::,", outfit: "1.3::magical girl hime lolita with an angelic touch, a white fitted bodice with a frilled heart-shaped neckline, black ribbon lacing crisscrossing the front, puffed short sleeves with white-gray frills, a large white satin chest bow with a small silver gray star brooch::,\n1.25::a voluminous white and white-gray tiered skirt with scalloped lace hems and tiny black ribbon bows, a white lace petticoat, a wide white waist ribbon with a large back bow and a thin black ribbon around the knot, a short white cape with a fluffy white collar trim and a small silver star charm::,\n1.2::white frilled gloves, a silver gray satin ribbon loosely wound around the left forearm, white over-the-knee socks with white-gray lace tops and black side bows, white platform mary janes with thick black soles and silver gray ribbon straps::,\n1.15::white and white-gray palette, black and silver gray accents, soft pale gray shading in the folds so the white stays readable::,\n1.1::modest neat outfit::", negative: "1.2::pink mouth interior, red mouth interior, tongue, visible teeth::, 1.2::round pupils, star-shaped pupils, heart pupils, highlights in eyes, catchlights, half-closed eyes, colored eyes::, 1.15::short hair, high twintails, straight hair, dark hair::, 1.1::black wings, colored clothes, pink clothes::, 1.1::nude, cleavage, lewd, upskirt::, bad hands, extra digits, fused fingers" },
     tags: [],
     catch: "",
@@ -384,6 +417,7 @@ const CHARS = [
   {
     id: "mame", en: "MAME", added: "2026.12.13", name: "まめ", short: "まめ", kana: "まめ", world: "other",
     role: "魔法少女", color: "#2b2b33", image: "images/mame.webp", icon: "images/mame_icon.webp",
+    colors: [["#141418", "黒"], ["#c8ccd4", "シルバー"], ["#8e9198", "グレー"], ["#ffffff", "白"]],
     prompt: { look: "girl, 1.3::slender petite body, refined soft face, fair pale skin, a faint blush::,\n1.3::short chin-length bob with soft curls turning slightly outward at the ends, straight blunt bangs, jet black hair with a silver gray sheen along the curls, thin silver gray and white satin ribbons braided into the hair with small bows at the tips::,\n1.25::a large oversized black satin ribbon bow with a thin silver edge on each side of the head, long ribbon tails flowing over the curls::,\n1.3::large round wide open eyes, very dark black irises with no highlights, symbol-shaped pupils, heartbeat line pupils, a bold silver white zigzag line like a heartbeat monitor as the pupil of each eye, no catchlights::,\n1.25::a noble graceful smile with the lips gently curved, closed mouth, the eyes fixed on the viewer and not moving, a faint dangerous gleam, hidden madness behind the elegant face::,\n1.25::a pair of large black bat-like demon wings with a thin silver gray edge along the membrane and wing bones, a small white satin ribbon bow on the upper edge of each wing::,", outfit: "1.3::magical girl gothic princess, hime lolita and gothic lolita with a demonic touch, a black fitted bodice with a silver frilled heart-shaped neckline, white ribbon lacing crisscrossing the front, puffed black sleeves with silver lace cuffs, a large silver satin chest bow with a small white star brooch::,\n1.25::a voluminous black tiered skirt with scalloped silver lace hems and tiny white ribbon bows, a gray lace petticoat, a wide black waist ribbon with a large back bow and a thin silver ribbon around the knot, a black hooded cape with a silver gray lining, the hood down behind the neck, a fluffy gray hood trim, a silver ribbon bow and a small silver star charm at the neck::,\n1.2::black gloves with silver lace cuffs, a silver gray satin ribbon loosely wound around the left forearm, black thighhighs with gray lace tops and small silver side ribbons, black platform mary janes with thick silver soles and white ribbon straps::,\n1.15::black palette with silver, silver gray, white and gray accents, thin silver rim light along the black clothes so they stay readable::,\n1.1::modest neat outfit::", negative: "1.2::round pupils, star-shaped pupils, heart pupils, highlights in eyes, catchlights, half-closed eyes, colored eyes::, 1.15::long hair, twin tails, straight hair, white hair, blonde hair::, 1.1::white wings, feathered wings, angel wings, halo::, 1.1::open mouth, teeth::, 1.1::colored clothes, pink clothes, red clothes::, 1.1::hair clipping through the hood::, 1.1::nude, cleavage, lewd, upskirt::, bad hands, extra digits, fused fingers," },
     tags: [],
     catch: "",
@@ -393,6 +427,7 @@ const CHARS = [
   {
     id: "meme", en: "MEME", added: "2026.12.13", name: "めめ", short: "めめ", kana: "めめ", world: "other",
     role: "魔法少女", color: "#f28bb0", image: "images/meme.webp", icon: "images/meme_icon.webp",
+    colors: [["#f6a9c6", "ベビーピンク"], ["#141418", "ジェットブラック"], ["#b3243f", "クリムゾン"], ["#ffffff", "白"]],
     prompt: { look: "girl, solo, petite, fair skin, blush,\n1.4::split-color hair, two-tone hair, pink hair, black hair, asymmetrical hair, left half baby pink and right half jet black, hair divided at the center part::,\n1.3::one side up, side ponytail on the pink side, the pink hair tied up into a long curly side tail reaching the thighs, the black hair down on the other side, long loose curly black hair reaching the waist, very long hair, curly hair, blunt bangs::,\n1.2::hair ribbon, thin pink and white ribbons braided through the pink side tail with small bows at the tips, thin black and crimson ribbons braided into the loose black curls with small bows at the tips, a large white hair bow at the base of the side tail::,\n1.35::heterochromia, pink left eye, heart-shaped pupils in the left eye, black sclera on the right eye, crimson right eye, broken heart pupil, symbol-shaped pupils::,\n1.3::crazy smile, wide smile, head tilt, wide-eyed, looking at viewer, single tear, fang, heart bandaid on cheek, yandere::,\n1.3::mismatched wings, white feathered angel wing on the left, black bat demon wing on the right, small ribbon bow on each wing::,\n1.2::single demon horn on the right side of the head::,", outfit: "1.3::magical girl, hime lolita, gothic lolita, asymmetrical dress, split-color dress, left half pink and white with white frills, right half black and crimson with black lace, frilled heart-shaped neckline, cross-laced bodice, large chest bow, heart brooch::,\n1.25::tiered skirt, frilled skirt, lace trim, petticoat, waist ribbon, back bow, white capelet on the left shoulder, black hooded half cape on the right shoulder, hood down, neck bow, star charm::,\n1.2::mismatched legwear, white thighhigh on the left leg, black thighhigh on the right leg, mismatched gloves, white glove, black lace glove, mismatched footwear, platform shoes, mary janes::,\n1.1::modest::,", negative: "" },
     tags: [],
     catch: "",

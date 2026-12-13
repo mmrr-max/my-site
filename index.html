@@ -9,6 +9,11 @@
 <meta name="claude:search" content="ゲームやアニメの公式サイト風に作った、オリジナルキャラクター（OC）紹介サイトのテンプレート。全画面のキービジュアル、立ち絵を大きく見せるキャラクター紹介、世界観ごとに配色とフォントが変わるページ、関係図、ギャラリーがある。英字の大見出しと斜めのカットで構成した、創作キャラの公式サイト風デザイン。">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="OC ARCHIVE">
 <meta name="theme-color" content="#120c11">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="OC ARCHIVE">
@@ -615,6 +620,66 @@ html{overflow-x:hidden}
 .wb .fs .fg{flex:0 1 auto;min-width:0;object-fit:contain;object-position:bottom}
 @media(max-width:600px){.wk .fs a{flex:0 0 46%;max-width:none;margin:0 -8%}.wk .fs a:nth-child(2){z-index:2}}
 </style>
+<style>
+/* 画像の保存対策 */
+img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.wm{position:absolute;z-index:3;right:6%;bottom:14%;font:700 11px "Cinzel Decorative",serif;letter-spacing:.14em;color:rgba(255,255,255,.4);text-shadow:0 1px 2px rgba(0,0,0,.5);pointer-events:none;writing-mode:vertical-rl}
+.lbwm{position:relative}.lbwm::after{content:attr(data-wm);position:absolute;right:10px;bottom:8px;font:700 11px "Cinzel Decorative",serif;letter-spacing:.12em;color:rgba(255,255,255,.55);text-shadow:0 1px 3px rgba(0,0,0,.6);pointer-events:none}
+/* 今日のうちの子 */
+.today{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:clamp(18px,3vw,36px);box-shadow:0 14px 34px rgba(0,0,0,.35);position:relative;overflow:hidden}
+.today .tv{position:relative;aspect-ratio:3/4;display:flex;align-items:flex-end;justify-content:center;background:radial-gradient(circle at 50% 62%,color-mix(in srgb,var(--cc) 42%,var(--card)),var(--card) 66%)}
+.today .tv .fg{max-width:100%;max-height:100%;width:auto;height:100%;object-fit:contain;object-position:bottom;animation:slin2 .7s both}
+.today .lb2{font:700 13px "Cinzel Decorative",serif;letter-spacing:.14em;color:var(--accent)}
+.today h3{font-size:clamp(30px,4.4vw,48px);margin:6px 0 2px;line-height:1.15}
+.today .en2{font-family:"Pinyon Script",cursive;font-size:24px;color:var(--accent)}
+.today .wn{color:var(--sub);font-size:14px}
+.today .catch{margin:18px 0}
+.today .bt{display:flex;flex-wrap:wrap;gap:10px}
+@media(max-width:700px){.today{grid-template-columns:minmax(0,1fr)}.today .tv{max-width:300px;width:100%;margin:auto}}
+/* 誕生日 */
+.bday{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:18px 22px;border-radius:6px;background:linear-gradient(110deg,var(--acc2),color-mix(in srgb,var(--accent) 70%,var(--acc2)));color:#fff;text-decoration:none;box-shadow:0 12px 30px rgba(196,69,111,.35)}
+.bday b{font:400 clamp(26px,5vw,40px)/1 "UnifrakturMaguntia",serif}
+.bday .th{width:56px;height:56px;border-color:#fff}
+.bday span{font-weight:800}
+.nextb{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:16px 20px;margin-bottom:22px;background:var(--card);border:1px solid var(--line);border-radius:6px}
+.nextb .th{width:56px;height:56px}
+.nextb em{font-style:normal;color:var(--accent);font-weight:800}
+.cal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px}
+.mon{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px 18px}
+.mon.cur{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.mon h3{margin:0 0 8px;display:flex;align-items:baseline;gap:10px;font-size:26px}
+.mon h3 small{font:700 12px "Cinzel Decorative",serif;letter-spacing:.12em;color:var(--accent)}
+.mon a{display:flex;align-items:center;gap:12px;padding:6px 0;text-decoration:none;border-top:1px dotted var(--line)}
+.mon a .th{width:40px;height:40px}
+.mon a i{font:700 18px "Cinzel Decorative",serif;font-style:normal;color:var(--accent);min-width:1.8em;text-align:right}
+.mon a.td{background:color-mix(in srgb,var(--accent) 14%,transparent)}
+.mon .no{color:var(--sub);font-size:14px}
+/* 2人比較 */
+.cmpsel{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center;margin-bottom:20px}
+.cmpsel select{width:100%;font:inherit;font-size:16px;min-height:48px;padding:0 12px;border-radius:2px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.cmpsel button{font:inherit;min-height:48px;min-width:48px;border-radius:2px;border:1px solid var(--line);background:var(--card);color:var(--accent);cursor:pointer;font-size:18px}
+.cmp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(10px,3vw,30px)}
+.cmp .col{text-align:center}
+.cmp .tv{position:relative;aspect-ratio:3/4;display:flex;align-items:flex-end;justify-content:center;background:radial-gradient(circle at 50% 62%,color-mix(in srgb,var(--cc) 42%,var(--card)),var(--card) 66%);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.cmp .tv .fg{max-width:100%;height:100%;width:auto;object-fit:contain;object-position:bottom}
+.cmp h3{margin:12px 0 0;font-size:clamp(20px,3.4vw,32px)}
+.cmp .wn{color:var(--sub);font-size:13px}
+.ctab{width:100%;border-collapse:collapse;margin-top:24px;table-layout:fixed}
+.ctab th{font-size:13px;color:var(--accent);font-weight:700;padding:12px 4px 2px;text-align:center}
+.ctab td{padding:4px 8px 12px;border-bottom:1px dotted var(--line);text-align:center;vertical-align:top;font-size:15px;overflow-wrap:anywhere}
+.hbar{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin-top:6px}.hbar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc2),var(--accent))}
+/* イメージカラー */
+.sw{display:flex;flex-wrap:wrap;gap:10px}
+.sw button{display:flex;align-items:center;gap:10px;font:inherit;font-size:14px;min-height:48px;padding:6px 14px 6px 6px;border-radius:2px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.sw i{width:34px;height:34px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25),0 0 0 1px rgba(0,0,0,.3)}
+.sw small{display:block;font-family:ui-monospace,Consolas,monospace;color:var(--sub);font-size:12px;line-height:1.2}
+.sw span{text-align:left;line-height:1.3}
+.ctab .sw{justify-content:center;gap:4px}.ctab .sw button{padding:4px;min-height:0;border:0;background:none}.ctab .sw span{display:none}.ctab .sw i{width:28px;height:28px}
+/* 共有・比較ボタン（キャラページ） */
+.acts2{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.acts2 button,.acts2 a{display:inline-flex;align-items:center;gap:8px;font:inherit;font-size:14px;font-weight:700;min-height:44px;padding:0 16px;border-radius:2px;border:1px solid var(--accent);background:transparent;color:var(--accent);text-decoration:none;cursor:pointer}
+.acts2 button:hover,.acts2 a:hover{background:var(--accent);color:var(--bg)}
+</style>
 <main id="app"></main>
 <div class="lb" id="lb" role="dialog" aria-modal="true"></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -634,7 +699,7 @@ const W = id => WORLDS.find(w => w.id === id);
 const C = id => CHARS.find(c => c.id === id);
 const EN = x => x.en || String(x.id || '').toUpperCase();
 const NAV = [['home','HOME','トップ'],['news','NEWS','更新履歴'],['chars','CHARACTER','キャラクター'],['worlds','WORLD','世界観'],['relations','RELATION','関係図'],['talks','TALK','掛け合い'],['gallery','GALLERY','ギャラリー'],['prompts','PROMPT','配布']];
-const NAV2 = [...NAV, ['about','ABOUT','リンク']];
+const NAV2 = [...NAV, ['birthdays','BIRTHDAY','誕生日'], ['compare','COMPARE','2人比較'], ['about','ABOUT','リンク']];
 let gid = 0, ro = null, wf = 'all', nf = 'all';
 /* 更新履歴：手書きの NEWS ＋ added から自動生成 */
 const ymd = v => { const m = String(v || '').match(/(\d{4})\D+(\d{1,2})\D+(\d{1,2})/); return m ? `${m[1]}.${m[2].padStart(2, '0')}.${m[3].padStart(2, '0')}` : ''; };
@@ -720,7 +785,9 @@ function home() {
     + Array.from({length: 18}, () => `<span class="spk" style="left:${(rnd() * 96).toFixed(1)}%;top:${(rnd() * 70).toFixed(1)}%;--s:${(8 + rnd() * 18).toFixed(0)}px;--d:${(rnd() * 2.4).toFixed(2)}s">${star}</span>`).join('');
   return `<section class="kv"><span class="ring"></span>${deco}<span class="lace"></span><div class="kvf">${kvf}</div><div class="fade"></div>
     <div class="kvt"><h1>${esc(SITE.en || SITE.title)}</h1><p class="j">${esc(SITE.sub || SITE.title)}</p></div><span class="scr">SCROLL</span></section>
+  ${bdayBanner()}
   ${NEWSL().length ? `<section class="sec nwrap"><div>${sh('NEWS', '更新履歴')}<a class="more" href="#news">VIEW ALL</a></div><ul class="news">${NEWSL().slice(0, 5).map(n => ni(n)).join('')}</ul></section>` : ''}
+  ${todaySec()}
   <section class="sec intro"${NEWSL().length ? ' style="padding-top:0"' : ''}>${sh('INTRODUCTION', 'はじめに')}<p>${esc(SITE.intro)}</p>
     <div class="stat"><div><b>${WORLDS.length}</b><span>WORLDS ／ 世界</span></div><div><b>${CHARS.length}</b><span>CHARACTERS ／ キャラクター</span></div>${GALLERY.length ? `<div><b>${GALLERY.length}</b><span>ILLUSTRATIONS ／ イラスト</span></div>` : ''}</div>
 </section>
@@ -760,11 +827,13 @@ function charPage(c) {
   return `<section class="cs" style="--cc:${esc(c.color)}"><div class="csbg"></div><div class="dots"></div>
   <div class="tabs">${WORLDS.map(x => { const f = CHARS.find(y => y.world === x.id); return f ? `<a class="tab${x.id === c.world ? ' on' : ''}" href="#c-${esc(f.id)}">${esc(x.name)}</a>` : ''; }).join('')}</div>
   <div class="thumbs">${same.map(x => `<a class="th${x === c ? ' on' : ''}" href="#c-${esc(x.id)}" style="--tc:${esc(x.color)}" aria-label="${esc(x.name)}">${fig(x, 1)}</a>`).join('')}</div>
-  <div class="csm"><div class="vis" data-vc="${esc(c.id)}"><span class="bign">${esc(EN(c))}</span>${fig(c.variants && c.variants[0] ? {...c, image: c.variants[0].image} : c)}${(c.variants || []).length > 1 ? `<div class="vsw" role="group" aria-label="差分">${c.variants.map((v, i) => `<button data-var="${i}" aria-pressed="${i === 0}">${esc(v.label)}</button>`).join('')}</div>` : ''}${same.length > 1 ? `<a class="arw l" href="#c-${esc(prev.id)}" aria-label="前のキャラ">←</a><a class="arw r" href="#c-${esc(next.id)}" aria-label="次のキャラ">→</a>` : ''}</div>
+  <div class="csm"><div class="vis" data-vc="${esc(c.id)}"><span class="bign">${esc(EN(c))}</span><span class="wm">© ${esc(SITE.author || SITE.en || '')}</span>${fig(c.variants && c.variants[0] ? {...c, image: c.variants[0].image} : c)}${(c.variants || []).length > 1 ? `<div class="vsw" role="group" aria-label="差分">${c.variants.map((v, i) => `<button data-var="${i}" aria-pressed="${i === 0}">${esc(v.label)}</button>`).join('')}</div>` : ''}${same.length > 1 ? `<a class="arw l" href="#c-${esc(prev.id)}" aria-label="前のキャラ">←</a><a class="arw r" href="#c-${esc(next.id)}" aria-label="次のキャラ">→</a>` : ''}</div>
   <div class="info"><a class="wn" href="#chars">← 一覧</a>　<a class="wn" href="#w-${esc(w.id)}">${esc(w.name)}</a><h1>${esc(c.name)}</h1><div class="ro">${esc(EN(c))}</div>${c.kana && c.kana !== c.name ? `<div class="kn">${esc(c.kana)}</div>` : ''}
     ${c.role ? `<span class="role">${esc(c.role)}</span>` : ''}<div>${(c.tags || []).map(t => `<span class="tg">${esc(t)}</span>`).join('')}</div>
+    <div class="acts2"><button data-share="${esc(c.id)}">リンクを共有</button><a href="#compare" data-cmp="${esc(c.id)}">この子と比べる</a></div>
     ${c.catch ? `<p class="catch">${esc(c.catch)}</p>` : ''}
     ${(c.profile || []).length ? `<h2 class="h2">PROFILE</h2><dl class="prof">${c.profile.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>` : ''}
+    <h2 class="h2">COLOR</h2>${swatches(c)}
     ${c.story ? `<h2 class="h2">STORY</h2>${c.story.split(/\n+/).map(p => `<p>${esc(p)}</p>`).join('')}` : ''}
     ${rels.length ? `<h2 class="h2">RELATION</h2><div class="rel">${rels.map(r => `<a href="#c-${esc(r.o.id)}"><span class="th" style="--tc:${esc(r.o.color)}">${fig(r.o, 1)}</span><span><b>${esc(r.o.name)}</b><br><span style="color:var(--sub);font-size:14px">${esc(r.l)}</span></span></a>`).join('')}</div>` : ''}
     ${(() => { const ts = TL().filter(t => t.lines.some(l => l[0] === c.id)); return ts.length ? `<h2 class="h2">TALK</h2><div class="tlist tchar">${ts.map(talkHTML).join('')}</div>` : ''; })()}
@@ -897,12 +966,64 @@ const galPage = () => `<section class="sec" style="padding-top:140px">${sh('GALL
 
 function openLb(k) {
   const g = GALLERY[k]; if (!g) return;
-  $('#lb').innerHTML = `<div class="box">${scene(g)}<div class="t"><div><b>${esc(g.title)}</b>${g.note ? `<br><span style="color:#bbb">${esc(g.note)}</span>` : ''}<br>${(g.chars || []).map(C).filter(Boolean).map(x => `<a href="#c-${esc(x.id)}">${esc(x.name)}</a>`).join('　')}</div><button id="lbx" aria-label="閉じる">✕</button></div></div>`;
+  $('#lb').innerHTML = `<div class="box"><div class="lbwm" data-wm="© ${esc(SITE.author || SITE.en || '')}">${scene(g)}</div><div class="t"><div><b>${esc(g.title)}</b>${g.note ? `<br><span style="color:#bbb">${esc(g.note)}</span>` : ''}<br>${(g.chars || []).map(C).filter(Boolean).map(x => `<a href="#c-${esc(x.id)}">${esc(x.name)}</a>`).join('　')}</div><button id="lbx" aria-label="閉じる">✕</button></div></div>`;
   $('#lb').classList.add('on'); $('#lbx').focus();
 }
 const closeLb = () => $('#lb').classList.remove('on');
 const menu = on => { $('#menu').classList.toggle('on', on); $('#menu').setAttribute('aria-hidden', !on); };
 
+/* ===== 誕生日・今日のうちの子・比較・イメージカラー ===== */
+const MON = ['JANUARY','FEBRUARY','MARCH','APRIL','MAY','JUNE','JULY','AUGUST','SEPTEMBER','OCTOBER','NOVEMBER','DECEMBER'];
+const bday = c => { const src = c.birthday || ((c.profile || []).find(([k]) => String(k).includes('誕生日')) || [])[1]; const m = String(src || '').match(/(\d{1,2})\s*[月\/]\s*(\d{1,2})/); return m ? [+m[1], +m[2]] : null; };
+const todayMD = () => { const d = new Date(); return [d.getMonth() + 1, d.getDate()]; };
+const daysUntil = ([m, d]) => { const n = new Date(), t0 = new Date(n.getFullYear(), n.getMonth(), n.getDate()); let t = new Date(n.getFullYear(), m - 1, d); if (t < t0) t = new Date(n.getFullYear() + 1, m - 1, d); return Math.round((t - t0) / 864e5); };
+function bdayBanner() {
+  const [m, d] = todayMD(), cs = CHARS.filter(c => { const b = bday(c); return b && b[0] === m && b[1] === d; });
+  if (!cs.length) return '';
+  return `<section class="sec" style="padding-bottom:0">${cs.map(c => `<a class="bday" href="#c-${esc(c.id)}"><span class="th" style="--tc:${esc(c.color)}">${fig(c, 1)}</span><div><b>Happy Birthday</b><span>今日は${esc(c.name)}の誕生日です</span></div></a>`).join('')}</section>`;
+}
+const birthdaysPage = () => {
+  const L = CHARS.map(c => [c, bday(c)]).filter(x => x[1]), [tm, td] = todayMD();
+  const nx = L.slice().sort((a, b) => daysUntil(a[1]) - daysUntil(b[1]))[0];
+  return `<section class="sec" style="padding-top:140px">${sh('BIRTHDAY', '誕生日カレンダー')}
+  ${nx ? `<div class="nextb"><span class="th" style="--tc:${esc(nx[0].color)}">${fig(nx[0], 1)}</span><div>次の誕生日は <a href="#c-${esc(nx[0].id)}"><b>${esc(nx[0].name)}</b></a>（${nx[1][0]}月${nx[1][1]}日）<br><em>${daysUntil(nx[1]) === 0 ? '今日です！' : `あと${daysUntil(nx[1])}日`}</em></div></div>` : ''}
+  <div class="cal">${MON.map((en, i) => { const cs = L.filter(x => x[1][0] === i + 1).sort((a, b) => a[1][1] - b[1][1]);
+    return `<div class="mon${i + 1 === tm ? ' cur' : ''}"><h3>${i + 1}月<small>${en}</small></h3>${cs.map(([c, b]) => `<a href="#c-${esc(c.id)}" class="${b[0] === tm && b[1] === td ? 'td' : ''}"><i>${b[1]}</i><span class="th" style="--tc:${esc(c.color)}">${fig(c, 1)}</span><span>${esc(c.name)}</span></a>`).join('') || '<p class="no">—</p>'}</div>`; }).join('')}</div>
+  <p class="note" style="margin-top:18px">プロフィールに「誕生日」を書いたキャラが載ります。</p></section>`;
+};
+const dayIdx = () => { const d = new Date(); let k = d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); for (let i = 0; i < 3; i++) k = (k * 9301 + 49297) % 233280; return k % Math.max(1, CHARS.length); };
+function todayHTML(c, isToday) {
+  const w = W(c.world) || {};
+  return `<div class="today" style="--cc:${esc(c.color)}"><a class="tv" href="#c-${esc(c.id)}" aria-label="${esc(c.name)}">${fig(c)}</a><div>
+    <span class="lb2">${isToday ? "TODAY'S OC ／ 今日のうちの子" : 'PICK UP ／ ランダム'}</span><h3>${esc(c.name)}</h3><div class="en2">${esc(EN(c))}</div><div class="wn">${esc(w.name || '')}${c.role ? ` ・ ${esc(c.role)}` : ''}</div>
+    ${c.catch ? `<p class="catch">${esc(c.catch)}</p>` : '<div style="height:18px"></div>'}
+    <div class="bt"><a class="more" href="#c-${esc(c.id)}">PROFILE</a><button class="more" data-rand>RANDOM</button></div></div></div>`;
+}
+const todaySec = () => CHARS.length ? `<section class="sec" style="padding-top:0">${sh("TODAY'S OC", '今日のうちの子')}<div id="today">${todayHTML(CHARS[dayIdx()], true)}</div></section>` : '';
+const swatches = c => { const cols = c.colors && c.colors.length ? c.colors : [[c.color, '']]; return `<div class="sw">${cols.map(([h, n]) => `<button data-hex="${esc(h)}" aria-label="${esc((n || '') + ' ' + h)}をコピー"><i style="background:${esc(h)}"></i><span>${esc(n || 'カラー')}<small>${esc(h)}</small></span></button>`).join('')}</div>`; };
+let cmpA = null, cmpB = null;
+function compareInner() {
+  const A = C(cmpA) || CHARS[0], B = C(cmpB) || CHARS[1] || CHARS[0]; if (!A) return '';
+  const keys = [...new Set([...(A.profile || []), ...(B.profile || [])].map(p => p[0]))];
+  const pv = (c, k) => ((c.profile || []).find(p => p[0] === k) || [])[1];
+  const hA = pf(A, '身長'), hB = pf(B, '身長'), hm = Math.max(hA || 0, hB || 0);
+  const col = c => { const w = W(c.world) || {}; return `<div class="col" style="--cc:${esc(c.color)}"><a class="tv" href="#c-${esc(c.id)}">${fig(c)}</a><h3>${esc(c.name)}</h3><div class="wn">${esc(w.name || '')}${c.role ? `<br>${esc(c.role)}` : ''}</div></div>`; };
+  const row = (label, a, b) => `<tr><th colspan="2">${esc(label)}</th></tr><tr><td>${a}</td><td>${b}</td></tr>`;
+  return `<div class="cmp">${col(A)}${col(B)}</div><table class="ctab"><colgroup><col><col></colgroup>
+    ${hm ? row('身長', `${hA ? hA + 'cm' : '—'}<div class="hbar"><i style="width:${hA ? hA / hm * 100 : 0}%"></i></div>`, `${hB ? hB + 'cm' : '—'}<div class="hbar"><i style="width:${hB ? hB / hm * 100 : 0}%"></i></div>`) : ''}
+    ${keys.filter(k => k !== '身長').map(k => row(k, esc(pv(A, k) || '—'), esc(pv(B, k) || '—'))).join('')}
+    ${row('イメージカラー', swatches(A), swatches(B))}
+    ${(A.tags || []).length || (B.tags || []).length ? row('タグ', (A.tags || []).map(t => `<span class="tg">${esc(t)}</span>`).join('') || '—', (B.tags || []).map(t => `<span class="tg">${esc(t)}</span>`).join('') || '—') : ''}
+    ${A.catch || B.catch ? row('決め台詞', esc(A.catch || '—'), esc(B.catch || '—')) : ''}</table>`;
+}
+const opts = sel => WORLDS.map(w => { const cs = CHARS.filter(c => c.world === w.id); return cs.length ? `<optgroup label="${esc(w.name)}">${cs.map(c => `<option value="${esc(c.id)}"${c.id === sel ? ' selected' : ''}>${esc(c.name)}</option>`).join('')}</optgroup>` : ''; }).join('');
+const comparePage = () => { if (!C(cmpA)) cmpA = (CHARS[0] || {}).id; if (!C(cmpB)) cmpB = (CHARS[1] || CHARS[0] || {}).id;
+  return `<section class="sec" style="padding-top:140px">${sh('COMPARE', '2人比較')}<div class="cmpsel"><select id="cmpA" aria-label="1人目">${opts(cmpA)}</select><button data-swap aria-label="入れ替え">⇄</button><select id="cmpB" aria-label="2人目">${opts(cmpB)}</select></div><div id="cmpo">${compareInner()}</div></section>`; };
+async function shareChar(c) {
+  const url = location.href.split('#')[0] + '#c-' + c.id, title = `${c.name} | ${SITE.en || SITE.title}`;
+  if (navigator.share) { try { await navigator.share({title, url}); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
+  copyText(url);
+}
 /* 配布プロンプト */
 const PL = () => typeof PROMPTS === 'undefined' ? [] : PROMPTS;
 let pf2 = 'all', pq = '';
@@ -929,7 +1050,7 @@ const aboutPage = () => { const L = (SITE.links || []).filter(l => l && l.url);
   return `<section class="sec" style="padding-top:140px">${sh('ABOUT', 'リンク')}<div class="links">${L.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener"><i></i><span><b>${esc(l.label || l.url)}</b><small>${esc(l.note || l.url)}</small></span><em>→</em></a>`).join('') || '<p class="empty">リンクはまだありません。data.js の SITE.links に追加できます。</p>'}</div></section>`; };
 /* 404 */
 const notFound = () => `<section class="nf"><div><b>404</b><h1 style="font-size:24px;margin:0">ページが見つかりません</h1><p>アドレスが変わったか、まだ公開していないページかもしれません。</p><a class="more" href="#home">HOME</a></div></section>`;
-const pages = {home, news: newsPage, talks: talksPage, chars: charsPage, worlds: worldsPage, relations: relPage, gallery: galPage, prompts: promptsPage, about: aboutPage};
+const pages = {home, news: newsPage, talks: talksPage, chars: charsPage, worlds: worldsPage, relations: relPage, gallery: galPage, prompts: promptsPage, about: aboutPage, birthdays: birthdaysPage, compare: comparePage};
 let isHome = true, routed = false;
 function route(keep) {
   if (ro) { ro.disconnect(); ro = null; }
@@ -971,6 +1092,11 @@ $('#app').addEventListener('click', e => {
   if (e.target.closest('[data-copy]')) { const p = e.target.closest('.pt').querySelector('.pp:not([hidden]) .ptx'); if (p.classList.contains('none')) toast('まだ書かれていません'); else copyText(p.textContent); return; }
   if (e.target.closest('[data-copyneg2]')) { copyText(SITE.iconNegative || ''); return; }
   if (e.target.closest('[data-copyall]')) { const c = C(location.hash.slice(3)), P = (c && c.prompt) || {}; const lk = (P.look || '').trim(); copyText(lk && P.outfit ? lk + (lk.endsWith(',') ? '\n' : ',\n') + P.outfit : lk || P.outfit || ''); return; }
+  if (e.target.closest('[data-rand]')) { const cur = $('#today .tv'), n = CHARS.length; let i = Math.floor(Math.random() * n); if (n > 1 && cur && cur.getAttribute('href') === '#c-' + CHARS[i].id) i = (i + 1) % n; $('#today').innerHTML = todayHTML(CHARS[i], false); return; }
+  const hx = e.target.closest('[data-hex]'); if (hx) { copyText(hx.dataset.hex); return; }
+  const shb = e.target.closest('[data-share]'); if (shb) { const c = C(shb.dataset.share); if (c) shareChar(c); return; }
+  const cmb = e.target.closest('[data-cmp]'); if (cmb) { cmpA = cmb.dataset.cmp; if (!C(cmpB) || cmpB === cmpA) cmpB = (CHARS.find(c => c.id !== cmpA && c.world === C(cmpA).world) || CHARS.find(c => c.id !== cmpA) || {}).id; return; }
+  if (e.target.closest('[data-swap]')) { [cmpA, cmpB] = [cmpB, cmpA]; $('#cmpA').value = cmpA; $('#cmpB').value = cmpB; $('#cmpo').innerHTML = compareInner(); return; }
   const pfb = e.target.closest('[data-pf]'); if (pfb) { pf2 = pfb.dataset.pf; document.querySelectorAll('[data-pf]').forEach(b => b.classList.toggle('on', b === pfb)); $('#dl').innerHTML = dpList(); return; }
   const dc = e.target.closest('[data-dcopy]'); if (dc) { copyText(PL()[+dc.dataset.dcopy].prompt || ''); return; }
   const dn = e.target.closest('[data-dneg]'); if (dn) { copyText(PL()[+dn.dataset.dneg].negative || ''); return; }
@@ -982,7 +1108,7 @@ $('#app').addEventListener('click', e => {
 });
 const updClr = () => { const lb = $('.srch'); if (!lb) return; const x = lb.querySelector('.clr,kbd'); x && x.remove(); lb.insertAdjacentHTML('beforeend', L.q ? '<button class="clr" data-clr aria-label="検索をクリア">✕</button>' : '<kbd>/</kbd>'); };
 $('#app').addEventListener('input', e => { if (e.target.id === 'pq') { pq = e.target.value; $('#dl').innerHTML = dpList(); return; } if (e.target.id === 'q') { L.q = e.target.value; $('#flt').innerHTML = filters(); $('#res').innerHTML = resultsHTML(); updClr(); } });
-$('#app').addEventListener('change', e => { if (e.target.id === 'srt') { L.sort = e.target.value; relist(); } });
+$('#app').addEventListener('change', e => { if (e.target.id === 'cmpA' || e.target.id === 'cmpB') { cmpA = $('#cmpA').value; cmpB = $('#cmpB').value; $('#cmpo').innerHTML = compareInner(); return; } if (e.target.id === 'srt') { L.sort = e.target.value; relist(); } });
 $('#app').addEventListener('keydown', e => { const nd = e.target.closest('.nd'); if (nd && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); location.hash = 'c-' + nd.dataset.id; } });
 $('#lb').addEventListener('click', e => { if (e.target.id === 'lb' || e.target.id === 'lbx') closeLb(); });
 document.addEventListener('keydown', e => {
@@ -993,6 +1119,8 @@ document.addEventListener('keydown', e => {
   if (a) location.hash = a.getAttribute('href').slice(1);
 });
 addEventListener('scroll', onScroll, {passive: true});
+document.addEventListener('contextmenu', e => { if (e.target.closest('img, .fg, .gp')) e.preventDefault(); });
+document.addEventListener('dragstart', e => { if (e.target.tagName === 'IMG') e.preventDefault(); });
 /* 画像が見つからないときは仮のシルエットに差し替える */
 document.addEventListener('error', e => { const el = e.target; if (el.tagName !== 'IMG' || !el.dataset.c) return; const c = C(el.dataset.c); if (c) el.outerHTML = fig({...c, image: '', icon: ''}, el.dataset.face === '1'); }, true);
 addEventListener('hashchange', () => route());
