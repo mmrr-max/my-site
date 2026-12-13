@@ -76,7 +76,7 @@ const WORLDS = [
     mood: "世界観未定",
     desc: "世界観がまだ決まっていない子たち。設定が固まったら、それぞれの世界へ引っ越します。",
     lore: [],
-    theme: { dark: false, bg: "#fff6f9", ink: "#4a3a50", sub: "#9a8aa2", card: "#ffffff", line: "#f3dde7", accent: "#ff6fa3", font: "Zen Maru Gothic", enFont: "Fredoka" }
+    theme: { dark: true, bg: "#120c11", ink: "#f7e9f0", sub: "#bf9fb0", card: "#1d131b", line: "#3d2734", accent: "#ff8fbc", font: "Shippori Mincho", enFont: "Cinzel Decorative" }
   }
 ];
 
