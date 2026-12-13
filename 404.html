@@ -38,6 +38,7 @@ a:hover{background:#ff8fbc;color:#0c080c}
   // 「404」を3回タップすると、隠しメッセージが出る
   let n = 0; const b = document.querySelector('b');
   b.addEventListener('click', () => { if (++n < 3) return; document.getElementById('egg').hidden = false;
+    try { const A = JSON.parse(localStorage.getItem('oc-ach') || '{}'); A.got = A.got || {}; if (!A.got.egg) { const d = new Date(); A.got.egg = d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); localStorage.setItem('oc-ach', JSON.stringify(A)); } } catch (e) {}
     const sc = document.createElement('script'); sc.src = base + 'data.js';
     sc.onload = () => { try { document.getElementById('hint').textContent = SECRET.hint || ''; } catch (e) {} };
     document.body.appendChild(sc); }); }

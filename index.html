@@ -798,6 +798,273 @@ html.ura #grain{opacity:.12}html.ushi #grain{opacity:.1}
 #memeop .vig{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 160px 60px rgba(0,0,0,.85);animation:vig 1.1s 1s infinite}
 @keyframes vig{0%,100%{box-shadow:inset 0 0 160px 60px rgba(0,0,0,.85)}12%{box-shadow:inset 0 0 120px 40px rgba(120,0,30,.75)}}
 </style>
+<style>
+/* ===== 追加機能 ===== */
+/* お気に入り */
+.favb svg{width:16px;height:15px;fill:none;stroke:currentColor;stroke-width:2}
+.favb.on{background:var(--accent)!important;color:var(--bg)!important}
+.favb.on svg{fill:currentColor}
+.favb.pop svg{animation:fpop .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes fpop{40%{transform:scale(1.6)}}
+.cc .fv{position:absolute;z-index:3;bottom:14px;right:14px;width:26px;height:26px;display:grid;place-items:center;border-radius:50%;background:color-mix(in srgb,var(--bg) 70%,transparent);color:var(--accent)}
+.cc .fv svg{width:14px;height:13px;fill:currentColor}
+.favg{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px;margin-top:22px}
+.fempty{text-align:center;padding:50px 20px;border:1px dashed var(--line);margin-top:22px}
+.fempty>svg{width:42px;height:38px;fill:none;stroke:var(--accent);stroke-width:1.4;opacity:.7}
+.fempty p{color:var(--sub);margin:14px 0 24px}
+
+/* 実績 */
+.achp{position:fixed;z-index:80;left:50%;top:86px;translate:-50% calc(-100% - 100px);display:flex;align-items:center;gap:14px;width:min(380px,calc(100vw - 24px));padding:14px 18px;background:color-mix(in srgb,var(--card) 92%,transparent);border:1px solid var(--accent);color:var(--ink);text-decoration:none;box-shadow:0 14px 40px rgba(0,0,0,.55),0 0 24px color-mix(in srgb,var(--accent) 30%,transparent);transition:translate .45s cubic-bezier(.2,.9,.3,1.2)}
+.achp.on{translate:-50% 0}
+.achp i{flex:none;width:40px;height:40px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--accent) 40%,transparent),transparent 70%);position:relative}
+.achp i::after{content:"";position:absolute;inset:8px 11px;background:var(--accent);-webkit-mask:var(--crs) center/contain no-repeat;mask:var(--crs) center/contain no-repeat}
+.achp small{display:block;font:700 10px "Cinzel Decorative",serif;letter-spacing:.14em;color:var(--accent)}
+.achp b{display:block;font-size:16px}
+.achp em{display:block;font-style:normal;font-size:12px;color:var(--sub)}
+.h2 small{font-size:.6em;color:var(--sub);margin-left:10px;letter-spacing:.06em}
+.pbar{height:4px;background:var(--line);margin:8px 0 18px;overflow:hidden}
+.pbar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc2),var(--accent));transition:width .4s}
+.colg{display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:10px}
+.colg .th{width:100%;aspect-ratio:1;height:auto}
+.colg .unk{display:grid;place-items:center;font:700 20px "Cinzel Decorative",serif;color:var(--sub);background:var(--card);border:1px dashed var(--line);border-radius:50%}
+.achg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr));gap:12px}
+.ac{position:relative;padding:16px 16px 16px 58px;border:1px solid var(--line);background:var(--card);opacity:.55;min-height:76px}
+.ac i{position:absolute;left:16px;top:18px;width:28px;height:28px;border-radius:50%;border:1px solid var(--line)}
+.ac b{display:block;font-size:15px}
+.ac span{display:block;font-size:13px;color:var(--sub);line-height:1.6}
+.ac time{display:block;font-size:11px;color:var(--accent);margin-top:4px;font-family:"Cinzel Decorative",serif}
+.ac.got{opacity:1;border-color:color-mix(in srgb,var(--accent) 55%,var(--line))}
+.ac.got i{border-color:var(--accent);background:radial-gradient(circle,color-mix(in srgb,var(--accent) 35%,transparent),transparent 70%)}
+.ac.got i::after{content:"";position:absolute;inset:5px 8px;background:var(--accent);-webkit-mask:var(--crs) center/contain no-repeat;mask:var(--crs) center/contain no-repeat}
+
+/* 診断 */
+.sdw{max-width:640px;margin:26px auto 0}
+.sdc{background:var(--card);border:1px solid var(--line);padding:clamp(22px,5vw,40px);text-align:center;box-shadow:0 14px 34px rgba(0,0,0,.35);animation:sdin .45s both}
+@keyframes sdin{from{opacity:0;translate:0 14px}}
+.sdc h3{font-size:clamp(19px,4.6vw,24px);margin:14px 0 22px;line-height:1.6}
+.sdst .cr{display:block;width:22px;height:30px;margin:0 auto;background:var(--accent);-webkit-mask:var(--crs) center/contain no-repeat;mask:var(--crs) center/contain no-repeat}
+.sdst p{color:var(--sub);margin:0 0 26px}
+.sdn{font:700 13px "Cinzel Decorative",serif;color:var(--sub);letter-spacing:.1em}
+.sdn span{color:var(--accent);font-size:20px}
+.sdo{display:grid;gap:10px}
+.sdo button{font:inherit;font-size:15px;min-height:52px;padding:10px 18px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;text-align:left;transition:border-color .2s,background .2s}
+.sdo button:hover,.sdo button:focus-visible{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.sdb{margin-top:16px;font:inherit;font-size:13px;background:none;border:0;color:var(--sub);cursor:pointer;min-height:40px}
+.sdr .tv{display:block;width:min(230px,60vw);margin:14px auto 0;aspect-ratio:3/5;position:relative}
+.sdr .tv .fg{width:100%;height:100%;object-fit:contain}
+.sdr h3{margin:10px 0 0;font-size:26px}
+.sdr .en2{font:700 13px "Cinzel Decorative",serif;color:var(--accent);letter-spacing:.12em}
+.sdr .wn{font-size:13px;color:var(--sub)}
+.sdp{margin:16px 0 6px;font:700 18px "Cinzel Decorative",serif;color:var(--accent)}
+.sdp b{font-size:46px}
+.sdp small{display:block;font:500 12px var(--font),serif;color:var(--sub)}
+.sdr .catch{margin:10px auto}
+.sdsub{font-size:13px;color:var(--sub)}
+.sdsub a{color:var(--accent)}
+.sdr .bt{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:18px}
+.sdr .lb2{font:700 11px "Cinzel Decorative",serif;letter-spacing:.14em;color:var(--sub)}
+
+/* ひとこと */
+.voice{display:flex;align-items:flex-start;gap:14px;flex-wrap:wrap;max-width:760px}
+.voice>.th{flex:none;width:64px;height:64px}
+.voice .vb{position:relative;flex:1 1 220px;min-width:0;background:var(--card);border:1px solid color-mix(in srgb,var(--cc) 45%,var(--line));padding:14px 18px;border-radius:2px 14px 14px 14px}
+.voice .vb::before{content:"";position:absolute;left:-8px;top:14px;width:14px;height:14px;background:var(--card);border-left:1px solid color-mix(in srgb,var(--cc) 45%,var(--line));border-bottom:1px solid color-mix(in srgb,var(--cc) 45%,var(--line));rotate:45deg}
+.voice .vb b{font-size:13px;color:var(--cc)}
+.voice .vb p{margin:4px 0 0;min-height:1.8em;font-size:16px}
+.voice .vb p::before{content:"「"}
+.voice .vb p::after{content:"」"}
+.vre{display:inline-flex;align-items:center;gap:8px;margin-left:78px;font:inherit;font-size:13px;min-height:40px;padding:0 14px;border:1px solid var(--line);background:transparent;color:var(--sub);cursor:pointer}
+.vre svg{width:13px;height:12px;fill:var(--accent)}
+.vre:hover{border-color:var(--accent);color:var(--accent)}
+
+/* 季節 */
+#season{position:fixed;inset:0;width:100vw;height:100vh;z-index:14;pointer-events:none}
+.ssn{display:flex;align-items:center;justify-content:center;gap:16px;text-align:center;padding:16px 18px;border:1px solid color-mix(in srgb,var(--accent) 55%,transparent);background:linear-gradient(100deg,color-mix(in srgb,var(--acc2) 30%,var(--card)),var(--card),color-mix(in srgb,var(--acc2) 30%,var(--card)))}
+.ssn b{display:block;font:700 clamp(16px,4.4vw,24px) "Cinzel Decorative",serif;letter-spacing:.08em;color:var(--accent)}
+.ssn span{font-size:13px;color:var(--sub)}
+.ssn i{flex:none;width:14px;height:20px;background:var(--accent);-webkit-mask:var(--crs) center/contain no-repeat;mask:var(--crs) center/contain no-repeat}
+.ssn.s-xmas b{color:#fff;text-shadow:0 0 12px rgba(255,255,255,.5)}
+.ssn.s-xmas{background:linear-gradient(100deg,#3a0a18,#1d131b 50%,#0e2a1e)}
+.ssn.s-halloween{background:linear-gradient(100deg,#2a0c02,#120a10 50%,#24062a);border-color:#ff8a3d}
+.ssn.s-halloween b{color:#ffa25c}.ssn.s-halloween i{background:#ffa25c}
+.ssn.s-newyear b{color:#ffd98a}.ssn.s-newyear i{background:#ffd98a}
+
+/* 誕生日 */
+#bdop{position:fixed;inset:0;z-index:90;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 40%,color-mix(in srgb,var(--acc2) 55%,#000),#07040a 72%);cursor:pointer;animation:mmin .6s both;overflow:hidden;padding:20px}
+#bdop.out{animation:mmout .6s both}
+#bdop .cf i{position:absolute;top:-20px;width:var(--w);height:calc(var(--w) * 1.6);background:var(--c);animation:cff var(--t) var(--d) linear infinite}
+@keyframes cff{to{translate:0 calc(100vh + 40px);rotate:var(--r)}}
+.bdin{position:relative;text-align:center;color:#fff}
+.bdf{display:flex;justify-content:center;gap:12px;margin-bottom:12px}
+.bdf .th{width:min(120px,30vw);height:min(120px,30vw);box-shadow:0 0 0 3px #fff,0 0 40px color-mix(in srgb,var(--tc) 80%,transparent);animation:bdpop .8s .3s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes bdpop{from{scale:.3;opacity:0}}
+.bdin small{display:block;font:700 14px "Cinzel Decorative",serif;letter-spacing:.2em;color:#ffd0e2}
+.bdin b{display:block;font:400 clamp(44px,13vw,92px)/1.05 "UnifrakturMaguntia",serif;text-shadow:0 0 24px rgba(255,143,188,.7),3px 3px 0 #c4456f;animation:bdpop .9s .5s both}
+.bdin p{margin:10px 0 20px;font-size:16px}
+.bdin strong{color:#ffd0e2}
+.bdin .more{color:#fff;border-color:#fff}
+.bdin em{display:block;margin-top:18px;font-style:normal;font-size:12px;letter-spacing:.2em;color:rgba(255,255,255,.6)}
+.bdr{position:absolute;z-index:6;top:18px;left:-6px;padding:6px 18px 6px 14px;background:linear-gradient(90deg,var(--acc2),var(--accent));color:#fff;font:700 13px "Cinzel Decorative",serif;letter-spacing:.12em;clip-path:polygon(0 0,100% 0,calc(100% - 10px) 50%,100% 100%,0 100%);box-shadow:0 6px 16px rgba(0,0,0,.4)}
+
+/* めめの囁き */
+.whisper{margin:10px 0 0;font-size:14px;color:var(--accent);letter-spacing:.06em;opacity:.85}
+.whisper::before{content:"♡ "}
+#memeop .cnt{position:absolute;left:0;right:0;bottom:calc(14vh + 64px);text-align:center;font-size:14px;letter-spacing:.14em;color:#ffb3cf;animation:mmin 1s 2.2s both}
+
+/* BGMボタン */
+#bgmb{position:fixed;z-index:18;left:14px;bottom:22px;width:44px;height:44px;opacity:.85;border-radius:50%;border:1px solid color-mix(in srgb,var(--accent) 55%,transparent);background:color-mix(in srgb,var(--bg) 85%,transparent);color:var(--accent);display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.4);padding:0}
+#bgmb svg{width:22px;height:22px;fill:currentColor;opacity:.75}
+#bgmb .eq{display:none;align-items:flex-end;gap:3px;height:18px}
+#bgmb .eq i{width:3px;background:currentColor;animation:eq .9s ease-in-out infinite}
+#bgmb .eq i:nth-child(2){animation-delay:.3s}#bgmb .eq i:nth-child(3){animation-delay:.6s}
+@keyframes eq{0%,100%{height:4px}50%{height:18px}}
+#bgmb.on svg{display:none}#bgmb.on .eq{display:flex}
+#bgmb.on{background:color-mix(in srgb,var(--accent) 18%,var(--bg))}
+@media(prefers-reduced-motion:reduce){#bgmb .eq i{animation:none;height:10px}}
+</style>
+<style>
+/* ===== 最深部 ===== */
+#app{position:relative}
+.frag{position:absolute;z-index:5;width:40px;height:40px;padding:0;border:0;background:none;cursor:pointer;opacity:.22;animation:frg 3.6s ease-in-out infinite}
+.frag::before{content:"";position:absolute;inset:9px 12px;background:var(--accent);-webkit-mask:var(--crs) center/contain no-repeat;mask:var(--crs) center/contain no-repeat;rotate:180deg}
+.frag:hover,.frag:focus-visible{opacity:.6}
+.frag.got{animation:frgot .7s forwards}
+@keyframes frg{0%,100%{opacity:.14}50%{opacity:.34}}
+@keyframes frgot{to{opacity:0;scale:3;filter:blur(4px)}}
+.frg{display:flex;flex-wrap:wrap;gap:8px}
+.frg span{position:relative;width:52px;height:64px;display:grid;place-items:center;border:1px dashed var(--line);font-size:24px;font-weight:800;color:var(--sub)}
+.frg span.on{border:1px solid var(--accent);color:var(--ink);box-shadow:0 0 14px color-mix(in srgb,var(--accent) 35%,transparent)}
+.frg small{position:absolute;top:3px;left:0;right:0;text-align:center;font:700 10px "Cinzel Decorative",serif;color:var(--accent)}
+.frn{margin-bottom:26px}
+.abwrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin:0 0 22px;animation:abg 2.6s infinite}
+.abwrap p{margin:0;color:var(--accent);letter-spacing:.12em}
+.abc{position:relative;display:block;width:170px;aspect-ratio:3/4.4;background:#000;border:1px solid var(--accent);overflow:hidden;text-decoration:none;color:#fff;box-shadow:0 0 30px color-mix(in srgb,var(--accent) 45%,transparent)}
+.abc .ab-n{position:absolute;inset:0;display:grid;place-items:center;font:400 64px "UnifrakturMaguntia",serif;color:var(--accent);opacity:.5;animation:abg 1.7s infinite}
+.abc .ab-f{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.06) 0 1px,transparent 1px 3px)}
+.abc .nm{position:absolute;left:0;right:0;bottom:0;padding:12px;background:linear-gradient(transparent,#000)}
+.abc small{display:block;font:700 10px "Cinzel Decorative",serif;letter-spacing:.16em;color:var(--accent)}
+.abc b{font-size:18px}
+@keyframes abg{0%,92%,100%{translate:0;filter:none}93%{translate:-3px 0;filter:hue-rotate(40deg)}95%{translate:3px 1px}97%{translate:-1px 0;filter:invert(.1)}}
+.abyss{min-height:100svh;display:grid;place-items:center;text-align:center;padding:120px 22px 80px;background:radial-gradient(ellipse at 50% 30%,rgba(120,0,30,.35),transparent 60%),#000;color:#f3e6ea}
+.abin{max-width:620px}
+.ab-cr{display:block;width:20px;height:28px;margin:0 auto 14px;background:#ff2a4d;-webkit-mask:var(--crs) center/contain no-repeat;mask:var(--crs) center/contain no-repeat;rotate:180deg;animation:mmin 2s both}
+.abyss small{font:700 12px "Cinzel Decorative",serif;letter-spacing:.3em;color:#ff4d6d;animation:mmin 2s .3s both}
+.abyss h1{margin:6px 0 34px;font-size:clamp(30px,8vw,48px);letter-spacing:.2em;animation:mmin 2s .5s both,abg 4s 3s infinite}
+.abl p{margin:0 0 14px;font-size:16px;line-height:2;opacity:0;animation:abin 1.6s var(--d) forwards}
+@keyframes abin{from{opacity:0;translate:0 10px;filter:blur(3px)}to{opacity:1;translate:0;filter:none}}
+.abr{opacity:0;animation:abin 2s var(--d) forwards}
+.abimg{display:block;max-width:100%;max-height:70vh;margin:30px auto 0;border:1px solid #5a1020}
+.abm{margin:30px 0 10px;font-size:17px;line-height:2}
+.abs{color:#c98e98;margin:0 0 30px}
+@media(prefers-reduced-motion:reduce){.abl p,.abr{opacity:1;animation:none}}
+</style>
+<style>
+/* ===== 追加機能 その2 ===== */
+#cfx{position:fixed;inset:0;width:100vw;height:100vh;z-index:13;pointer-events:none}
+/* 立ち絵が動く */
+.vis .fg{transform:translate3d(calc(var(--px,0) * 14px),calc(var(--py,0) * 8px),0)}
+.vis .bign{translate:calc(var(--px,0) * -22px) calc(var(--py,0) * -10px)}
+.vis::before,.vis::after{translate:calc(var(--px,0) * -8px) calc(var(--py,0) * -5px)}
+.kvf{transform:translate3d(calc(var(--px,0) * 16px),calc(var(--py,0) * 8px),0)}
+.kv .ring{translate:calc(var(--px,0) * -14px) calc(var(--py,0) * -8px)}
+.kvt{translate:calc(var(--px,0) * -6px) 0}
+/* プロフィールカード */
+.cardov{position:fixed;inset:0;z-index:95;display:grid;place-items:center;padding:16px;background:rgba(6,3,8,.96);animation:mmin .3s both;overflow:auto;color-scheme:dark}
+.cdin .more{color:#ff8fbc;border-color:#ff8fbc;background:transparent}
+.cdin p{color:#bf9fb0!important}
+.cdin{text-align:center;max-width:520px;width:100%}
+.cdin img{display:block;width:100%;height:auto;max-height:72vh;object-fit:contain;border:1px solid var(--line);box-shadow:0 20px 50px rgba(0,0,0,.6);-webkit-touch-callout:default;user-select:auto}
+.cdin p{font-size:13px;color:var(--sub);margin:12px 0}
+.cdin .bt{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+/* 時間帯の空 */
+#sky{position:fixed;inset:0;z-index:12;pointer-events:none;opacity:0;transition:opacity 2s}
+html.tod-morning #sky{opacity:1;background:linear-gradient(180deg,rgba(255,196,170,.16),rgba(255,214,190,.05) 40%,transparent 65%);mix-blend-mode:screen}
+html.tod-day #sky{opacity:1;background:linear-gradient(180deg,rgba(200,210,255,.12),transparent 55%);mix-blend-mode:screen}
+html.tod-evening #sky{opacity:1;background:linear-gradient(0deg,rgba(255,120,80,.16),rgba(200,80,160,.08) 45%,transparent 75%);mix-blend-mode:screen}
+html.ura #sky,html.ushi #sky{opacity:0}
+.todm{margin:16px 0 0;font-size:15px;letter-spacing:.1em;color:var(--sub);animation:fin 3s both}
+html.ushi .todm{display:none}
+/* 最近見た子 */
+.recent{display:flex;gap:14px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:thin}
+.recent a{flex:none;width:76px;text-align:center;text-decoration:none;color:var(--ink);font-size:12px}
+.recent .th{width:68px;height:68px;margin:0 auto 6px}
+.recent a span:last-child{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* レアなオープニング */
+#op.rareop .cl{background:radial-gradient(ellipse at 100% 45%,color-mix(in srgb,var(--cc) 40%,#1a0d05),#050204 75%)}
+#op.rareop .cr{background:radial-gradient(ellipse at 0% 45%,color-mix(in srgb,var(--cc) 40%,#1a0d05),#050204 75%)}
+#op.rareop .rl{position:absolute;left:50%;top:45%;width:0;height:0;z-index:1;animation:rrot 18s linear infinite}
+#op.rareop .rl i{position:absolute;left:-2px;top:0;width:4px;height:70vmax;transform-origin:2px 0;rotate:var(--a);background:linear-gradient(rgba(255,217,138,.35),transparent 70%)}
+@keyframes rrot{to{rotate:360deg}}
+#op.rareop .lg{position:relative;z-index:2}
+#op.rareop .rf{display:block;width:min(46vw,220px);height:min(56vh,360px);margin:0 auto 10px;animation:rfin 1.4s .2s both}
+@keyframes rfin{from{opacity:0;translate:0 30px}}
+#op.rareop .rf .fg{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0 24px rgba(255,217,138,.6))}
+#op.rareop em{display:block;font:700 13px "Cinzel Decorative",serif;font-style:normal;letter-spacing:.3em;color:#ffd98a;animation:opin 1s .6s both}
+#op.rareop b{color:#fff3d6;text-shadow:0 0 20px rgba(255,217,138,.7)}
+#op.rareop p{margin:12px 0 0;font-size:14px;color:#ffe6b8;letter-spacing:.08em;animation:opin 1s 1.2s both}
+#op.rareop.open .rl{opacity:0;transition:opacity .6s}
+@media(prefers-reduced-motion:reduce){.vis .fg,.kvf{transform:none}}
+</style>
+<style>
+/* 季節・キャラの演出は文字や絵の後ろに */
+#season,#cfx{z-index:-1!important}
+.kv{background-color:transparent!important}
+</style>
+<style>
+/* ===== 実績全解除 ===== */
+#endop{position:fixed;inset:0;z-index:96;background:#000;color:#f3e6ea;overflow:hidden;cursor:pointer;animation:mmin 1.2s both}
+#endop.out{animation:mmout .6s both}
+#endop .er{position:absolute;left:0;right:0;top:0;text-align:center;padding:0 20px;animation:eroll var(--dur) linear .8s both}
+@keyframes eroll{from{transform:translateY(100vh)}to{transform:translateY(-100%)}}
+#endop.fin .er{opacity:0;transition:opacity .8s}
+.er-h{padding-bottom:60px}
+.er-h small,.er-w>small{display:block;font:700 12px "Cinzel Decorative",serif;letter-spacing:.3em;color:#e8c66a}
+.er-h b{display:block;font:400 clamp(48px,13vw,96px)/1.1 "UnifrakturMaguntia",serif;color:#fff3d6;text-shadow:0 0 24px rgba(232,198,106,.6)}
+.er-w{margin:0 auto 70px;max-width:420px}
+.er-w h3{margin:4px 0 22px;font-size:22px;letter-spacing:.12em}
+.er-c{display:flex;align-items:center;gap:14px;text-align:left;margin:0 auto 14px;max-width:320px}
+.er-c .th{width:52px;height:52px;flex:none}
+.er-c b{display:block;font-size:17px}
+.er-c small{display:block;font-size:11px;color:#bf9fb0;letter-spacing:.06em}
+.er-fin{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;padding:24px;opacity:0;pointer-events:none;transition:opacity 1.6s .4s;overflow:auto}
+#endop.fin .er-fin{opacity:1;pointer-events:auto}
+.er-fin i{display:block;width:22px;height:30px;margin-bottom:12px;background:#e8c66a;-webkit-mask:var(--crs) center/contain no-repeat;mask:var(--crs) center/contain no-repeat}
+.er-fin b{font:700 clamp(30px,8vw,52px) "Cinzel Decorative",serif;letter-spacing:.12em;color:#fff3d6;text-shadow:0 0 20px rgba(232,198,106,.55)}
+.er-fin img{max-width:min(100%,520px);max-height:50vh;margin:20px 0 0;border:1px solid #6a5420}
+.er-fin p{margin:20px 0 0;font-size:16px;line-height:2}
+.er-fin .sg{margin-top:6px;color:#c9b483}
+.er-fin .bt{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:26px}
+.er-fin .more{color:#e8c66a;border-color:#e8c66a;background:transparent}
+#endop .skip{position:absolute;right:12px;bottom:12px;z-index:2;padding:4px 10px;background:#000;font-size:11px;letter-spacing:.2em;color:rgba(255,255,255,.45)}
+#endop.fin .skip{display:none}
+.clr{display:flex;flex-wrap:wrap;align-items:center;gap:16px;padding:20px 22px;margin:6px 0 34px;border:1px solid #e8c66a;background:linear-gradient(110deg,rgba(232,198,106,.16),transparent 60%),var(--card);box-shadow:0 0 30px rgba(232,198,106,.18)}
+.clr>i{flex:none;width:20px;height:28px;background:#e8c66a;-webkit-mask:var(--crs) center/contain no-repeat;mask:var(--crs) center/contain no-repeat}
+.clr>div:not(.bt){flex:1 1 200px}
+.clr b{display:block;font:700 20px "Cinzel Decorative",serif;letter-spacing:.12em;color:#e8c66a}
+.clr span{font-size:13px;color:var(--sub)}
+.clr .bt{display:flex;flex-wrap:wrap;gap:10px}
+.clr .more{color:#e8c66a;border-color:#e8c66a}
+.clr .more:hover,.er-fin .more:hover{color:#120c11!important;background:#e8c66a!important}
+/* 金のしるし（全解除した人だけが使える） */
+html.gold:not(.ura):not(.ushi){--accent:#e8c66a!important;--acc2:#8a6a1e!important;--line:#4a3a1c!important}
+html.gold .logo b{text-shadow:0 0 14px rgba(232,198,106,.55)}
+html.gold .logo::after{content:"";position:absolute;left:-2px;top:-12px;width:20px;height:12px;background:#e8c66a;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2020%2012%27%3E%3Cpath%20d%3D%27M0%2012L2%202l5%205%203-7%203%207%205-5%202%2010z%27/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2020%2012%27%3E%3Cpath%20d%3D%27M0%2012L2%202l5%205%203-7%203%207%205-5%202%2010z%27/%3E%3C/svg%3E") center/contain no-repeat;rotate:-18deg}
+html.gold .logo{position:relative}
+</style>
+<style>
+/* 動作確認ページ */
+.dbg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr));gap:10px;margin-bottom:10px}
+.dbb{display:block;text-align:left;font:inherit;padding:14px 16px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.dbb:hover{border-color:var(--accent)}
+.dbb b{display:block;font-size:15px;color:var(--accent)}
+.dbb span{display:block;font-size:12px;color:var(--sub);line-height:1.6}
+.dbcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:12px}
+.dbc{text-align:center;text-decoration:none;color:var(--ink);font-size:12px}
+.dbc .th{width:60px;height:60px;margin:0 auto 4px}
+.dbc em{font-style:normal;color:var(--accent);font-size:11px}
+html.dbgfrag .frag{opacity:1!important;animation:none;outline:2px dashed var(--accent);outline-offset:2px}
+code{font-family:ui-monospace,monospace;background:var(--card);padding:1px 5px;border:1px solid var(--line)}
+</style>
 <main id="app"></main>
 <div class="lb" id="lb" role="dialog" aria-modal="true"></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -817,7 +1084,7 @@ const W = id => WORLDS.find(w => w.id === id);
 const C = id => CHARS.find(c => c.id === id);
 const EN = x => x.en || String(x.id || '').toUpperCase();
 const NAV = [['home','HOME','トップ'],['news','NEWS','更新履歴'],['chars','CHARACTER','キャラクター'],['worlds','WORLD','世界観'],['relations','RELATION','関係図'],['talks','TALK','掛け合い'],['gallery','GALLERY','ギャラリー'],['prompts','PROMPT','配布']];
-const NAV2 = [...NAV, ['birthdays','BIRTHDAY','誕生日'], ['compare','COMPARE','2人比較'], ['about','ABOUT','リンク']];
+const NAV2 = [...NAV, ['birthdays','BIRTHDAY','誕生日'], ['compare','COMPARE','2人比較'], ['favs','FAVORITE','お気に入り'], ['shindan','DIAGNOSIS','うちの子診断'], ['collection','COLLECTION','コレクション'], ['about','ABOUT','リンク']];
 let gid = 0, ro = null, wf = 'all', nf = 'all';
 /* 更新履歴：手書きの NEWS ＋ added から自動生成 */
 const ymd = v => { const m = String(v || '').match(/(\d{4})\D+(\d{1,2})\D+(\d{1,2})/); return m ? `${m[1]}.${m[2].padStart(2, '0')}.${m[3].padStart(2, '0')}` : ''; };
@@ -884,16 +1151,24 @@ const chips = () => `<div class="chips">${[['all','すべて'], ...WORLDS.map(w 
 
 function cc(c) {
   const w = W(c.world) || {};
-  return `<a class="cc" href="#c-${esc(c.id)}" style="--cc:${esc(c.color)}"><span class="dots"></span>${fig(c)}${isNew(c.added) ? '<span class="nw">NEW</span>' : ''}<span class="wl">${esc(w.name)}</span><span class="nm"><small>${esc(EN(c))}</small><b>${esc(c.name)}</b></span></a>`;
+  return `<a class="cc" href="#c-${esc(c.id)}" style="--cc:${esc(c.color)}"><span class="dots"></span>${fig(c)}${isFav(c.id) ? `<span class="fv" aria-label="お気に入り">${FHEART}</span>` : ''}${isNew(c.added) ? '<span class="nw">NEW</span>' : ''}<span class="wl">${esc(w.name)}</span><span class="nm"><small>${esc(EN(c))}</small><b>${esc(c.name)}</b></span></a>`;
 }
 function wb(w) {
   const t = w.theme, cs = CHARS.filter(c => c.world === w.id).slice(0, 3);
   return `<a class="wb" href="#w-${esc(w.id)}" style="--wbg:${esc(t.bg)};--wink:${esc(t.ink)};--wsub:${esc(t.sub)};--wacc:${esc(t.accent)};--wf:'${esc(t.font)}';--wen:'${esc(t.enFont || 'Oswald')}'"><span class="big">${esc(EN(w))}</span><span class="tx"><span class="m">${esc(w.mood)}</span><h3>${esc(w.name)}</h3><p>${esc(w.desc)}</p><span class="more">VIEW MORE</span></span><span class="fs">${cs.map(c => fig(c)).join('')}</span></a>`;
 }
 
+/* トップの立ち絵：読み込むたびにランダム（なるべく違う世界の子が並ぶように選ぶ） */
+let KVP = null;
+function kvPicks() {
+  if (KVP && KVP.every(c => CHARS.includes(c))) return KVP;
+  const pool = [...CHARS].sort(() => Math.random() - .5), n = Math.min(5, pool.length), out = [], used = new Set();
+  pool.forEach(c => { if (out.length < n && !used.has(c.world)) { out.push(c); used.add(c.world); } });
+  pool.forEach(c => { if (out.length < n && !out.includes(c)) out.push(c); });
+  return KVP = out;
+}
 function home() {
-  const picks = [];
-  for (let i = 0; picks.length < Math.min(5, CHARS.length) && i < CHARS.length; i++) WORLDS.forEach(w => { const c = CHARS.filter(x => x.world === w.id)[i]; if (c && picks.length < 5) picks.push(c); });
+  const picks = kvPicks();
   const order = picks.length > 2 ? [picks[3], picks[1], picks[0], picks[2], picks[4]].filter(Boolean) : picks;
   const mid = (order.length - 1) / 2;
   const kvf = order.map((c, i) => `<a href="#c-${esc(c.id)}" style="--h:${100 - Math.abs(i - mid) * 14}%;--d:${.15 + Math.abs(i - mid) * .18}s;z-index:${5 - Math.round(Math.abs(i - mid))}">${fig(c)}</a>`).join('');
@@ -902,9 +1177,11 @@ function home() {
   const deco = [['#fff', 8, 20, 46], ['#ffc4dc', 70, 12, 38], ['#cfc4ff', 30, 60, 42], ['#bfe8ff', 85, 55, 34]].map(([c, x, y, r]) => `<span class="blob" style="left:${x - r / 2}%;top:${y - r / 2}%;width:${r}vw;height:${r}vw;background:${c}"></span>`).join('')
     + Array.from({length: 18}, () => `<span class="spk" style="left:${(rnd() * 96).toFixed(1)}%;top:${(rnd() * 70).toFixed(1)}%;--s:${(8 + rnd() * 18).toFixed(0)}px;--d:${(rnd() * 2.4).toFixed(2)}s">${star}</span>`).join('');
   return `<section class="kv"><span class="moon"></span><span class="ring"></span>${deco}<span class="lace"></span><div class="kvf">${kvf}</div><div class="fade"></div>
-    <div class="kvt"><h1>${esc(SITE.en || SITE.title)}</h1><p class="j">${esc(SITE.sub || SITE.title)}</p><p class="ushim">……こんな時間に、誰に会いに来たの？</p></div><span class="scr">SCROLL</span></section>
-  ${bdayBanner()}
+    <div class="kvt"><h1>${esc(SITE.en || SITE.title)}</h1><p class="j">${esc(SITE.sub || SITE.title)}</p><p class="ushim">……こんな時間に、誰に会いに来たの？</p>${todLine()}</div><span class="scr">SCROLL</span></section>
+  ${bdayBanner()}${seasonBanner()}
   ${NEWSL().length ? `<section class="sec nwrap"><div>${sh('NEWS', '更新履歴')}<a class="more" href="#news">VIEW ALL</a></div><ul class="news">${NEWSL().slice(0, 5).map(n => ni(n)).join('')}</ul></section>` : ''}
+  ${voiceSec()}
+  ${recentSec()}
   ${todaySec()}
   <section class="sec intro"${NEWSL().length ? ' style="padding-top:0"' : ''}>${sh('INTRODUCTION', 'はじめに')}<p>${esc(SITE.intro)}</p>
     <div class="stat"><div><b>${WORLDS.length}</b><span>WORLDS ／ 世界</span></div><div><b>${CHARS.length}</b><span>CHARACTERS ／ キャラクター</span></div>${GALLERY.length ? `<div><b>${GALLERY.length}</b><span>ILLUSTRATIONS ／ イラスト</span></div>` : ''}</div>
@@ -946,11 +1223,11 @@ function charPage(c) {
   return `<section class="cs" style="--cc:${esc(c.color)}"><div class="csbg"></div><div class="dots"></div>
   <div class="tabs">${WORLDS.map(x => { const f = CHARS.find(y => y.world === x.id); return f ? `<a class="tab${x.id === c.world ? ' on' : ''}" href="#c-${esc(f.id)}">${esc(x.name)}</a>` : ''; }).join('')}</div>
   <div class="thumbs">${same.map(x => `<a class="th${x === c ? ' on' : ''}" href="#c-${esc(x.id)}" style="--tc:${esc(x.color)}" aria-label="${esc(x.name)}">${fig(x, 1)}</a>`).join('')}</div>
-  <div class="csm"><div class="vis" data-vc="${esc(c.id)}"><span class="bign">${esc(EN(c))}</span><span class="wm">© ${esc(SITE.author || SITE.en || '')}</span>${fig(c.variants && c.variants[vi(c)] ? {...c, image: c.variants[vi(c)].image} : c)}${(c.variants || []).length > 1 ? `<div class="vsw" role="group" aria-label="差分">${c.variants.map((v, i) => `<button data-var="${i}" aria-pressed="${i === vi(c)}">${esc(v.label)}</button>`).join('')}</div>` : ''}${same.length > 1 ? `<a class="arw l" href="#c-${esc(prev.id)}" aria-label="前のキャラ">←</a><a class="arw r" href="#c-${esc(next.id)}" aria-label="次のキャラ">→</a>` : ''}</div>
+  <div class="csm"><div class="vis" data-vc="${esc(c.id)}">${bdRibbon(c)}<span class="bign">${esc(EN(c))}</span><span class="wm">© ${esc(SITE.author || SITE.en || '')}</span>${fig(c.variants && c.variants[vi(c)] ? {...c, image: c.variants[vi(c)].image} : c)}${(c.variants || []).length > 1 ? `<div class="vsw" role="group" aria-label="差分">${c.variants.map((v, i) => `<button data-var="${i}" aria-pressed="${i === vi(c)}">${esc(v.label)}</button>`).join('')}</div>` : ''}${same.length > 1 ? `<a class="arw l" href="#c-${esc(prev.id)}" aria-label="前のキャラ">←</a><a class="arw r" href="#c-${esc(next.id)}" aria-label="次のキャラ">→</a>` : ''}</div>
   <div class="info"><a class="wn" href="#chars">← 一覧</a>　<a class="wn" href="#w-${esc(w.id)}">${esc(w.name)}</a><h1>${esc(c.name)}</h1><div class="ro">${esc(EN(c))}</div>${c.kana && c.kana !== c.name ? `<div class="kn">${esc(c.kana)}</div>` : ''}
     ${c.role ? `<span class="role">${esc(c.role)}</span>` : ''}<div>${(c.tags || []).map(t => `<span class="tg">${esc(t)}</span>`).join('')}</div>
-    <div class="acts2"><button data-share="${esc(c.id)}">リンクを共有</button><a href="#compare" data-cmp="${esc(c.id)}">この子と比べる</a></div>
-    ${c.catch ? `<p class="catch">${esc(c.catch)}</p>` : ''}
+    <div class="acts2">${favBtn(c)}<button data-share="${esc(c.id)}">リンクを共有</button><button data-card="${esc(c.id)}">カードを保存</button><a href="#compare" data-cmp="${esc(c.id)}">この子と比べる</a></div>
+    ${c.catch ? `<p class="catch">${esc(c.catch)}</p>` : ''}${c.id === 'meme' ? `<p class="whisper">${esc(memeLine())}</p>` : ''}
     ${(c.profile || []).length ? `<h2 class="h2">PROFILE</h2><dl class="prof">${c.profile.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>` : ''}
     <h2 class="h2">COLOR</h2>${swatches(c)}
     ${c.story ? `<h2 class="h2">STORY</h2>${c.story.split(/\n+/).map(p => `<p>${esc(p)}</p>`).join('')}` : ''}
@@ -1178,7 +1455,574 @@ const unlocked = () => { try { return sessionStorage.getItem('oc-sec') === '1'; 
 const secretPage = () => { const S = SEC(); if (!S) return notFound();
   if (!unlocked()) return `<section class="lock"><div class="lk"><i></i><h1>${esc(S.lockTitle || 'この先は、合言葉が必要です')}</h1><form id="pw"><input id="pwi" type="password" autocomplete="off" placeholder="合言葉" aria-label="合言葉"><button class="more" type="submit">OPEN</button></form><p class="pwmsg" id="pwmsg" role="status"></p></div></section>`;
   return `<section class="sec" style="padding-top:140px">${sh('SECRET', S.title || '秘密の部屋')}${S.lead ? `<p style="max-width:40em">${esc(S.lead)}</p>` : ''}<div class="lore" style="margin-top:24px">${(S.sections || []).map(x => `<section><h3>${esc(x.h)}</h3><p>${esc(x.t)}</p></section>`).join('')}</div><p style="margin-top:30px"><button class="more" data-relock>LOCK</button></p></section>`; };
-const pages = {home, news: newsPage, talks: talksPage, chars: charsPage, worlds: worldsPage, relations: relPage, gallery: galPage, prompts: promptsPage, about: aboutPage, birthdays: birthdaysPage, compare: comparePage, secret: secretPage};
+/* ===================== 追加機能 ===================== */
+const LS = {get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }};
+const FHEART = '<svg viewBox="0 0 20 18" aria-hidden="true"><path d="M10 18 1.5 9.6C-1 7 0 1.5 5 1c2.5-.2 4 1.3 5 3 1-1.7 2.5-3.2 5-3 5 .5 6 6 3.5 8.6z"/></svg>';
+const todayKey = () => { const d = new Date(); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
+
+/* ---- 来た回数（1回の訪問につき1カウント） ---- */
+let VISITS = LS.get('oc-visits', 0);
+try { if (!sessionStorage.getItem('oc-v')) { sessionStorage.setItem('oc-v', '1'); VISITS++; LS.set('oc-visits', VISITS); } } catch (e) {}
+VISITS = Math.max(1, VISITS);
+function memeLine(n = VISITS) {
+  if (n <= 1) return 'はじめまして。……これから、よろしくね';
+  if (n === 2) return 'また来てくれたんだ。うれしいな';
+  if (n < 5) return `今日で${n}回目。ちゃんと、覚えてるよ`;
+  if (n < 10) return `……${n}回目。数えてるの、気づいてた？`;
+  if (n < 20) return `${n}回も来てくれた。もう、わたしに会いに来てるんだよね`;
+  if (n < 30) return `${n}回目。昨日も、その前も、ずっと見てたよ`;
+  return `${n}回目。……もう、どこにも行かないでね`;
+}
+
+/* ---- お気に入り ---- */
+let FAV = LS.get('oc-fav', []).filter(id => C(id));
+const isFav = id => FAV.includes(id);
+function toggleFav(id) {
+  FAV = isFav(id) ? FAV.filter(x => x !== id) : [...FAV, id]; LS.set('oc-fav', FAV);
+  if (FAV.length >= 1) ach('fav1'); if (FAV.length >= 5) ach('fav5');
+  return isFav(id);
+}
+const favBtn = c => `<button class="favb${isFav(c.id) ? ' on' : ''}" data-fav="${esc(c.id)}" aria-pressed="${isFav(c.id)}">${FHEART}<span>${isFav(c.id) ? 'お気に入り済み' : 'お気に入り'}</span></button>`;
+const favsPage = () => { const cs = FAV.map(C).filter(Boolean);
+  return `<section class="sec" style="padding-top:140px">${sh('FAVORITE', 'お気に入り')}
+  <p class="note">キャラのページで「お気に入り」を押すと、ここに集まります。この端末のブラウザにだけ保存されます。</p>
+  ${cs.length ? `<div class="grid favg">${cs.map(cc).join('')}</div>` : `<div class="fempty">${FHEART}<p>まだ誰もいません。<br>気になる子のページで、ハートを押してみてください。</p><a class="more" href="#chars">CHARACTERS</a></div>`}</section>`; };
+
+/* ---- 実績・コレクション ---- */
+const ACHS = [
+  ['first', 'はじめまして', 'はじめてサイトに来た'],
+  ['chars5', '出会い', '5人のページを見た'],
+  ['charsHalf', '半分まで', '半数のキャラのページを見た'],
+  ['charsAll', '全員集合', '全員のページを見た'],
+  ['worlds', '世界をめぐる', 'すべての世界観のページを見た'],
+  ['talk', '立ち聞き', '掛け合いページを見た'],
+  ['fav1', '推しができた', 'はじめてお気に入りに登録した'],
+  ['fav5', '箱推し', '5人以上をお気に入りに登録した'],
+  ['shindan', '診断済み', 'うちの子診断をした'],
+  ['random', '気まぐれ', '今日のうちの子でRANDOMを5回押した'],
+  ['bgm', '音のある部屋', 'BGMを流した'],
+  ['visit10', '常連さん', '10回訪れた'],
+  ['bday', 'おめでとう', '誰かの誕生日に訪れた'],
+  ['season', '季節のおとずれ', '季節のイベント中に訪れた'],
+  ['ura', '裏の顔', '裏モードを見つけた', 'ノックは、何度も'],
+  ['meme', 'ずっと、見てる', 'あの子に見つめられた', 'あの子は、見ている'],
+  ['ushi', '丑三つ時', '夜中の2時台に訪れた', '眠れない夜に'],
+  ['egg', '迷子の先で', '404ページの秘密を見つけた', '迷子になったら'],
+  ['secret', '扉の向こう', '合言葉の扉をひらいた', '合言葉を、知っている'],
+  ['frag1', '欠片', '裏側で、欠片を拾った', '裏側に、何かが落ちている'],
+  ['fragAll', 'そろった言葉', '欠片をすべて集めた', '……'],
+  ['abyss', '最深部', 'いちばん深い場所にたどり着いた', '……'],
+  ['rare', '百にひとつ', 'めったに出ないオープニングを見た', '百にひとつ'],
+  ['visit30', 'もう帰れない', '30回訪れた', '……'],
+  ['complete', 'すべてを見た者', 'ほかの実績をすべて解除した', '……'],
+];
+let AS = Object.assign({seen: [], worlds: [], got: {}, rnd: 0}, LS.get('oc-ach', {}));
+const saveA = () => LS.set('oc-ach', AS);
+let achQ = [], achBusy = false;
+function ach(k) {
+  if (AS.got[k] || !ACHS.some(a => a[0] === k)) return;
+  AS.got[k] = todayKey(); saveA(); achQ.push(k); achPop();
+  if (k === 'complete') setTimeout(() => endingShow(), 4200);
+  if (k !== 'complete' && ACHS.every(a => a[0] === 'complete' || AS.got[a[0]])) ach('complete');
+}
+function achPop() {
+  if (achBusy || !achQ.length) return;
+  if (document.getElementById('op') || document.getElementById('memeop') || document.getElementById('bdop')) { setTimeout(achPop, 800); return; }
+  achBusy = true; const k = achQ.shift(), a = ACHS.find(x => x[0] === k);
+  const el = document.createElement('a'); el.className = 'achp'; el.href = '#collection'; el.setAttribute('role', 'status');
+  el.innerHTML = `<i></i><span><small>ACHIEVEMENT ／ 実績解除</small><b>${esc(a[1])}</b><em>${esc(a[2])}</em></span>`;
+  document.body.appendChild(el); requestAnimationFrame(() => el.classList.add('on'));
+  setTimeout(() => { el.classList.remove('on'); setTimeout(() => { el.remove(); achBusy = false; achPop(); }, 450); }, 3200);
+}
+function seeChar(id) {
+  if (!AS.seen.includes(id)) { AS.seen.push(id); saveA(); }
+  const n = AS.seen.filter(C).length, all = CHARS.length;
+  if (n >= 5) ach('chars5'); if (n >= Math.ceil(all / 2)) ach('charsHalf'); if (n >= all) ach('charsAll');
+}
+function seeWorld(id) { if (!AS.worlds.includes(id)) { AS.worlds.push(id); saveA(); } if (WORLDS.every(w => AS.worlds.includes(w.id))) ach('worlds'); }
+let collectionPage = () => {
+  const got = ACHS.filter(a => AS.got[a[0]]).length, seen = CHARS.filter(c => AS.seen.includes(c.id)).length;
+  return `<section class="sec" style="padding-top:140px">${sh('COLLECTION', 'コレクション')}
+  <p class="note">この端末で見たキャラと、解除した実績の記録です。（来た回数：${VISITS}回）</p>
+  <h3 class="h2">CHARACTERS <small>${seen} / ${CHARS.length}</small></h3><div class="pbar"><i style="width:${(seen / Math.max(1, CHARS.length) * 100).toFixed(1)}%"></i></div>
+  <div class="colg">${CHARS.map(c => AS.seen.includes(c.id) ? `<a href="#c-${esc(c.id)}" class="th" style="--tc:${esc(c.color)}" title="${esc(c.name)}">${fig(c, 1)}</a>` : `<span class="th unk" aria-label="まだ会っていない">?</span>`).join('')}</div>
+  <h3 class="h2">ACHIEVEMENTS <small>${got} / ${ACHS.length}</small></h3><div class="pbar"><i style="width:${(got / ACHS.length * 100).toFixed(1)}%"></i></div>
+  <div class="achg">${ACHS.map(([k, n, d, hint]) => AS.got[k] ? `<div class="ac got"><i></i><b>${esc(n)}</b><span>${esc(d)}</span><time>${esc(AS.got[k])}</time></div>` : `<div class="ac"><i></i><b>${hint ? '？？？' : esc(n)}</b><span>${esc(hint || d)}</span></div>`).join('')}</div>
+  <p style="margin-top:30px"><button class="more" data-achreset>記録をリセット</button></p></section>`;
+};
+
+/* ---- うちの子診断 ---- */
+const SD = () => typeof SHINDAN === 'undefined' ? null : SHINDAN;
+let sdAns = [];
+const sdPool = () => { const S = SD(); return S ? Object.keys(S.types).filter(C) : []; };
+function shindanPage() {
+  const S = SD(); if (!S || !sdPool().length) return `<section class="sec" style="padding-top:140px">${sh('DIAGNOSIS', 'うちの子診断')}<p class="empty">準備中です</p></section>`;
+  return `<section class="sec" style="padding-top:140px">${sh('DIAGNOSIS', 'うちの子診断')}<div class="sdw" id="sdw">${sdStep()}</div></section>`;
+}
+function sdStep() {
+  const S = SD(), qs = S.questions, i = sdAns.length;
+  if (i === 0 && !sdStarted) return `<div class="sdc sdst"><i class="cr"></i><h3>${esc(S.title || 'あなたに近いのは、どの子？')}</h3><p>${qs.length}つの質問に答えると、いちばん近いうちの子がわかります。</p><button class="more" data-sdgo>START</button></div>`;
+  if (i < qs.length) { const q = qs[i];
+    return `<div class="sdc"><div class="sdn"><span>Q${i + 1}</span> / ${qs.length}</div><div class="pbar"><i style="width:${(i / qs.length * 100).toFixed(0)}%"></i></div><h3>${esc(q.q)}</h3><div class="sdo">${q.a.map((a, k) => `<button data-sda="${k}">${esc(a[0])}</button>`).join('')}</div>${i ? '<button class="sdb" data-sdback>← ひとつ戻る</button>' : ''}</div>`; }
+  const v = [0, 0, 0, 0]; sdAns.forEach((k, j) => (qs[j].a[k][1] || []).forEach((x, d) => v[d] += x));
+  const nv = v.map(x => x / qs.length * 3.5);
+  const rank = sdPool().map(id => { const t = S.types[id]; const dist = Math.hypot(...t.map((x, d) => x - nv[d])); return [C(id), dist]; }).sort((a, b) => a[1] - b[1]);
+  const [c, dist] = rank[0], pct = Math.max(52, Math.round(100 - dist * 11)), w = W(c.world) || {};
+  ach('shindan'); sdLast = c.id;
+  return `<div class="sdc sdr" style="--cc:${esc(c.color)}"><span class="lb2">RESULT ／ あなたに近いのは</span>
+    <a class="tv" href="#c-${esc(c.id)}">${fig(c)}</a><h3>${esc(c.name)}</h3><div class="en2">${esc(EN(c))}</div><div class="wn">${esc(w.name || '')}${c.role ? ` ・ ${esc(c.role)}` : ''}</div>
+    <div class="sdp"><b>${pct}</b>%<small>シンクロ率</small></div>${c.catch ? `<p class="catch">${esc(c.catch.split(' / ')[0])}</p>` : ''}
+    <p class="sdsub">ほかに近い子：${rank.slice(1, 3).map(([x]) => `<a href="#c-${esc(x.id)}">${esc(x.name)}</a>`).join('、')}</p>
+    <div class="bt"><a class="more" href="#c-${esc(c.id)}">PROFILE</a><button class="more" data-sdshare>SHARE</button><button class="more" data-sdre>RETRY</button></div></div>`;
+}
+let sdStarted = false, sdLast = null;
+
+/* ---- ひとことセリフ ---- */
+function voicePool() {
+  const ura = document.documentElement.classList.contains('ura'), P = [];
+  CHARS.forEach(c => {
+    const own = (c.lines || []).map(t => [c, t]);
+    const cat = String(c.catch || '').split(/\s*\/\s*/).filter(Boolean).filter(t => !/^[表裏]/.test(t) || (ura ? /^裏/.test(t) : /^表/.test(t))).map(t => [c, t]);
+    const tk = TL().flatMap(t => t.lines.filter(l => l[0] === c.id).map(l => [c, l[1]]));
+    P.push(...own, ...cat, ...tk);
+  });
+  return P.map(([c, t]) => [c, String(t).replace(/^[表裏]/, '').replace(/^「([\s\S]*)」$/, '$1')]);
+}
+let vLast = '';
+function pickVoice() {
+  const m = C('meme'); if (m && Math.random() < .12) return [m, memeLine()];
+  const P = voicePool(); if (!P.length) return null;
+  let v; for (let i = 0; i < 5; i++) { v = P[Math.floor(Math.random() * P.length)]; if (v[1] !== vLast) break; }
+  return v;
+}
+const voiceHTML = v => `<a class="th" href="#c-${esc(v[0].id)}" style="--tc:${esc(v[0].color)}" aria-label="${esc(v[0].name)}">${fig(v[0], 1)}</a><div class="vb" style="--cc:${esc(v[0].color)}"><b>${esc(v[0].name)}</b><p data-ty="${esc(v[1])}">${calm ? esc(v[1]) : ''}</p></div><button class="vre" data-voice aria-label="もうひとこと">${FHEART}<span>もうひとこと</span></button>`;
+const voiceSec = () => { const v = pickVoice(); if (!v) return ''; vLast = v[1]; return `<section class="sec" style="padding-top:0">${sh('VOICE', 'ひとこと')}<div class="voice" id="voice">${voiceHTML(v)}</div></section>`; };
+let vtm;
+function typeVoice() {
+  const p = document.querySelector('#voice [data-ty]'); if (!p || calm) return; const t = p.dataset.ty; let k = 0; clearTimeout(vtm);
+  (function step() { p.textContent = t.slice(0, ++k); if (k < t.length) vtm = setTimeout(step, 45); })();
+}
+
+/* ---- 季節の演出 ---- */
+const SEASONS = [
+  ['newyear', 12, 31, 1, 7, 'HAPPY NEW YEAR', '新しい年も、うちの子たちをよろしくお願いします'],
+  ['valentine', 2, 1, 2, 14, "SAINT VALENTINE'S DAY", 'あまい季節。ハートが降っています'],
+  ['sakura', 3, 25, 4, 10, 'SPRING', '花びらが舞う季節になりました'],
+  ['halloween', 10, 15, 10, 31, 'HALLOWEEN NIGHT', 'こうもりが、夜を連れてきました'],
+  ['xmas', 12, 1, 12, 25, 'MERRY CHRISTMAS', '12月25日まで、雪が降っています'],
+];
+function curSeason() {
+  if (SITE.season === false) return null;
+  const q = (location.search.match(/[?&]season=(\w+)/) || [])[1]; if (q) return SEASONS.find(s => s[0] === q) || null;
+  const d = new Date(), v = (d.getMonth() + 1) * 100 + d.getDate();
+  return SEASONS.find(([, m1, d1, m2, d2]) => { const a = m1 * 100 + d1, b = m2 * 100 + d2; return a <= b ? v >= a && v <= b : v >= a || v <= b; }) || null;
+}
+const SSN = curSeason();
+const seasonBanner = () => SSN ? `<section class="sec" style="padding-bottom:0"><div class="ssn s-${SSN[0]}"><i></i><div><b>${esc(SSN[5])}</b><span>${esc(SSN[6])}</span></div><i></i></div></section>` : '';
+if (SSN) {
+  document.documentElement.classList.add('ssn-' + SSN[0]); setTimeout(() => ach('season'), 600);
+  if (!calm) {
+    const cv = document.createElement('canvas'); cv.id = 'season'; cv.setAttribute('aria-hidden', 'true'); document.body.appendChild(cv);
+    const g = cv.getContext('2d'), kind = SSN[0], mob = matchMedia('(max-width:600px)').matches; let Wd = 0, Ht = 0;
+    const N = {xmas: mob ? 50 : 90, halloween: mob ? 9 : 14, sakura: mob ? 22 : 36, valentine: mob ? 18 : 30, newyear: mob ? 26 : 44}[kind];
+    const size = () => { const r = Math.min(devicePixelRatio || 1, 2); Wd = innerWidth; Ht = innerHeight; cv.width = Wd * r; cv.height = Ht * r; g.setTransform(r, 0, 0, r, 0, 0); };
+    size(); addEventListener('resize', size);
+    const mk = top => ({x: Math.random() * Wd, y: top ? -20 : Math.random() * Ht, s: .5 + Math.random(), r: Math.random() * 6.28, vr: (Math.random() - .5) * .04, ph: Math.random() * 6.28});
+    const P = Array.from({length: N}, () => mk(false));
+    const heart = (x, y, s) => { g.beginPath(); g.moveTo(x, y + s * .9); g.bezierCurveTo(x - s * 1.6, y - s * .2, x - s * .6, y - s * 1.2, x, y - s * .3); g.bezierCurveTo(x + s * .6, y - s * 1.2, x + s * 1.6, y - s * .2, x, y + s * .9); g.fill(); };
+    const bat = (s, f) => { const w = Math.sin(f) * .5 + .5; g.beginPath(); g.moveTo(0, 0); g.quadraticCurveTo(-s * .8, -s * (.2 + w * .8), -s * 2, -s * w * .6); g.quadraticCurveTo(-s * 1.5, s * .1, -s * 1.3, s * .4); g.quadraticCurveTo(-s * .8, s * .1, -s * .5, s * .5); g.quadraticCurveTo(-s * .2, s * .2, 0, s * .5); g.quadraticCurveTo(s * .2, s * .2, s * .5, s * .5); g.quadraticCurveTo(s * .8, s * .1, s * 1.3, s * .4); g.quadraticCurveTo(s * 1.5, s * .1, s * 2, -s * w * .6); g.quadraticCurveTo(s * .8, -s * (.2 + w * .8), 0, 0); g.fill(); g.beginPath(); g.arc(0, -s * .1, s * .32, 0, 6.28); g.fill(); };
+    const tick = () => {
+      if (!document.hidden) {
+        g.clearRect(0, 0, Wd, Ht);
+        for (const p of P) {
+          p.ph += .02; p.r += p.vr;
+          if (kind === 'halloween') { p.x += .7 * p.s + Math.sin(p.ph) * .6; p.y += Math.sin(p.ph * .7) * .5; if (p.x > Wd + 40) Object.assign(p, mk(false), {x: -40}); }
+          else { p.y += (kind === 'xmas' ? .5 : kind === 'newyear' ? .35 : .8) * p.s + .2; p.x += Math.sin(p.ph) * (kind === 'sakura' ? 1 : .4) + (kind === 'sakura' ? .5 : 0); if (p.y > Ht + 20 || p.x > Wd + 30) Object.assign(p, mk(true)); }
+          g.save(); g.translate(p.x, p.y); g.rotate(kind === 'halloween' ? Math.sin(p.ph) * .15 : p.r);
+          if (kind === 'xmas') { g.globalAlpha = .45 + p.s * .35; g.fillStyle = '#fff'; g.beginPath(); g.arc(0, 0, 1 + p.s * 2, 0, 6.28); g.fill(); }
+          else if (kind === 'halloween') { g.globalAlpha = .75; g.fillStyle = '#0a0306'; g.shadowColor = 'rgba(255,120,60,.55)'; g.shadowBlur = 8; bat(6 + p.s * 7, p.ph * 6); }
+          else if (kind === 'sakura') { g.globalAlpha = .8; g.fillStyle = '#ffc8da'; g.beginPath(); g.ellipse(0, 0, 3 + p.s * 3, 2 + p.s * 1.5, 0, 0, 6.28); g.fill(); }
+          else if (kind === 'valentine') { g.globalAlpha = .55 + p.s * .3; g.fillStyle = p.s > 1 ? '#ff8fbc' : '#c4456f'; heart(0, 0, 4 + p.s * 4); }
+          else { const a = .4 + .6 * Math.abs(Math.sin(p.ph * 2)); g.globalAlpha = a; g.fillStyle = '#ffd98a'; g.beginPath(); const s = 2 + p.s * 3; g.moveTo(0, -s * 2); g.lineTo(s * .4, -s * .4); g.lineTo(s * 2, 0); g.lineTo(s * .4, s * .4); g.lineTo(0, s * 2); g.lineTo(-s * .4, s * .4); g.lineTo(-s * 2, 0); g.lineTo(-s * .4, -s * .4); g.fill(); }
+          g.restore();
+        }
+      }
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+}
+
+/* ---- 誕生日の当日演出 ---- */
+const bdToday = () => { const [m, d] = todayMD(); return CHARS.filter(c => { const b = bday(c); return b && b[0] === m && b[1] === d; }); };
+function bdShow(force) {
+  const cs = bdToday(); if (!cs.length) return; ach('bday');
+  if (!force && LS.get('oc-bdop', '') === todayKey()) return; LS.set('oc-bdop', todayKey());
+  bdShowFor(cs);
+}
+function bdShowFor(cs) {
+  if (calm) { toast(`今日は${cs.map(c => c.name).join('・')}の誕生日です`); return; }
+  const o = document.createElement('div'); o.id = 'bdop'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-label', 'Happy Birthday');
+  const cols = [...cs.map(c => c.color), '#ff8fbc', '#ffffff', '#ffd98a'];
+  o.innerHTML = `<div class="cf">${Array.from({length: 60}, (_, i) => `<i style="left:${(Math.random() * 100).toFixed(1)}%;--c:${esc(cols[i % cols.length])};--d:${(Math.random() * 2.5).toFixed(2)}s;--t:${(3 + Math.random() * 3).toFixed(2)}s;--r:${(Math.random() * 720 - 360).toFixed(0)}deg;--w:${(5 + Math.random() * 6).toFixed(0)}px"></i>`).join('')}</div>
+  <div class="bdin"><div class="bdf">${cs.map(c => `<span class="th" style="--tc:${esc(c.color)}">${fig(c, 1)}</span>`).join('')}</div><small>${todayMD().join('.')}</small><b>Happy Birthday</b><p>今日は<strong>${cs.map(c => esc(c.name)).join('</strong>と<strong>')}</strong>の誕生日です</p><a class="more" href="#c-${esc(cs[0].id)}">お祝いしにいく</a><em>タップで閉じる</em></div>`;
+  document.body.appendChild(o); document.documentElement.style.overflow = 'hidden';
+  const close = () => { if (o.classList.contains('out')) return; o.classList.add('out'); document.documentElement.style.overflow = ''; setTimeout(() => o.remove(), 600); };
+  o.addEventListener('click', e => { if (e.target.closest('a')) { close(); return; } close(); });
+}
+const bdRibbon = c => { const b = bday(c), [m, d] = todayMD(); return b && b[0] === m && b[1] === d ? '<span class="bdr">HAPPY BIRTHDAY</span>' : ''; };
+
+/* ---- BGM（オルゴール。SITE.bgm に音声ファイルを書けばそれを流す） ---- */
+const BGM = {on: false, ctx: null, el: null, timer: null, step: 0, next: 0, out: null};
+function bgmNotes() {
+  // Am - F - G - E（ゴシックなオルゴール）
+  const ch = [[57, 60, 64, 69], [53, 57, 60, 65], [55, 59, 62, 67], [52, 56, 59, 64]];
+  const mel = [76, 0, 72, 0, 74, 72, 71, 0, 72, 0, 69, 0, 71, 0, 67, 0, 69, 0, 72, 0, 71, 69, 67, 0, 68, 0, 71, 0, 76, 0, 0, 0];
+  return {ch, mel};
+}
+function bgmTone(t, midi, vol, len) {
+  const c = BGM.ctx, ushi = document.documentElement.classList.contains('ushi'), ura = document.documentElement.classList.contains('ura');
+  const f = 440 * Math.pow(2, (midi - 69 - (ushi ? 12 : 0)) / 12) * (ura ? .985 : 1);
+  [[1, 1], [2.01, .3], [3.98, .12]].forEach(([m, a]) => { const o = c.createOscillator(), gn = c.createGain(); o.type = 'sine'; o.frequency.value = f * m;
+    gn.gain.setValueAtTime(0, t); gn.gain.linearRampToValueAtTime(vol * a, t + .005); gn.gain.exponentialRampToValueAtTime(.0001, t + len / m);
+    o.connect(gn); gn.connect(BGM.out); o.start(t); o.stop(t + len + .1); });
+}
+function bgmSched() {
+  const {ch, mel} = bgmNotes(), c = BGM.ctx, ushi = document.documentElement.classList.contains('ushi'), spb = (ushi ? .42 : .3);
+  while (BGM.next < c.currentTime + .4) {
+    const s = BGM.step % 32, bar = Math.floor(s / 8), t = BGM.next;
+    bgmTone(t, ch[bar][s % 4] , .09, 2.2);
+    if (mel[s]) bgmTone(t, mel[s], .13, 2.8);
+    BGM.next += spb; BGM.step++;
+  }
+}
+function bgmToggle() {
+  BGM.on = !BGM.on; const b = document.getElementById('bgmb');
+  if (SITE.bgm) { if (!BGM.el) { BGM.el = new Audio(SITE.bgm); BGM.el.loop = true; BGM.el.volume = .5; } BGM.on ? BGM.el.play().catch(() => {}) : BGM.el.pause(); }
+  else if (BGM.on) {
+    if (!BGM.ctx) { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) { toast('このブラウザでは音が出せません'); BGM.on = false; return; } BGM.ctx = new AC();
+      const c = BGM.ctx, master = c.createGain(), dl = c.createDelay(), fb = c.createGain(), wet = c.createGain(), lp = c.createBiquadFilter();
+      master.gain.value = .55; dl.delayTime.value = .33; fb.gain.value = .38; wet.gain.value = .35; lp.type = 'lowpass'; lp.frequency.value = 2600;
+      BGM.out = c.createGain(); BGM.out.connect(master); BGM.out.connect(dl); dl.connect(lp); lp.connect(fb); fb.connect(dl); lp.connect(wet); wet.connect(master); master.connect(c.destination); BGM.master = master; }
+    BGM.ctx.resume(); BGM.master.gain.cancelScheduledValues(BGM.ctx.currentTime); BGM.master.gain.setTargetAtTime(.55, BGM.ctx.currentTime, .05);
+    BGM.next = BGM.ctx.currentTime + .08; BGM.timer = setInterval(bgmSched, 100); bgmSched();
+  } else { clearInterval(BGM.timer); if (BGM.ctx) BGM.master.gain.setTargetAtTime(0, BGM.ctx.currentTime, .15); }
+  b.classList.toggle('on', BGM.on); b.setAttribute('aria-pressed', BGM.on); b.setAttribute('aria-label', BGM.on ? 'BGMを止める' : 'BGMを流す');
+  if (BGM.on) ach('bgm');
+}
+{ const b = document.createElement('button'); b.id = 'bgmb'; b.setAttribute('aria-pressed', 'false'); b.setAttribute('aria-label', 'BGMを流す');
+  b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18.5a3 3 0 1 1-2-2.83V4l12-2v13.5a3 3 0 1 1-2-2.83V5.4L9 6.7z"/></svg><span class="eq"><i></i><i></i><i></i></span>';
+  b.addEventListener('click', bgmToggle); document.body.appendChild(b);
+  addEventListener('visibilitychange', () => { if (!BGM.ctx || !BGM.on) return; document.hidden ? BGM.ctx.suspend() : BGM.ctx.resume(); }); }
+
+/* ---- 画面ごとの記録 ---- */
+function onRoute(h) {
+  if (h.startsWith('c-') && C(h.slice(2))) seeChar(h.slice(2));
+  if (h.startsWith('w-') && W(h.slice(2))) seeWorld(h.slice(2));
+  if (h === 'talks') ach('talk');
+  setCharFx(h.startsWith('c-') ? C(h.slice(2)) : null); if (h.startsWith('c-') && C(h.slice(2))) pushRecent(h.slice(2));
+  placeFrag(h);
+  if (h === 'home' || h === '') typeVoice();
+  if (h === 'shindan' && !sdAns.length) sdStarted = false;
+}
+setTimeout(() => ach('first'), 400);
+if (VISITS >= 10) setTimeout(() => ach('visit10'), 500);
+if (VISITS >= 30) setTimeout(() => ach('visit30'), 600);
+setTimeout(() => bdShow(false), document.getElementById('op') ? 4200 : 900);
+
+$('#app').addEventListener('click', e => {
+  const fb = e.target.closest('[data-fav]'); if (fb) { const on = toggleFav(fb.dataset.fav); fb.classList.toggle('on', on); fb.setAttribute('aria-pressed', on); fb.querySelector('span').textContent = on ? 'お気に入り済み' : 'お気に入り'; toast(on ? 'お気に入りに追加' : 'お気に入りから外しました'); if (on && !calm) { fb.classList.remove('pop'); void fb.offsetWidth; fb.classList.add('pop'); } return; }
+  if (e.target.closest('[data-voice]')) { const v = pickVoice(); if (v) { vLast = v[1]; $('#voice').innerHTML = voiceHTML(v); typeVoice(); } return; }
+  if (e.target.closest('[data-rand]')) { AS.rnd = (AS.rnd || 0) + 1; saveA(); if (AS.rnd >= 5) ach('random'); }
+  if (e.target.closest('[data-sdgo]')) { sdStarted = true; sdAns = []; $('#sdw').innerHTML = sdStep(); return; }
+  const sa = e.target.closest('[data-sda]'); if (sa) { sdAns.push(+sa.dataset.sda); $('#sdw').innerHTML = sdStep(); $('#sdw').scrollIntoView({block: 'nearest', behavior: calm ? 'auto' : 'smooth'}); return; }
+  if (e.target.closest('[data-sdback]')) { sdAns.pop(); $('#sdw').innerHTML = sdStep(); return; }
+  if (e.target.closest('[data-sdre]')) { sdAns = []; sdStarted = true; $('#sdw').innerHTML = sdStep(); return; }
+  if (e.target.closest('[data-sdshare]')) { const c = C(sdLast); if (!c) return; const url = location.href.split('#')[0] + '#shindan', text = `うちの子診断の結果は「${c.name}」でした`;
+    if (navigator.share) navigator.share({title: SITE.en || SITE.title, text, url}).catch(() => {}); else copyText(text + '\n' + url); return; }
+  if (e.target.closest('[data-achreset]')) { if (!confirm('見たキャラと実績の記録を消しますか？')) return; AS = {seen: [], worlds: [], got: {}, rnd: 0}; saveA(); route(true); toast('記録をリセットしました'); return; }
+});
+
+/* ===================== 最難関：最深部 =====================
+   1. 裏モードのときだけ、いくつかのページに「欠片」が落ちている
+   2. 欠片を全部集めると、文字がそろう（コレクションページで確認できる）
+   3. そろった言葉をキャラ一覧で検索すると、存在しないはずのカードが出る
+   4. その先が「最深部」
+   ========================================================= */
+const AB = () => typeof ABYSS === 'undefined' ? null : ABYSS;
+const ROMAN = ['Ⅰ', 'Ⅱ', 'Ⅲ', 'Ⅳ', 'Ⅴ', 'Ⅵ', 'Ⅶ', 'Ⅷ'];
+const FRAG_PAGES = ['about', 'relations', 'birthdays', 'worlds', 'home', 'gallery', 'talks', 'news'];
+const FRAG_POS = [['62%', '7%'], ['84%', '88%'], ['47%', '91%'], ['71%', '4%'], ['93%', '52%'], ['33%', '90%'], ['58%', '3%'], ['80%', '92%']];
+const abWord = () => [...String((AB() || {}).word || '')].slice(0, 8);
+AS.frag = AS.frag || [];
+const fragAll = () => { const w = abWord(); return w.length > 0 && w.every((_, i) => AS.frag.includes(i)); };
+function placeFrag(h) {
+  document.querySelectorAll('.frag').forEach(f => f.remove());
+  const w = abWord(), i = FRAG_PAGES.indexOf(h || 'home');
+  if (!document.documentElement.classList.contains('ura') || i < 0 || i >= w.length || AS.frag.includes(i)) return;
+  const [t, l] = FRAG_POS[i], b = document.createElement('button');
+  b.className = 'frag'; b.dataset.frag = i; b.setAttribute('aria-label', '何かが落ちている'); b.style.cssText = `top:${t};left:${l}`;
+  $('#app').appendChild(b);
+}
+$('#app').addEventListener('click', e => {
+  const f = e.target.closest('[data-frag]'); if (!f) return;
+  const i = +f.dataset.frag; if (AS.frag.includes(i)) return;
+  AS.frag.push(i); saveA(); f.classList.add('got'); setTimeout(() => f.remove(), 700);
+  toast(`欠片 ${ROMAN[i]} ……「${abWord()[i]}」`);
+  ach('frag1');
+  if (fragAll()) { ach('fragAll'); setTimeout(() => toast('……その名前を、探して'), 1900); }
+});
+/* コレクションに欠片の欄（裏モードか、1つでも拾ったら見える） */
+const _colPage = collectionPage;
+collectionPage = () => {
+  let h = _colPage(); const w = abWord();
+  if (!w.length || (!AS.frag.length && !document.documentElement.classList.contains('ura'))) return h;
+  const box = `<h3 class="h2">FRAGMENTS <small>${AS.frag.length} / ${w.length}</small></h3><div class="frg">${w.map((ch, i) => AS.frag.includes(i) ? `<span class="on"><small>${ROMAN[i]}</small>${esc(ch)}</span>` : `<span><small>${ROMAN[i]}</small>　</span>`).join('')}</div>
+    <p class="note frn">${fragAll() ? '……その名前を、探して。' : '裏側のどこかに、まだ落ちている。'}</p>`;
+  return h.replace('<h3 class="h2">ACHIEVEMENTS', box + '<h3 class="h2">ACHIEVEMENTS');
+};
+/* キャラ一覧の検索で、そろった言葉を入れると…… */
+const _resHTML = resultsHTML;
+resultsHTML = () => {
+  const h = _resHTML();
+  if (!fragAll() || norm(L.q).replace(/\s+/g, '') !== norm(abWord().join('')).replace(/\s+/g, '')) return h;
+  const card = `<a class="abc" href="#abyss"><span class="ab-n">???</span><span class="ab-f"></span><span class="nm"><small>UNKNOWN</small><b>${esc(abWord().join(''))}</b></span></a>`;
+  return h.replace(/<p class="empty">[\s\S]*?<\/p>/, '').replace('<div class="bar">', `<div class="abwrap">${card}<p>存在しないはずの、ひとり。</p></div><div class="bar">`);
+};
+/* 最深部 */
+function abyssPage() {
+  const A = AB(); if (!A || !fragAll()) return notFound();
+  ach('abyss');
+  return `<section class="abyss"><div class="abin"><span class="ab-cr"></span><small>${esc(A.en || 'THE DEEPEST')}</small><h1>${esc(A.title || '最深部')}</h1>
+    <div class="abl">${(A.lines || []).map((t, i) => `<p style="--d:${(1.2 + i * 1.6).toFixed(1)}s">${esc(t)}</p>`).join('')}</div>
+    <div class="abr" style="--d:${(1.6 + (A.lines || []).length * 1.6).toFixed(1)}s">${A.image ? `<img class="abimg" src="${esc(A.image)}" alt="">` : ''}${A.message ? `<p class="abm">${esc(A.message).replace(/\n/g, '<br>')}</p>` : ''}
+    <p class="abs">${esc(A.sign || '')}</p><a class="more" href="#home">かえる</a></div></div></section>`;
+}
+
+/* ===================== 追加機能 その2 ===================== */
+/* ---- キャラごとの専用演出（data.js の各キャラに fx: {type, color} を書けば上書きできる） ---- */
+const FXMAP = {
+  riko: ['heart', '#ff8fbc'], hinata: ['star', '#ffd34d'], marie: ['card', '#ff8fbc'], misa: ['smoke', '#bfb3bb'],
+  lionel: ['ember', '#ff9a3d'], sable: ['feather', '#6b5878'], odette: ['feather', '#ffffff'], odile: ['feather', '#1a1418'],
+  merino: ['bubble', '#ffffff'], garm: ['ember', '#ff4d4d'], arpeggio: ['note', '#ff9fd0'], flat: ['rain', '#a9c8ff'],
+  chizuru: ['snow', '#ffffff'], yata: ['feather', '#14101a'], shion: ['star', '#a9c8ff'], renard: ['petal', '#ffffff'],
+  reiji: ['rain', '#c9b6ff'], crow: ['feather', '#120e14'], karen: ['petal', '#ffd0e2'], tiara: ['card', '#ff6fa3'],
+  aoi: ['star', '#9fe3ff'], akane: ['shard', '#ffb0c0'], meme: ['heart', '#b3243f'],
+};
+const fxOf = c => { const f = c.fx || {}, d = FXMAP[c.id] || ['star', c.color || '#ff8fbc']; return [f.type || d[0], f.color || d[1]]; };
+const CFX = {on: false, kind: '', col: '#fff', P: []};
+if (!calm) {
+  const cv = document.createElement('canvas'); cv.id = 'cfx'; cv.setAttribute('aria-hidden', 'true'); document.body.appendChild(cv);
+  const g = cv.getContext('2d'), mob = matchMedia('(max-width:600px)').matches; let Wd = 0, Ht = 0;
+  const size = () => { const r = Math.min(devicePixelRatio || 1, 2); Wd = innerWidth; Ht = innerHeight; cv.width = Wd * r; cv.height = Ht * r; g.setTransform(r, 0, 0, r, 0, 0); };
+  size(); addEventListener('resize', size);
+  const UP = {ember: 1, bubble: 1, smoke: 1};
+  const mk = (first) => { const up = UP[CFX.kind]; return {x: Math.random() * Wd, y: first ? Math.random() * Ht : (up ? Ht + 30 : -30), s: .6 + Math.random() * .8, r: Math.random() * 6.28, vr: (Math.random() - .5) * .05, ph: Math.random() * 6.28, k: Math.floor(Math.random() * 4)}; };
+  CFX.reset = () => { const n = {rain: 40, snow: 46, smoke: 14, ember: 34}[CFX.kind] || 22; CFX.P = Array.from({length: mob ? Math.ceil(n * .6) : n}, () => mk(true)); };
+  const heart = s => { g.beginPath(); g.moveTo(0, s * .9); g.bezierCurveTo(-s * 1.6, -s * .2, -s * .6, -s * 1.2, 0, -s * .3); g.bezierCurveTo(s * .6, -s * 1.2, s * 1.6, -s * .2, 0, s * .9); g.fill(); };
+  const spark = s => { g.beginPath(); g.moveTo(0, -s * 2); g.lineTo(s * .4, -s * .4); g.lineTo(s * 2, 0); g.lineTo(s * .4, s * .4); g.lineTo(0, s * 2); g.lineTo(-s * .4, s * .4); g.lineTo(-s * 2, 0); g.lineTo(-s * .4, -s * .4); g.fill(); };
+  const suit = (s, k) => {
+    if (k === 0) return heart(s);
+    if (k === 1) { g.beginPath(); g.moveTo(0, -s * 1.3); g.lineTo(s, 0); g.lineTo(0, s * 1.3); g.lineTo(-s, 0); g.fill(); return; }
+    if (k === 2) { g.save(); g.rotate(Math.PI); heart(s); g.restore(); g.fillRect(-s * .15, 0, s * .3, s * 1.2); return; }
+    [[0, -s * .55], [-s * .55, s * .15], [s * .55, s * .15]].forEach(([x, y]) => { g.beginPath(); g.arc(x, y, s * .5, 0, 6.28); g.fill(); }); g.fillRect(-s * .15, 0, s * .3, s * 1.1);
+  };
+  const tick = () => {
+    if (CFX.on && !document.hidden) {
+      g.clearRect(0, 0, Wd, Ht); const K = CFX.kind;
+      for (const p of CFX.P) {
+        p.ph += .02; p.r += p.vr;
+        if (K === 'rain') { p.y += 9 * p.s; p.x -= 2 * p.s; }
+        else if (UP[K]) { p.y -= (K === 'smoke' ? .5 : .7) * p.s; p.x += Math.sin(p.ph) * .5; }
+        else { p.y += (K === 'snow' ? .6 : K === 'feather' ? .55 : .9) * p.s; p.x += Math.sin(p.ph) * (K === 'feather' || K === 'petal' ? 1.1 : .5); }
+        if (p.y > Ht + 40 || p.y < -40 || p.x < -40) Object.assign(p, mk(false));
+        g.save(); g.translate(p.x, p.y); g.fillStyle = g.strokeStyle = CFX.col;
+        const s = 4 + p.s * 4;
+        if (K === 'heart') { g.globalAlpha = .7; g.rotate(Math.sin(p.ph) * .4); heart(s); }
+        else if (K === 'star') { g.globalAlpha = .3 + .6 * Math.abs(Math.sin(p.ph * 2)); g.rotate(p.r * .3); spark(s * .7); }
+        else if (K === 'card') { g.globalAlpha = .75; g.rotate(p.r); suit(s * .9, p.k); }
+        else if (K === 'ember') { g.globalCompositeOperation = 'lighter'; g.globalAlpha = .25; g.beginPath(); g.arc(0, 0, s * 1.4, 0, 6.28); g.fill(); g.globalAlpha = .9; g.beginPath(); g.arc(0, 0, s * .35, 0, 6.28); g.fill(); }
+        else if (K === 'petal') { g.globalAlpha = .85; g.rotate(p.r); g.scale(1, Math.cos(p.ph * 2)); g.beginPath(); g.ellipse(0, 0, s * 1.1, s * .6, 0, 0, 6.28); g.fill(); }
+        else if (K === 'feather') { g.globalAlpha = .8; g.rotate(Math.sin(p.ph) * .9 + .6); g.beginPath(); g.moveTo(0, -s * 2.2); g.quadraticCurveTo(s * 1.1, -s * .4, 0, s * 2); g.quadraticCurveTo(-s * .9, -s * .4, 0, -s * 2.2); g.fill(); g.globalAlpha = .5; g.lineWidth = .8; g.strokeStyle = CFX.col === '#ffffff' ? '#c9b8c4' : '#ffffff'; g.beginPath(); g.moveTo(0, -s * 2); g.lineTo(0, s * 2.6); g.stroke(); }
+        else if (K === 'note') { g.globalAlpha = .75; g.rotate(Math.sin(p.ph) * .3); g.beginPath(); g.ellipse(0, s, s * .7, s * .5, -.4, 0, 6.28); g.fill(); g.fillRect(s * .5, -s * 1.6, s * .22, s * 2.6); g.beginPath(); g.moveTo(s * .7, -s * 1.6); g.quadraticCurveTo(s * 1.6, -s, s * 1.3, 0); g.lineWidth = s * .25; g.stroke(); }
+        else if (K === 'bubble') { g.globalAlpha = .5; g.lineWidth = 1.2; g.beginPath(); g.arc(0, 0, s * 1.2, 0, 6.28); g.stroke(); g.globalAlpha = .6; g.beginPath(); g.arc(-s * .4, -s * .4, s * .25, 0, 6.28); g.fill(); }
+        else if (K === 'smoke') { g.globalAlpha = .08 + .05 * Math.sin(p.ph); g.beginPath(); g.arc(0, 0, s * 4, 0, 6.28); g.fill(); }
+        else if (K === 'rain') { g.globalAlpha = .35; g.lineWidth = 1; g.beginPath(); g.moveTo(0, 0); g.lineTo(-3, 16 * p.s); g.stroke(); }
+        else if (K === 'snow') { g.globalAlpha = .7; g.beginPath(); g.arc(0, 0, s * .4, 0, 6.28); g.fill(); }
+        else if (K === 'shard') { g.globalAlpha = .3 + .5 * Math.abs(Math.sin(p.ph * 2)); g.rotate(p.r); g.beginPath(); g.moveTo(0, -s * 1.6); g.lineTo(s * .8, s); g.lineTo(-s * .6, s * .5); g.closePath(); g.fill(); g.globalAlpha = .8; g.strokeStyle = '#fff'; g.lineWidth = .6; g.stroke(); }
+        g.restore();
+      }
+    } else if (!CFX.on) g.clearRect(0, 0, Wd, Ht);
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+function setCharFx(c) {
+  if (calm) return;
+  if (!c) { CFX.on = false; return; }
+  const [k, col] = fxOf(c); if (CFX.on && CFX.kind === k && CFX.col === col) return;
+  CFX.kind = k; CFX.col = col; CFX.on = true; CFX.reset && CFX.reset();
+}
+
+/* ---- 立ち絵が動く（パソコン：マウス／スマホ：傾き。傾きが使えないときはゆっくり揺れる） ---- */
+if (!calm) {
+  const R = document.documentElement.style; let tx = 0, ty = 0, cx = 0, cy = 0, tilt = false, last = 0;
+  addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; tx = e.clientX / innerWidth * 2 - 1; ty = e.clientY / innerHeight * 2 - 1; last = Date.now(); }, {passive: true});
+  const ori = e => { if (e.gamma == null) return; tilt = true; tx = Math.max(-1, Math.min(1, e.gamma / 25)); ty = Math.max(-1, Math.min(1, (e.beta - 45) / 25)); last = Date.now(); };
+  addEventListener('deviceorientation', ori);
+  const D = window.DeviceOrientationEvent;
+  if (D && typeof D.requestPermission === 'function') {
+    const ask = e => { if (!e.target.closest('.vis, .kvf')) return; removeEventListener('click', ask, true); D.requestPermission().then(s => { if (s === 'granted') addEventListener('deviceorientation', ori); }).catch(() => {}); };
+    addEventListener('click', ask, true);
+  }
+  const loop = t => {
+    if (!tilt && Date.now() - last > 2500) { tx = Math.sin(t / 2600) * .45; ty = Math.cos(t / 3400) * .3; }
+    cx += (tx - cx) * .06; cy += (ty - cy) * .06;
+    R.setProperty('--px', cx.toFixed(3)); R.setProperty('--py', cy.toFixed(3));
+    requestAnimationFrame(loop);
+  };
+  requestAnimationFrame(loop);
+}
+
+/* ---- プロフィールカードを画像で保存 ---- */
+function loadImg(src) { return new Promise((ok, ng) => { const i = new Image(); i.onload = () => ok(i); i.onerror = ng; i.src = src; }); }
+function wrapText(g, t, maxW) { const out = []; let line = ''; for (const ch of String(t)) { if (ch === '\n') { out.push(line); line = ''; continue; } if (g.measureText(line + ch).width > maxW && line) { out.push(line); line = ch; } else line += ch; } if (line) out.push(line); return out; }
+async function makeCard(c) {
+  toast('カードを作っています…');
+  try { await Promise.all(['700 40px "Cinzel Decorative"', '800 40px "Shippori Mincho"', '500 20px "Shippori Mincho"'].map(f => document.fonts.load(f))); } catch (e) {}
+  const Wc = 1080, Hc = 1440, cv = document.createElement('canvas'); cv.width = Wc; cv.height = Hc; const g = cv.getContext('2d');
+  const col = c.color || '#ff8fbc', w = W(c.world) || {}, ura = document.documentElement.classList.contains('ura');
+  const acc = ura ? '#ff2a4d' : '#ff8fbc', JP = '"Shippori Mincho", serif', ENF = '"Cinzel Decorative", serif';
+  let bg = g.createLinearGradient(0, 0, 0, Hc); bg.addColorStop(0, '#1a1018'); bg.addColorStop(1, '#0b070b'); g.fillStyle = bg; g.fillRect(0, 0, Wc, Hc);
+  let rg = g.createRadialGradient(330, 760, 40, 330, 760, 620); rg.addColorStop(0, col + 'aa'); rg.addColorStop(1, 'transparent'); g.fillStyle = rg; g.fillRect(0, 0, Wc, Hc);
+  g.strokeStyle = acc; g.globalAlpha = .7; g.lineWidth = 2; g.strokeRect(28, 28, Wc - 56, Hc - 56); g.globalAlpha = .35; g.strokeRect(40, 40, Wc - 80, Hc - 80); g.globalAlpha = 1;
+  g.save(); g.globalAlpha = .12; g.fillStyle = col; g.font = `700 150px ${ENF}`; g.translate(110, Hc - 90); g.rotate(-Math.PI / 2); g.fillText(EN(c).toUpperCase().slice(0, 14), 0, 0); g.restore();
+  const vi2 = c.variants && c.variants[vi(c)] ? c.variants[vi(c)].image : c.image;
+  let im = null; try { if (vi2) im = await loadImg(vi2); } catch (e) {}
+  if (!im) { try { const svg = fig({...c, image: ''}).replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" width="300" height="640" '); im = await loadImg('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg)); } catch (e) {} }
+  if (im) { const bh = 1240, bw = 560, sc = Math.min(bw / im.width, bh / im.height), dw = im.width * sc, dh = im.height * sc; g.shadowColor = 'rgba(0,0,0,.5)'; g.shadowBlur = 40; g.drawImage(im, 60 + (bw - dw) / 2, 140 + bh - dh, dw, dh); g.shadowBlur = 0; }
+  const X = 600, MW = Wc - X - 70; let y = 130;
+  g.fillStyle = acc; g.font = `700 22px ${ENF}`; g.fillText(EN(c).toUpperCase(), X, y); y += 70;
+  g.fillStyle = '#f7e9f0'; g.font = `800 ${c.name.length > 6 ? 52 : 66}px ${JP}`; wrapText(g, c.name, MW).forEach(l => { g.fillText(l, X, y); y += 72; });
+  g.fillStyle = '#bf9fb0'; g.font = `500 24px ${JP}`; wrapText(g, [w.name, c.role].filter(Boolean).join('　'), MW).slice(0, 2).forEach(l => { g.fillText(l, X, y); y += 34; });
+  y += 10; g.fillStyle = col; g.fillRect(X, y, 60, 3); y += 44;
+  (c.profile || []).slice(0, 9).forEach(([k, v]) => { if (y > 1020) return; g.fillStyle = acc; g.font = `700 20px ${JP}`; g.fillText(k, X, y); y += 34; g.fillStyle = '#f7e9f0'; g.font = `500 25px ${JP}`; wrapText(g, v, MW).slice(0, 2).forEach(l => { g.fillText(l, X, y); y += 34; }); y += 14; });
+  const cols = c.colors && c.colors.length ? c.colors : [[col, '']];
+  let sx = X; cols.slice(0, 6).forEach(([h]) => { g.fillStyle = h; g.beginPath(); g.arc(sx + 18, 1090, 18, 0, 6.28); g.fill(); g.strokeStyle = 'rgba(255,255,255,.5)'; g.lineWidth = 1.5; g.stroke(); sx += 48; });
+  const cat = String(c.catch || '').split(/\s*\/\s*/)[0];
+  if (cat) { g.fillStyle = 'rgba(0,0,0,.45)'; g.fillRect(60, 1150, Wc - 120, 150); g.strokeStyle = col; g.lineWidth = 2; g.strokeRect(60, 1150, Wc - 120, 150);
+    g.fillStyle = '#f7e9f0'; g.font = `700 28px ${JP}`; wrapText(g, cat, Wc - 180).slice(0, 3).forEach((l, i, a) => g.fillText(l, 90, 1236 - (a.length - 1) * 21 + i * 42)); }
+  g.fillStyle = '#bf9fb0'; g.font = `700 18px ${ENF}`; g.textAlign = 'right'; g.fillText(`${(SITE.en || SITE.title).toUpperCase()}  ·  © ${SITE.author || ''}`, Wc - 70, Hc - 70); g.textAlign = 'left';
+  const blob = await new Promise(r => cv.toBlob(r, 'image/png')); if (!blob) { toast('画像を作れませんでした'); return; }
+  const file = new File([blob], `${c.id}_card.png`, {type: 'image/png'}), url = URL.createObjectURL(blob);
+  const o = document.createElement('div'); o.className = 'cardov'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-label', 'プロフィールカード');
+  const canShare = navigator.canShare && navigator.canShare({files: [file]});
+  o.innerHTML = `<div class="cdin"><img src="${url}" alt="${esc(c.name)}のプロフィールカード"><p>スマホは画像を長押しでも保存できます</p><div class="bt">${canShare ? '<button class="more" data-cshare>共有・保存</button>' : ''}<a class="more" href="${url}" download="${esc(c.id)}_card.png">ダウンロード</a><button class="more" data-cclose>閉じる</button></div></div>`;
+  document.body.appendChild(o);
+  o.addEventListener('click', e => {
+    if (e.target.closest('[data-cshare]')) { navigator.share({files: [file], title: c.name}).catch(() => {}); return; }
+    if (e.target.closest('[data-cclose]') || e.target === o) { o.remove(); URL.revokeObjectURL(url); }
+  });
+}
+
+/* ---- 時間帯で変わる空 ---- */
+const tod = () => { const q = (location.search.match(/[?&]tod=(\w+)/) || [])[1]; if (TODL[q]) return q; const h = new Date().getHours(); return h >= 5 && h < 10 ? 'morning' : h >= 10 && h < 16 ? 'day' : h >= 16 && h < 19 ? 'evening' : 'night'; };
+const TODL = {morning: 'おはよう。朝の光が、まだやわらかい時間', day: 'こんにちは。今日は、誰に会いに来たの？', evening: '夕暮れ。そろそろ、灯りをともそうか', night: 'こんばんは。夜は、まだ長いよ'};
+const todLine = () => `<p class="todm">${esc(TODL[tod()])}</p>`;
+{ const sky = document.createElement('div'); sky.id = 'sky'; sky.setAttribute('aria-hidden', 'true'); document.body.appendChild(sky);
+  const upd = () => { ['morning', 'day', 'evening', 'night'].forEach(k => document.documentElement.classList.toggle('tod-' + k, tod() === k)); };
+  upd(); setInterval(upd, 60000); }
+
+/* ---- 最近見た子 ---- */
+let RECENT = LS.get('oc-recent', []).filter(id => C(id));
+const pushRecent = id => { RECENT = [id, ...RECENT.filter(x => x !== id)].slice(0, 8); LS.set('oc-recent', RECENT); };
+const recentSec = () => RECENT.length ? `<section class="sec" style="padding-top:0">${sh('RECENT', '最近見た子')}<div class="recent">${RECENT.map(C).filter(Boolean).map(c => `<a href="#c-${esc(c.id)}"><span class="th" style="--tc:${esc(c.color)}">${fig(c, 1)}</span><span>${esc(c.name)}</span></a>`).join('')}</div></section>` : '';
+
+$('#app').addEventListener('click', e => { const b = e.target.closest('[data-card]'); if (b) { const c = C(b.dataset.card); if (c) makeCard(c); } });
+
+/* ===================== 実績全解除のごほうび ===================== */
+const CLR = () => typeof CLEAR === 'undefined' ? {} : CLEAR;
+const isClear = () => !!AS.got.complete;
+if (isClear() && LS.get('oc-gold', false)) document.documentElement.classList.add('gold');
+function endingShow() {
+  if (document.getElementById('endop')) return;
+  const A = CLR(), o = document.createElement('div'); o.id = 'endop'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-label', 'エンディング');
+  const groups = WORLDS.map(w => [w, CHARS.filter(c => c.world === w.id)]).filter(([, cs]) => cs.length);
+  const roll = `<div class="er-h"><small>${esc(SITE.en || SITE.title)}</small><b>ALL CLEAR</b></div>
+    ${groups.map(([w, cs]) => `<div class="er-w"><small>${esc(EN(w))}</small><h3>${esc(w.name)}</h3>${cs.map(c => `<div class="er-c"><span class="th" style="--tc:${esc(c.color)}">${fig(c, 1)}</span><span><b>${esc(c.name)}</b><small>${esc(EN(c))}${c.role ? ' ／ ' + esc(c.role) : ''}</small></span></div>`).join('')}</div>`).join('')}
+    <div class="er-w"><small>CREATED BY</small><h3>${esc(SITE.author || '')}</h3></div>`;
+  const fin = `<div class="er-fin"><i></i><b>${esc(A.title || 'THANK YOU')}</b>${A.image ? `<img src="${esc(A.image)}" alt="">` : ''}<p>${esc(A.message || 'ここまで見てくれて、ありがとう。').replace(/\n/g, '<br>')}</p><p class="sg">${esc(A.sign || '')}</p><div class="bt"><a class="more" href="#collection">ごほうびを見る</a><button class="more" data-endx>とじる</button></div></div>`;
+  o.innerHTML = `<div class="er" style="--dur:${Math.max(24, CHARS.length * 1.6 + WORLDS.length * 3)}s">${roll}</div>${fin}<small class="skip">タップでスキップ</small>`;
+  document.body.appendChild(o); document.documentElement.style.overflow = 'hidden';
+  const er = o.querySelector('.er');
+  const done = () => { o.classList.add('fin'); };
+  er.addEventListener('animationend', done);
+  const close = () => { o.classList.add('out'); document.documentElement.style.overflow = ''; setTimeout(() => o.remove(), 600); };
+  o.addEventListener('click', e => { if (e.target.closest('[data-endx]') || e.target.closest('a')) { close(); return; } if (!o.classList.contains('fin')) done(); });
+  if (calm) done();
+}
+const _colPage2 = collectionPage;
+collectionPage = () => {
+  const h = _colPage2(); if (!isClear()) return h;
+  const gold = document.documentElement.classList.contains('gold');
+  return h.replace('<h3 class="h2">CHARACTERS', `<div class="clr"><i></i><div><b>ALL CLEAR</b><span>すべての実績を解除しました。ありがとう。</span></div><div class="bt"><button class="more" data-endplay>エンディングを見る</button><button class="more" data-gold>${gold ? '金のしるし OFF' : '金のしるし ON'}</button></div></div><h3 class="h2">CHARACTERS`);
+};
+$('#app').addEventListener('click', e => {
+  if (e.target.closest('[data-endplay]')) { endingShow(); return; }
+  if (e.target.closest('[data-gold]')) { const on = !document.documentElement.classList.contains('gold'); setMode('gold', on); LS.set('oc-gold', on); toast(on ? '金のしるし ON' : '金のしるし OFF'); route(true); }
+});
+
+/* ===================== 演出の動作確認ページ（#debug） =====================
+   data.js の DEBUG を true にすると使えます。公開するときは false にしてください。 */
+const QP = k => (location.search.match(new RegExp('[?&]' + k + '=(\\w+)')) || [])[1];
+const FORCE_USHI = QP('op') === 'ushi' || QP('ushi') === '1';
+const reloadWith = (q, hash) => { location.href = location.href.split(/[?#]/)[0] + (q ? '?' + q : '') + '#' + (hash || 'home'); };
+function debugPage() {
+  if (typeof DEBUG === 'undefined' || !DEBUG) return notFound();
+  const B = (k, t, d) => `<button class="dbb" data-dbg="${k}"><b>${t}</b><span>${d}</span></button>`;
+  const G = (t, items) => `<h3 class="h2">${t}</h3><div class="dbg">${items.join('')}</div>`;
+  const cs = CHARS.map(c => `<a href="#c-${esc(c.id)}" class="dbc" style="--tc:${esc(c.color)}"><span class="th">${fig(c, 1)}</span><small>${esc(c.name)}<br><em>${esc(fxOf(c)[0])}</em></small></a>`).join('');
+  return `<section class="sec" style="padding-top:140px">${sh('DEBUG', '演出の動作確認')}
+  <p class="note">自分用の確認ページです。公開するときは data.js の <code>DEBUG</code> を <code>false</code> にしてください。ここで出した演出でも実績は解除されるので、最後に「記録を全部リセット」を押すと元に戻せます。</p>
+  ${G('OPENING ／ オープニング（ページを読み込み直します）', [B('op-normal', 'ふつうのオープニング', 'カーテンが開く'), B('op-ushi', '丑三つ時のオープニング', '時計と月＋丑三つ時モード'), B('op-rare', 'レアなオープニング', '100回に1回のもの')])}
+  ${G('HIDDEN ／ 隠し要素', [B('ura', '裏モード 切り替え', 'ロゴ7回タップと同じ'), B('meme', 'ずっと、見てるよ', 'めめの演出'), B('hearts', 'ハートの雨', 'めめの演出の最後'), B('ushi', '丑三つ時モード 切り替え', '色だけ切り替え'), B('egg', '404ページ（アプリ内）', '「404」を3回タップ'), B('egg2', '404ページ（単体）', 'GitHubでだけ動きます'), B('secret', '合言葉のページ', '#secret')])}
+  ${G('ABYSS ／ 最深部', [B('frag-show', '欠片を表示', '裏モードにして、欠片の場所を濃く表示'), B('frag-all', '欠片を全部持った状態にする', 'そのあとキャラ一覧で検索'), B('abyss', '最深部へ', '欠片を全部持って移動')])}
+  ${G('EVENT ／ イベント', [B('bday', '誕生日の演出', '莉子の誕生日として表示'), B('ending', 'エンディング', '全解除のスタッフロール'), B('gold', '金のしるし 切り替え', '全解除のごほうび'), B('ach', '実績のお知らせ', 'ためしに1つ出す')])}
+  ${G('SEASON ／ 季節（ページを読み込み直します）', ['xmas', 'newyear', 'valentine', 'sakura', 'halloween'].map(k => B('ssn-' + k, k, '?season=' + k)).concat(B('ssn-off', '季節を元に戻す', '今日の日付どおり')))}
+  ${G('TIME ／ 時間帯の空（ページを読み込み直します）', ['morning', 'day', 'evening', 'night'].map(k => B('tod-' + k, k, TODL[k])))}
+  ${G('TRANSITION ／ ページ切り替え', ['glitch', 'ribbon', 'curtain', 'fade'].map(k => B('tr-' + k, k, 'この演出でトップへ')))}
+  ${G('OTHER ／ その他', [B('bgm', 'BGM 切り替え', '左下の♪と同じ'), B('voice', 'ひとこと', 'トップのVOICEへ'), B('reset', '記録を全部リセット', '実績・お気に入り・回数など')])}
+  <h3 class="h2">CHARACTER FX ／ キャラごとの演出</h3><div class="dbcs">${cs}</div></section>`;
+}
+$('#app').addEventListener('click', e => {
+  const b = e.target.closest('[data-dbg]'); if (!b) return; const k = b.dataset.dbg;
+  const clearOp = () => { try { ['oc-op', 'oc-op-ushi'].forEach(x => sessionStorage.removeItem(x)); } catch (x) {} };
+  if (k === 'op-normal') { clearOp(); reloadWith('op=normal'); }
+  else if (k === 'op-ushi') { clearOp(); reloadWith('op=ushi'); }
+  else if (k === 'op-rare') { clearOp(); reloadWith('op=rare'); }
+  else if (k === 'ura') { const on = !document.documentElement.classList.contains('ura'); uraFlash(on); setMode('ura', on); try { sessionStorage.setItem('oc-ura', on ? '1' : '0'); } catch (x) {} toast(on ? '裏モード ON' : '裏モード OFF'); setTimeout(() => route(true), 30); }
+  else if (k === 'meme') memeShow();
+  else if (k === 'hearts') heartRain();
+  else if (k === 'ushi') { setMode('ushi', !document.documentElement.classList.contains('ushi')); }
+  else if (k === 'egg') location.hash = 'nowhere-404';
+  else if (k === 'egg2') location.href = location.href.split(/[?#]/)[0] + 'nowhere-404-page';
+  else if (k === 'secret') location.hash = 'secret';
+  else if (k === 'frag-show') { if (!document.documentElement.classList.contains('ura')) { setMode('ura', true); try { sessionStorage.setItem('oc-ura', '1'); } catch (x) {} } document.documentElement.classList.add('dbgfrag'); toast('欠片：ABOUT・関係図・誕生日・世界観・トップ'); location.hash = 'about'; }
+  else if (k === 'frag-all') { AS.frag = abWord().map((_, i) => i); saveA(); toast(`欠片がそろった：「${abWord().join('')}」`); }
+  else if (k === 'abyss') { AS.frag = abWord().map((_, i) => i); saveA(); location.hash = 'abyss'; }
+  else if (k === 'bday') { const c = C('riko') || CHARS[0]; bdShowFor([c]); }
+  else if (k === 'ending') endingShow();
+  else if (k === 'gold') { const on = !document.documentElement.classList.contains('gold'); setMode('gold', on); LS.set('oc-gold', on); toast(on ? '金のしるし ON' : '金のしるし OFF'); }
+  else if (k === 'ach') { achQ.push(ACHS[Math.floor(Math.random() * ACHS.length)][0]); achPop(); }
+  else if (k.startsWith('ssn-')) reloadWith(k === 'ssn-off' ? '' : 'season=' + k.slice(4), 'debug');
+  else if (k.startsWith('tod-')) reloadWith('tod=' + k.slice(4), 'debug');
+  else if (k.startsWith('tr-')) { SITE.fx = Object.assign({}, SITE.fx, {transition: k.slice(3)}); location.hash = 'home'; }
+  else if (k === 'bgm') bgmToggle();
+  else if (k === 'voice') { location.hash = 'home'; setTimeout(() => { const v = $('#voice'); v && v.scrollIntoView({block: 'center'}); }, 500); }
+  else if (k === 'reset') { if (!confirm('この端末の記録（実績・お気に入り・来た回数など）を全部消しますか？')) return; try { Object.keys(localStorage).filter(x => x.startsWith('oc-')).forEach(x => localStorage.removeItem(x)); sessionStorage.clear(); } catch (x) {} reloadWith('', 'debug'); }
+});
+
+const pages = {debug: debugPage, abyss: abyssPage, favs: favsPage, collection: collectionPage, shindan: shindanPage, home, news: newsPage, talks: talksPage, chars: charsPage, worlds: worldsPage, relations: relPage, gallery: galPage, prompts: promptsPage, about: aboutPage, birthdays: birthdaysPage, compare: comparePage, secret: secretPage};
 let isHome = true, routed = false;
 function route(keep) {
   if (ro) { ro.disconnect(); ro = null; }
@@ -1196,7 +2040,7 @@ function route(keep) {
   if (nav === 'relations') drawRel();
   if (!keep) { window.scrollTo({top: 0, behavior: 'instant'}); if (!calm) pageFx(routed ? ((SITE.fx && SITE.fx.transition) || 'glitch') : 'fade', app); }
   routed = true;
-  onScroll();
+  onScroll(); onRoute(h);
 }
 const onScroll = () => { $('#hd').classList.toggle('solid', !isHome || scrollY > 60); $('#totop').classList.toggle('on', scrollY > 600); };
 
@@ -1220,7 +2064,7 @@ $('#app').addEventListener('click', e => {
   if (e.target.closest('[data-copy]')) { const p = e.target.closest('.pt').querySelector('.pp:not([hidden]) .ptx'); if (p.classList.contains('none')) toast('まだ書かれていません'); else copyText(p.textContent); return; }
   if (e.target.closest('[data-copyneg2]')) { copyText(SITE.iconNegative || ''); return; }
   if (e.target.closest('[data-copyall]')) { const c = C(location.hash.slice(3)), P = (c && c.prompt) || {}; const lk = (P.look || '').trim(); copyText(lk && P.outfit ? lk + (lk.endsWith(',') ? '\n' : ',\n') + P.outfit : lk || P.outfit || ''); return; }
-  const egg = e.target.closest('[data-egg]'); if (egg) { const n = (+egg.dataset.n || 0) + 1; egg.dataset.n = n; if (n >= 3) { const g = $('.egg'); if (g) g.hidden = false; } return; }
+  const egg = e.target.closest('[data-egg]'); if (egg) { const n = (+egg.dataset.n || 0) + 1; egg.dataset.n = n; if (n >= 3) { const g = $('.egg'); if (g) g.hidden = false; ach('egg'); } return; }
   if (e.target.closest('[data-relock]')) { try { sessionStorage.removeItem('oc-sec'); } catch (x) {} route(true); return; }
   if (e.target.closest('[data-rand]')) { const cur = $('#today .tv'), n = CHARS.length; let i = Math.floor(Math.random() * n); if (n > 1 && cur && cur.getAttribute('href') === '#c-' + CHARS[i].id) i = (i + 1) % n; $('#today').innerHTML = todayHTML(CHARS[i], false); return; }
   const hx = e.target.closest('[data-hex]'); if (hx) { copyText(hx.dataset.hex); return; }
@@ -1249,8 +2093,8 @@ document.addEventListener('keydown', e => {
   if (a) location.hash = a.getAttribute('href').slice(1);
 });
 addEventListener('scroll', onScroll, {passive: true});
-document.addEventListener('contextmenu', e => { if (e.target.closest('img, .fg, .gp')) e.preventDefault(); });
-document.addEventListener('dragstart', e => { if (e.target.tagName === 'IMG') e.preventDefault(); });
+document.addEventListener('contextmenu', e => { if (e.target.closest('img, .fg, .gp') && !e.target.closest('.cardov')) e.preventDefault(); });
+document.addEventListener('dragstart', e => { if (e.target.tagName === 'IMG' && !e.target.closest('.cardov')) e.preventDefault(); });
 /* 画像が見つからないときは仮のシルエットに差し替える */
 document.addEventListener('error', e => { const el = e.target; if (el.tagName !== 'IMG' || !el.dataset.c) return; const c = C(el.dataset.c); if (c) el.outerHTML = fig({...c, image: '', icon: ''}, el.dataset.face === '1'); }, true);
 addEventListener('hashchange', () => route());
@@ -1297,7 +2141,7 @@ try { if (sessionStorage.getItem('oc-ura') === '1') ROOT.classList.add('ura'); }
 let taps = [];
 document.querySelector('.logo').addEventListener('click', () => {
   const now = Date.now(); taps = taps.filter(t => now - t < 3000); taps.push(now);
-  if (taps.length >= 7) { taps = []; const on = !ROOT.classList.contains('ura'); uraFlash(on); setMode('ura', on); try { sessionStorage.setItem('oc-ura', on ? '1' : '0'); } catch (e) {} toast(on ? '裏モード ON' : '裏モード OFF'); setTimeout(() => route(true), 30); }
+  if (taps.length >= 7) { taps = []; const on = !ROOT.classList.contains('ura'); if (on) ach('ura'); uraFlash(on); setMode('ura', on); try { sessionStorage.setItem('oc-ura', on ? '1' : '0'); } catch (e) {} toast(on ? '裏モード ON' : '裏モード OFF'); setTimeout(() => route(true), 30); }
 });
 function uraFlash(on) {
   if (calm) return; const f = document.createElement('div'); f.className = 'uraf' + (on ? '' : ' off'); f.setAttribute('aria-hidden', 'true');
@@ -1315,7 +2159,7 @@ function heartRain() {
     document.body.appendChild(el); el.addEventListener('animationend', () => el.remove(), {once: true}); }
 }
 function memeShow() {
-  if (document.getElementById('memeop')) return;
+  if (document.getElementById('memeop')) return; ach('meme');
   const o = document.createElement('div'); o.id = 'memeop'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-label', 'ずっと、見てるよ');
   const row = 'ずっと見てるよ　ずっと見てるよ　ずっと見てるよ　ずっと見てるよ　ずっと見てるよ　ずっと見てるよ　';
   const heart = 'M0 5C-1.6 -3 -13 -3 -12 6C-11 12 -4 16 0 20C4 16 11 12 12 6C13 -3 1.6 -3 0 5Z';
@@ -1329,7 +2173,7 @@ function memeShow() {
     <g class="lid"><g clip-path="url(#eR)"><rect x="210" y="0" width="210" height="170" fill="#0a0206"/><circle cx="312" cy="88" r="46" fill="url(#iR)"/><g transform="translate(312 74) scale(1.9)"><g class="pup"><path d="M-1 5C-2.6 -3 -13 -3 -12 6C-11 12 -5 16 -1 20L1 14L-3 10L1 5Z" fill="#14040a"/><path d="M1.5 5C3 -3 13 -3 12 6C11 12 5 16 1.5 20L3.5 14L-.5 10L3.5 5Z" fill="#14040a"/></g></g><circle cx="298" cy="70" r="8" fill="#fff" opacity=".55"/></g>
     <path d="M224 88C270 26 350 26 400 88" fill="none" stroke="#14040a" stroke-width="7" stroke-linecap="round"/><path d="M392 78l14-14M374 60l10-18M350 48l6-20M322 42l2-20" stroke="#14040a" stroke-width="5" stroke-linecap="round"/></g>
   </svg>
-  <div class="msg"><b>ずっと、</b><b>見てるよ♡</b></div><small>タップで閉じる</small>`;
+  <div class="msg"><b>ずっと、</b><b>見てるよ♡</b></div><p class="cnt">${esc(memeLine())}</p><small>タップで閉じる</small>`;
   document.body.appendChild(o); document.documentElement.style.overflow = 'hidden';
   const close = () => { if (o.classList.contains('out')) return; o.classList.add('out'); document.documentElement.style.overflow = ''; setTimeout(() => { o.remove(); heartRain(); }, 600); };
   o.addEventListener('click', close); setTimeout(close, 6500);
@@ -1343,21 +2187,22 @@ document.addEventListener('keydown', e => {
   if (kb.endsWith('meme')) { kb = ''; if (calm) toast('♡ ずっと、見てるよ ♡'); else memeShow(); }
 });
 // 3. 丑三つ時モード（夜中の2時台）
-const checkUshi = () => { const on = new Date().getHours() === 2; if (on !== ROOT.classList.contains('ushi')) setMode('ushi', on); };
+const checkUshi = () => { const on = new Date().getHours() === 2 || FORCE_USHI; if (on) ach('ushi'); if (on !== ROOT.classList.contains('ushi')) setMode('ushi', on); };
 checkUshi(); setInterval(checkUshi, 60000);
 // 4. 合言葉ページ
 $('#app').addEventListener('submit', e => {
   if (e.target.id !== 'pw') return; e.preventDefault();
   const S = SEC(), v = $('#pwi').value;
-  if (S && normPass(v) && normPass(v) === normPass(S.pass)) { try { sessionStorage.setItem('oc-sec', '1'); } catch (x) {} toast('扉がひらいた'); route(true); }
+  if (S && normPass(v) && normPass(v) === normPass(S.pass)) { try { sessionStorage.setItem('oc-sec', '1'); } catch (x) {} ach('secret'); toast('扉がひらいた'); route(true); }
   else { const lk = $('.lk'); $('#pwmsg').textContent = 'ちがうみたい……'; lk.classList.remove('shake'); void lk.offsetWidth; lk.classList.add('shake'); }
 });
 /* オープニング（1回の訪問につき1度だけ） */
 (() => {
   if (calm) return;
+  const FOP = (location.search.match(/[?&]op=(\w+)/) || [])[1];
   /* 丑三つ時の特別オープニング（2時台に開いたとき、1回だけ） */
-  if (new Date().getHours() === 2) {
-    let us = false; try { us = sessionStorage.getItem('oc-op-ushi') === '1'; sessionStorage.setItem('oc-op-ushi', '1'); sessionStorage.setItem('oc-op', '1'); } catch (e) {}
+  if (new Date().getHours() === 2 || FOP === 'ushi') {
+    let us = false; try { us = sessionStorage.getItem('oc-op-ushi') === '1' && FOP !== 'ushi'; sessionStorage.setItem('oc-op-ushi', '1'); sessionStorage.setItem('oc-op', '1'); } catch (e) {}
     if (!us) {
       const d = new Date(), hm = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
       const line = '……丑三つ時に、ようこそ';
@@ -1372,7 +2217,17 @@ $('#app').addEventListener('submit', e => {
     }
   }
   let seen = false; try { seen = sessionStorage.getItem('oc-op') === '1'; sessionStorage.setItem('oc-op', '1'); } catch (e) {}
-  if (seen || (location.hash && location.hash !== '#home')) return;
+  if (!FOP && (seen || (location.hash && location.hash !== '#home'))) return;
+  /* ごくまれ（100回に1回）に出るレアなオープニング */
+  if ((/[?&]rare=1/.test(location.search) || FOP === 'rare' || Math.random() < .01) && CHARS.length) {
+    const c = CHARS[Math.floor(Math.random() * CHARS.length)];
+    const o = document.createElement('div'); o.id = 'op'; o.className = 'rareop'; o.setAttribute('aria-hidden', 'true'); o.style.setProperty('--cc', c.color || '#ffd98a');
+    o.innerHTML = `<div class="cl"></div><div class="cr"></div><div class="rl">${Array.from({length: 14}, (_, i) => `<i style="--a:${i * 360 / 14}deg"></i>`).join('')}</div><div class="lg"><span class="rf">${fig(c)}</span><em>RARE OPENING</em><b>${esc(SITE.en || SITE.title)}</b><p>……百回にひとりのあなたを、${esc(c.name)}がお出迎え</p></div>`;
+    document.body.appendChild(o); document.documentElement.style.overflow = 'hidden'; ach('rare');
+    const open = () => { if (o.classList.contains('open')) return; o.classList.add('open'); document.documentElement.style.overflow = ''; setTimeout(() => o.remove(), 1300); };
+    o.addEventListener('click', open); setTimeout(open, 4800);
+    return;
+  }
   const o = document.createElement('div'); o.id = 'op'; o.setAttribute('aria-hidden', 'true');
   o.innerHTML = `<div class="cl"></div><div class="cr"></div><div class="lg"><i></i><b>${esc(SITE.en || SITE.title)}</b><small>${esc(SITE.sub || '')}</small></div>`;
   document.body.appendChild(o); document.documentElement.style.overflow = 'hidden';
