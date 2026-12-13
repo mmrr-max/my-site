@@ -1672,30 +1672,83 @@ function bdShowFor(cs) {
 }
 const bdRibbon = c => { const b = bday(c), [m, d] = todayMD(); return b && b[0] === m && b[1] === d ? '<span class="bdr">HAPPY BIRTHDAY</span>' : ''; };
 
-/* ---- BGM（オルゴール。SITE.bgm に音声ファイルを書けばそれを流す） ---- */
-const BGM = {on: false, ctx: null, el: null, timer: null, step: 0, next: 0, out: null};
-function bgmNotes() {
-  // Am - F - G - E（ゴシックなオルゴール）
-  const ch = [[57, 60, 64, 69], [53, 57, 60, 65], [55, 59, 62, 67], [52, 56, 59, 64]];
-  const mel = [76, 0, 72, 0, 74, 72, 71, 0, 72, 0, 69, 0, 71, 0, 67, 0, 69, 0, 72, 0, 71, 69, 67, 0, 68, 0, 71, 0, 76, 0, 0, 0];
-  return {ch, mel};
+/* ---- BGM（場所や裏モードで曲が変わる。SITE.bgm に音声ファイルを書けばそれを流す） ----
+   曲は世界観の id ごと。WORLDS の各世界に bgm: "lumiere" のように書けば、別の世界の曲を使い回せる */
+const TRACKS = {
+  main: {name: 'ゴシック・オルゴール', spb: .3, chords: [[57, 60, 64, 69], [53, 57, 60, 65], [55, 59, 62, 67], [52, 56, 59, 64]], arp: [0, 1, 2, 3, 0, 1, 2, 3], arpInst: 'box', arpVol: .09,
+    mel: [76, 0, 72, 0, 74, 72, 71, 0, 72, 0, 69, 0, 71, 0, 67, 0, 69, 0, 72, 0, 71, 69, 67, 0, 68, 0, 71, 0, 76, 0, 0, 0], melInst: 'box', melVol: .13},
+  kaisatsu: {name: '改札の朝', spb: .24, chords: [[60, 64, 67, 72], [55, 59, 62, 67], [57, 60, 64, 69], [53, 57, 60, 65]], arp: [0, 2, 1, 3, 0, 2, 1, 3], arpInst: 'box', arpVol: .08,
+    bass: {steps: [0, 4], notes: [[48, 43], [43, 50], [45, 40], [41, 48]]},
+    mel: [72, 0, 74, 76, 0, 76, 74, 72, 71, 0, 72, 74, 0, 74, 72, 71, 72, 0, 74, 76, 0, 79, 77, 76, 74, 0, 72, 0, 77, 76, 74, 0], melInst: 'box', melVol: .12},
+  lumiere: {name: '聖堂のオルガン', spb: .5, chords: [[50, 57, 62, 65], [46, 53, 58, 62], [48, 55, 60, 64], [45, 52, 57, 61]], hit: {steps: [0], inst: 'organ', vol: .05, len: 3.9},
+    mel: [74, 0, 72, 0, 70, 0, 69, 0, 70, 0, 69, 0, 67, 0, 65, 0, 64, 0, 65, 0, 67, 0, 69, 0, 69, 0, 0, 0, 73, 0, 0, 0], melInst: 'organ', melVol: .06, melLen: .95},
+  reversi: {name: '双色の行進', spb: .2, chords: [[52, 59, 64, 67], [48, 55, 60, 64], [50, 57, 62, 66], [47, 54, 59, 63]], arp: [0, 1, 2, 1, 3, 1, 2, 1], arpInst: 'pluck', arpVol: .07,
+    bass: {steps: [0, 2, 4, 6], notes: [[40, 40, 47, 40], [36, 36, 43, 36], [38, 38, 45, 38], [35, 35, 42, 35]]}, drum: [2, 6],
+    mel: [76, 0, 76, 79, 78, 0, 76, 74, 72, 0, 72, 76, 74, 0, 72, 71, 74, 0, 74, 78, 76, 0, 74, 72, 71, 0, 0, 75, 78, 0, 0, 0], melInst: 'pluck', melVol: .11},
+  muto: {name: '霧灯の夜', spb: .32, swing: .28, chords: [[50, 53, 57, 60], [43, 53, 55, 59], [48, 52, 55, 59], [45, 52, 55, 61]], hit: {steps: [0, 3], inst: 'epiano', vol: .045, len: 1.2},
+    bass: {steps: [0, 2, 4, 6], notes: [[38, 41, 45, 47], [43, 47, 50, 49], [36, 40, 43, 45], [45, 44, 43, 37]]}, drum: [2, 6], drumSoft: true,
+    mel: [77, 0, 0, 76, 74, 0, 72, 0, 71, 0, 0, 0, 74, 0, 0, 0, 76, 0, 0, 74, 72, 0, 71, 0, 73, 0, 0, 0, 0, 0, 0, 0], melInst: 'epiano', melVol: .1},
+  other: {name: 'まほうの鐘', spb: .2, chords: [[53, 60, 65, 69], [50, 57, 62, 65], [46, 58, 62, 65], [48, 60, 64, 67]], arp: [0, 1, 2, 3, 2, 1, 2, 3], arpInst: 'bell', arpVol: .05,
+    mel: [81, 84, 0, 81, 79, 0, 77, 0, 79, 81, 0, 79, 77, 0, 74, 0, 77, 79, 0, 81, 84, 0, 86, 0, 84, 0, 81, 0, 79, 0, 0, 0], melInst: 'bell', melVol: .08},
+  ura: {name: '裏の旋律', spb: .36, detune: true, chords: [[48, 51, 54, 57], [47, 50, 53, 56], [49, 52, 55, 58], [48, 51, 54, 60]], arp: [0, 1, 2, 3, 0, 1, 2, 3], arpInst: 'box', arpVol: .09,
+    mel: [72, 0, 71, 0, 75, 0, 74, 0, 70, 0, 0, 69, 0, 0, 66, 0, 72, 0, 71, 0, 78, 0, 77, 0, 75, 0, 0, 0, 0, 0, 0, 0], melInst: 'box', melVol: .12},
+  ushi: {name: '丑三つ時', spb: .6, chords: [[45, 52, 57, 60], [41, 48, 53, 57], [38, 45, 50, 53], [40, 47, 52, 56]], arp: [0, -1, 2, -1, 3, -1, 2, -1], arpInst: 'box', arpVol: .08,
+    mel: [69, 0, 0, 0, 0, 0, 68, 0, 65, 0, 0, 0, 0, 0, 0, 0, 64, 0, 0, 0, 62, 0, 0, 0, 64, 0, 0, 0, 0, 0, 0, 0], melInst: 'box', melVol: .11},
+  abyss: {name: '最深部', spb: .8, chords: [[36, 43, 51], [35, 42, 50], [36, 43, 51], [37, 44, 52]], hit: {steps: [0], inst: 'organ', vol: .045, len: 6.3},
+    mel: [84, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 83, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], melInst: 'bell', melVol: .05},
+};
+const BGM = {on: false, ctx: null, el: null, timer: null, step: 0, next: 0, out: null, track: 'main', switching: false};
+function bgmWant() {
+  if (BGM.force && TRACKS[BGM.force]) return BGM.force;
+  const R = document.documentElement.classList, h = location.hash.slice(1) || 'home';
+  if (h === 'abyss') return 'abyss'; if (R.contains('ura')) return 'ura'; if (R.contains('ushi')) return 'ushi';
+  let w = null; if (h.startsWith('c-')) w = W((C(h.slice(2)) || {}).world); else if (h.startsWith('w-')) w = W(h.slice(2));
+  const k = w && (w.bgm || w.id); return TRACKS[k] ? k : 'main';
 }
-function bgmTone(t, midi, vol, len) {
-  const c = BGM.ctx, ushi = document.documentElement.classList.contains('ushi'), ura = document.documentElement.classList.contains('ura');
-  const f = 440 * Math.pow(2, (midi - 69 - (ushi ? 12 : 0)) / 12) * (ura ? .985 : 1);
-  [[1, 1], [2.01, .3], [3.98, .12]].forEach(([m, a]) => { const o = c.createOscillator(), gn = c.createGain(); o.type = 'sine'; o.frequency.value = f * m;
-    gn.gain.setValueAtTime(0, t); gn.gain.linearRampToValueAtTime(vol * a, t + .005); gn.gain.exponentialRampToValueAtTime(.0001, t + len / m);
-    o.connect(gn); gn.connect(BGM.out); o.start(t); o.stop(t + len + .1); });
-}
-function bgmSched() {
-  const {ch, mel} = bgmNotes(), c = BGM.ctx, ushi = document.documentElement.classList.contains('ushi'), spb = (ushi ? .42 : .3);
-  while (BGM.next < c.currentTime + .4) {
-    const s = BGM.step % 32, bar = Math.floor(s / 8), t = BGM.next;
-    bgmTone(t, ch[bar][s % 4] , .09, 2.2);
-    if (mel[s]) bgmTone(t, mel[s], .13, 2.8);
-    BGM.next += spb; BGM.step++;
+let noiseBuf = null;
+function bgmTone(t, midi, vol, len, inst, detune) {
+  const c = BGM.ctx, f = 440 * Math.pow(2, (midi - 69) / 12) * (detune ? 1 + (Math.random() - .5) * .012 : 1);
+  const env = (o, g, a, peak, dec, stopAt) => { g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(peak, t + a); g.gain.exponentialRampToValueAtTime(.0001, t + dec); o.connect(g); g.connect(BGM.out); o.start(t); o.stop(stopAt || t + dec + .05); };
+  if (inst === 'box' || inst === 'bell') {
+    const parts = inst === 'box' ? [[1, 1], [2.01, .3], [3.98, .12]] : [[1, 1], [2.76, .4], [5.4, .2], [8.93, .08]];
+    parts.forEach(([m, a]) => { const o = c.createOscillator(), g = c.createGain(); o.type = 'sine'; o.frequency.value = f * m; env(o, g, .005, vol * a, t + (inst === 'bell' ? len * 1.4 : len) / m); });
+  } else if (inst === 'pluck' || inst === 'bass') {
+    const o = c.createOscillator(), lp = c.createBiquadFilter(), g = c.createGain(); o.type = 'triangle'; o.frequency.value = f; lp.type = 'lowpass';
+    lp.frequency.setValueAtTime(inst === 'bass' ? 700 : 3200, t); lp.frequency.exponentialRampToValueAtTime(inst === 'bass' ? 200 : 600, t + .3); o.connect(lp);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .004); g.gain.exponentialRampToValueAtTime(.0001, t + (inst === 'bass' ? .45 : .35)); lp.connect(g); g.connect(BGM.out); o.start(t); o.stop(t + .5);
+  } else if (inst === 'organ') {
+    const g = c.createGain(), lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1800; g.connect(lp); lp.connect(BGM.out);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .08); g.gain.setValueAtTime(vol, t + len); g.gain.exponentialRampToValueAtTime(.0001, t + len + .5);
+    [[1, 'sine', 1], [2, 'sine', .5], [1, 'square', .12], [4, 'sine', .15]].forEach(([m, ty, a]) => { const o = c.createOscillator(), og = c.createGain(); o.type = ty; o.frequency.value = f * m; og.gain.value = a; o.connect(og); og.connect(g); o.start(t); o.stop(t + len + .6); });
+  } else if (inst === 'epiano') {
+    [[1, 1], [2, .25], [3, .06]].forEach(([m, a]) => { const o = c.createOscillator(), g = c.createGain(); o.type = 'sine'; o.frequency.value = f * m; env(o, g, .01, vol * a, t + len / (m === 1 ? 1 : 2)); });
   }
 }
+function bgmDrum(t, soft) {
+  const c = BGM.ctx; if (!noiseBuf) { noiseBuf = c.createBuffer(1, c.sampleRate * .3, c.sampleRate); const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }
+  const s = c.createBufferSource(), hp = c.createBiquadFilter(), g = c.createGain(); s.buffer = noiseBuf; hp.type = 'highpass'; hp.frequency.value = soft ? 5000 : 1800;
+  g.gain.setValueAtTime(soft ? .025 : .05, t); g.gain.exponentialRampToValueAtTime(.0001, t + (soft ? .08 : .14)); s.connect(hp); hp.connect(g); g.connect(BGM.out); s.start(t); s.stop(t + .2);
+}
+function bgmSched() {
+  if (BGM.switching) return;
+  const T = TRACKS[BGM.track] || TRACKS.main, c = BGM.ctx;
+  while (BGM.next < c.currentTime + .4) {
+    const s = BGM.step, pos = s % 8, bar = Math.floor(s / 8) % T.chords.length, ch = T.chords[bar], t = BGM.next + (T.swing && pos % 2 ? T.swing * T.spb : 0);
+    if (T.arp && T.arp[pos] >= 0) bgmTone(t, ch[T.arp[pos] % ch.length], T.arpVol, 2.2, T.arpInst, T.detune);
+    if (T.hit && T.hit.steps.includes(pos)) ch.forEach(n => bgmTone(t, n, T.hit.vol, T.hit.len, T.hit.inst, T.detune));
+    if (T.bass) { const k = T.bass.steps.indexOf(pos); if (k >= 0) bgmTone(t, T.bass.notes[bar][k], .13, .45, 'bass'); }
+    if (T.drum && T.drum.includes(pos)) bgmDrum(t, T.drumSoft);
+    const m = T.mel[s % T.mel.length]; if (m) bgmTone(t, m, T.melVol, T.melLen ? T.melLen * T.spb * 4 : 2.8, T.melInst, T.detune);
+    BGM.next += T.spb; BGM.step++;
+  }
+}
+function bgmUpdate() {
+  const want = bgmWant(); if (want === BGM.track) return;
+  if (!BGM.on || !BGM.ctx || SITE.bgm) { BGM.track = want; return; }
+  BGM.switching = true; const c = BGM.ctx; BGM.master.gain.setTargetAtTime(0, c.currentTime, .12);
+  setTimeout(() => { BGM.track = bgmWant(); BGM.step = 0; BGM.next = c.currentTime + .05; BGM.switching = false; if (BGM.on) { BGM.master.gain.setTargetAtTime(.55, c.currentTime, .15); toast('♪ ' + TRACKS[BGM.track].name); } }, 550);
+}
+addEventListener('oc-theme', () => setTimeout(bgmUpdate, 50));
 function bgmToggle() {
   BGM.on = !BGM.on; const b = document.getElementById('bgmb');
   if (SITE.bgm) { if (!BGM.el) { BGM.el = new Audio(SITE.bgm); BGM.el.loop = true; BGM.el.volume = .5; } BGM.on ? BGM.el.play().catch(() => {}) : BGM.el.pause(); }
@@ -1704,8 +1757,8 @@ function bgmToggle() {
       const c = BGM.ctx, master = c.createGain(), dl = c.createDelay(), fb = c.createGain(), wet = c.createGain(), lp = c.createBiquadFilter();
       master.gain.value = .55; dl.delayTime.value = .33; fb.gain.value = .38; wet.gain.value = .35; lp.type = 'lowpass'; lp.frequency.value = 2600;
       BGM.out = c.createGain(); BGM.out.connect(master); BGM.out.connect(dl); dl.connect(lp); lp.connect(fb); fb.connect(dl); lp.connect(wet); wet.connect(master); master.connect(c.destination); BGM.master = master; }
-    BGM.ctx.resume(); BGM.master.gain.cancelScheduledValues(BGM.ctx.currentTime); BGM.master.gain.setTargetAtTime(.55, BGM.ctx.currentTime, .05);
-    BGM.next = BGM.ctx.currentTime + .08; BGM.timer = setInterval(bgmSched, 100); bgmSched();
+    BGM.ctx.resume(); BGM.track = bgmWant(); BGM.step = 0; BGM.master.gain.cancelScheduledValues(BGM.ctx.currentTime); BGM.master.gain.setTargetAtTime(.55, BGM.ctx.currentTime, .05);
+    BGM.next = BGM.ctx.currentTime + .08; clearInterval(BGM.timer); BGM.timer = setInterval(bgmSched, 100); bgmSched(); toast('♪ ' + TRACKS[BGM.track].name);
   } else { clearInterval(BGM.timer); if (BGM.ctx) BGM.master.gain.setTargetAtTime(0, BGM.ctx.currentTime, .15); }
   b.classList.toggle('on', BGM.on); b.setAttribute('aria-pressed', BGM.on); b.setAttribute('aria-label', BGM.on ? 'BGMを止める' : 'BGMを流す');
   if (BGM.on) ach('bgm');
@@ -1721,7 +1774,7 @@ function onRoute(h) {
   if (h.startsWith('w-') && W(h.slice(2))) seeWorld(h.slice(2));
   if (h === 'talks') ach('talk');
   setCharFx(h.startsWith('c-') ? C(h.slice(2)) : null); if (h.startsWith('c-') && C(h.slice(2))) pushRecent(h.slice(2));
-  placeFrag(h);
+  placeFrag(h); bgmUpdate();
   if (h === 'home' || h === '') typeVoice();
   if (h === 'shindan' && !sdAns.length) sdStarted = false;
 }
@@ -1991,6 +2044,7 @@ function debugPage() {
   ${G('SEASON ／ 季節（ページを読み込み直します）', ['xmas', 'newyear', 'valentine', 'sakura', 'halloween'].map(k => B('ssn-' + k, k, '?season=' + k)).concat(B('ssn-off', '季節を元に戻す', '今日の日付どおり')))}
   ${G('TIME ／ 時間帯の空（ページを読み込み直します）', ['morning', 'day', 'evening', 'night'].map(k => B('tod-' + k, k, TODL[k])))}
   ${G('TRANSITION ／ ページ切り替え', ['glitch', 'ribbon', 'curtain', 'fade'].map(k => B('tr-' + k, k, 'この演出でトップへ')))}
+  ${G('BGM ／ 曲（押すとその曲を流します）', Object.entries(TRACKS).map(([k, t]) => B('trk-' + k, t.name, k)).concat(B('trk-auto', '自動に戻す', '場所に合わせて切り替え')))}
   ${G('OTHER ／ その他', [B('bgm', 'BGM 切り替え', '左下の♪と同じ'), B('voice', 'ひとこと', 'トップのVOICEへ'), B('reset', '記録を全部リセット', '実績・お気に入り・回数など')])}
   <h3 class="h2">CHARACTER FX ／ キャラごとの演出</h3><div class="dbcs">${cs}</div></section>`;
 }
@@ -2018,6 +2072,7 @@ $('#app').addEventListener('click', e => {
   else if (k.startsWith('tod-')) reloadWith('tod=' + k.slice(4), 'debug');
   else if (k.startsWith('tr-')) { SITE.fx = Object.assign({}, SITE.fx, {transition: k.slice(3)}); location.hash = 'home'; }
   else if (k === 'bgm') bgmToggle();
+  else if (k.startsWith('trk-')) { BGM.force = k === 'trk-auto' ? null : k.slice(4); if (!BGM.on) bgmToggle(); else bgmUpdate(); }
   else if (k === 'voice') { location.hash = 'home'; setTimeout(() => { const v = $('#voice'); v && v.scrollIntoView({block: 'center'}); }, 500); }
   else if (k === 'reset') { if (!confirm('この端末の記録（実績・お気に入り・来た回数など）を全部消しますか？')) return; try { Object.keys(localStorage).filter(x => x.startsWith('oc-')).forEach(x => localStorage.removeItem(x)); sessionStorage.clear(); } catch (x) {} reloadWith('', 'debug'); }
 });
