@@ -12,7 +12,11 @@ const SITE = {
   author: "み",
   intro: "ばらばらの世界に生きるうちの子たちを、ひとつにまとめました。",
   // キャラごとのネガティブプロンプトが空のときに使う、共通のネガティブプロンプト
-  negative: "lowres, worst quality, low quality, bad anatomy, bad hands, extra fingers, missing fingers, blurry, jpeg artifacts, watermark, signature, text"
+  negative: "lowres, worst quality, low quality, bad anatomy, bad hands, extra fingers, missing fingers, blurry, jpeg artifacts, watermark, signature, text",
+  // ABOUTページに並べるリンク。{ label: "表示名", url: "https://...", note: "ひとこと（省略可）" } を増やしていく
+  links: [
+    // { label: "X（旧Twitter）", url: "https://x.com/ユーザー名", note: "更新のお知らせ" },
+  ]
 };
 
 // ---------- 世界観（作品） ----------
@@ -516,4 +520,20 @@ const NEWS = [
   { date: "2026.12.13", cat: "サイト", title: "サイトのデザインをリニューアルしました", link: "#home" },
   { date: "2026.12.13", cat: "サイト", title: "更新履歴ページを追加しました", link: "#news" },
   { date: "2026.12.08", cat: "サイト", title: "OC ARCHIVE を公開しました", link: "#home" }
+];
+
+// ---------- 配布プロンプト ----------
+// 今まで配布したプロンプトをここに並べると、「PROMPT」ページに表示されます
+// title＝タイトル / cat＝分類（自由）/ date＝配布日 / desc＝説明 / tags＝タグ / prompt＝本文 / negative＝ネガティブ（省略可）
+// image＝見本画像（images フォルダ、省略可）/ url＝配布先のページ（省略可）/ added を書くと更新履歴に載ります
+const PROMPTS = [
+  {
+    title: "サンプル：アイコン用の構図",
+    cat: "構図", date: "2026.12.14",
+    desc: "これは見本です。消して、実際に配布したプロンプトに書き換えてください。",
+    tags: ["アイコン", "バストアップ"],
+    prompt: "1.3::icon, close-up portrait, head and shoulders, face centered in the frame, looking at viewer, plain soft background, enough space around the head for a circle crop::,",
+    negative: "1.2::full body, cowboy shot, lower body, legs, cropped head, head out of frame, multiple views, hands covering face::",
+    image: "", url: ""
+  }
 ];

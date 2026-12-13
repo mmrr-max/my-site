@@ -7,6 +7,19 @@
 <meta name="googlebot" content="noindex, nofollow, noimageindex">
 <title>OC ARCHIVE</title>
 <meta name="claude:search" content="ゲームやアニメの公式サイト風に作った、オリジナルキャラクター（OC）紹介サイトのテンプレート。全画面のキービジュアル、立ち絵を大きく見せるキャラクター紹介、世界観ごとに配色とフォントが変わるページ、関係図、ギャラリーがある。英字の大見出しと斜めのカットで構成した、創作キャラの公式サイト風デザイン。">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#120c11">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OC ARCHIVE">
+<meta property="og:title" content="OC ARCHIVE">
+<meta property="og:description" content="うちの子 総合アーカイブ">
+<meta property="og:url" content="https://mmrr-max.github.io/my-site/">
+<meta property="og:image" content="https://mmrr-max.github.io/my-site/ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mmrr-max.github.io/my-site/ogp.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&family=Shippori+Mincho:wght@500;800&family=Kaisei+Decol:wght@700&family=Zen+Maru+Gothic:wght@500;900&family=Fredoka:wght@500;600;700&family=UnifrakturMaguntia&family=Cinzel+Decorative:wght@400;700&family=Pinyon+Script&family=Oswald:wght@500;700&family=Cormorant+Garamond:ital,wght@1,600&family=Cinzel:wght@700&family=Dela+Gothic+One&display=swap">
 <style>
@@ -530,6 +543,8 @@ html{overflow-x:hidden}
 @keyframes slin2{from{opacity:0;translate:60px 0}to{opacity:1;translate:0 0}}
 </style>
 <div id="bgfx" aria-hidden="true"></div>
+<div id="wipe" aria-hidden="true"></div>
+<button id="totop" aria-label="ページの一番上へ"><i></i><span>TOP</span></button>
 <style>
 /* 背景の動き：揺らぐ光のにじみ・漂う光の粒・タップではじけるエフェクト */
 #bgfx{position:fixed;inset:-25%;z-index:-1;pointer-events:none;background:radial-gradient(closest-side at 30% 35%,color-mix(in srgb,var(--acc2,#c4456f) 26%,transparent),transparent),radial-gradient(closest-side at 72% 65%,color-mix(in srgb,var(--accent) 16%,transparent),transparent),radial-gradient(closest-side at 55% 20%,rgba(120,60,140,.16),transparent);animation:drift 38s ease-in-out infinite alternate}
@@ -538,6 +553,57 @@ html{overflow-x:hidden}
 .bp{position:fixed;z-index:40;width:var(--sz);height:var(--sz);margin:calc(var(--sz) / -2) 0 0 calc(var(--sz) / -2);pointer-events:none;color:var(--c);animation:burst .9s cubic-bezier(.15,.7,.3,1) forwards}
 .bp svg{display:block;width:100%;height:100%;fill:currentColor;filter:drop-shadow(0 0 4px currentColor)}
 @keyframes burst{0%{transform:translate(0,0) rotate(0) scale(.4);opacity:1}70%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) rotate(var(--r)) scale(1);opacity:0}}
+</style>
+<style>
+/* カーソル（パソコンのみ） */
+@media (pointer:fine){html,body{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2726%27%20height%3D%2726%27%20viewBox%3D%270%200%2026%2026%27%3E%3Cpath%20d%3D%27M11%202h4v7h7v4h-7v11h-4V13H4V9h7z%27%20fill%3D%27%23ff8fbc%27%20stroke%3D%27%23120c11%27%20stroke-width%3D%271.6%27/%3E%3C/svg%3E") 13 13,auto}a,button,[role=link],.nd,.th,.gi,label.srch,select{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2728%27%20height%3D%2728%27%20viewBox%3D%270%200%2028%2028%27%3E%3Cpath%20d%3D%27M14%2024%204.6%2014.8C1.8%2012%202.8%205.6%208.4%205c2.8-.3%204.5%201.4%205.6%203.3C15.1%206.4%2016.8%204.7%2019.6%205c5.6.6%206.6%207%203.8%209.8z%27%20fill%3D%27%23ff8fbc%27%20stroke%3D%27%23120c11%27%20stroke-width%3D%271.6%27/%3E%3C/svg%3E") 14 14,pointer}input,textarea{cursor:text}}
+/* オープニング */
+#op{position:fixed;inset:0;z-index:100;display:grid;place-items:center;pointer-events:auto;cursor:pointer}
+#op .cl,#op .cr{position:absolute;top:0;bottom:0;width:50.5%;background:#0c080c;transition:transform 1s cubic-bezier(.7,0,.2,1)}
+#op .cl{left:0;box-shadow:inset -14px 0 0 -12px #ff8fbc}#op .cr{right:0;box-shadow:inset 14px 0 0 -12px #ff8fbc}
+#op .cl::after,#op .cr::after{content:"";position:absolute;top:0;bottom:0;width:22px;background:radial-gradient(circle at 0 50%,#0c080c 10px,transparent 10.5px) 0 0/22px 22px repeat-y}
+#op .cl::after{right:-22px}#op .cr::after{left:-22px;transform:scaleX(-1)}
+#op .lg{position:relative;z-index:2;text-align:center;transition:opacity .5s,transform .8s;color:#f7e9f0}
+#op .lg b{display:block;font:400 clamp(54px,12vw,120px)/1 "UnifrakturMaguntia",serif;text-shadow:0 0 28px rgba(255,143,188,.6),3px 3px 0 #c4456f;animation:opin 1.2s cubic-bezier(.2,.8,.2,1) both}
+#op .lg small{display:block;margin-top:14px;font:500 14px "Shippori Mincho",serif;letter-spacing:.4em;color:#ff8fbc;animation:opin 1.2s .35s both}
+#op .lg i{display:block;width:22px;height:30px;margin:0 auto 16px;background:#ff8fbc;-webkit-mask:var(--crs) center/contain no-repeat;mask:var(--crs) center/contain no-repeat;animation:opin 1s both}
+@keyframes opin{from{opacity:0;transform:translateY(14px);filter:blur(6px)}}
+#op.open .cl{transform:translateX(-105%)}#op.open .cr{transform:translateX(105%)}#op.open .lg{opacity:0;transform:scale(1.06)}
+/* ページ切り替えのリボン */
+#wipe{position:fixed;z-index:50;top:-10%;bottom:-10%;left:0;width:60vw;pointer-events:none;transform:translateX(calc(-100% - 400px)) skewX(-14deg);background:linear-gradient(90deg,transparent,#c4456f 18%,#c4456f 82%,transparent);box-shadow:0 0 40px rgba(255,143,188,.4)}
+#wipe::before{content:"";position:absolute;inset:0 22%;background:repeating-linear-gradient(0deg,rgba(255,255,255,.18) 0 2px,transparent 2px 12px);border-left:2px dotted rgba(255,220,235,.8);border-right:2px dotted rgba(255,220,235,.8)}
+/* 上に戻る */
+#totop{position:fixed;z-index:18;right:18px;bottom:22px;width:52px;height:52px;border-radius:50%;border:1px solid color-mix(in srgb,var(--accent) 55%,transparent);background:color-mix(in srgb,var(--bg) 85%,transparent);color:var(--accent);display:grid;place-items:center;opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .3s,transform .3s;box-shadow:0 8px 22px rgba(0,0,0,.4)}
+#totop.on{opacity:1;transform:none;pointer-events:auto}
+#totop i{width:14px;height:20px;background:currentColor;-webkit-mask:var(--crs) center/contain no-repeat;mask:var(--crs) center/contain no-repeat}
+#totop span{position:absolute;bottom:-18px;font:700 9px "Cinzel Decorative",serif;letter-spacing:.1em;color:var(--sub)}
+:root{--crs:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2020%2028%27%3E%3Cpath%20d%3D%27M8%200h4v8h8v4h-8v16H8V12H0V8h8z%27/%3E%3C/svg%3E")}
+/* 404 */
+.nf{min-height:80svh;display:grid;place-items:center;text-align:center;padding:140px 20px 60px}
+.nf b{display:block;font:400 clamp(90px,22vw,200px)/1 "UnifrakturMaguntia",serif;color:var(--ink);text-shadow:0 0 30px rgba(255,143,188,.5),4px 4px 0 var(--acc2)}
+.nf p{color:var(--sub);margin:14px 0 30px}
+/* ABOUT（リンク） */
+.links{display:grid;gap:12px;max-width:620px}
+.links a{display:flex;align-items:center;gap:16px;padding:18px 22px;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:6px;transition:border-color .2s,transform .2s}
+.links a:hover{border-color:var(--accent);transform:translateX(4px)}
+.links b{font-size:18px}.links small{display:block;color:var(--sub);font-size:13px;overflow-wrap:anywhere}
+.links i{flex:none;width:12px;height:17px;background:var(--accent);-webkit-mask:var(--crs) center/contain no-repeat;mask:var(--crs) center/contain no-repeat}
+.links em{margin-left:auto;font-style:normal;color:var(--accent)}
+/* 配布プロンプト */
+.dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:20px;align-items:start}
+.dp{background:var(--card);border:1px solid var(--line);border-radius:6px;overflow:hidden;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.dp .im{aspect-ratio:16/10;background:linear-gradient(160deg,color-mix(in srgb,var(--acc2) 40%,var(--card)),var(--bg));display:block;width:100%;object-fit:cover}
+.dp .bd2{padding:18px 20px 20px}
+.dp h3{margin:0 0 6px;font-size:19px;line-height:1.4}
+.dp .meta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:13px;color:var(--sub);margin-bottom:8px}
+.dp .meta .ct{background:var(--acc2);color:#fff;padding:0 10px;border-radius:2px}
+.dp p{margin:0 0 10px;font-size:15px}
+.dp details{margin-top:10px}
+.dp summary{cursor:pointer;font-size:14px;color:var(--accent);min-height:36px;display:flex;align-items:center}
+.dp .ptx{max-height:220px}
+.dp .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.dp .acts a.cp{display:inline-flex;align-items:center;text-decoration:none}
+@media(max-width:1120px){.gnav{display:none}.burger{display:grid}}
 </style>
 <main id="app"></main>
 <div class="lb" id="lb" role="dialog" aria-modal="true"></div>
@@ -557,14 +623,15 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt
 const W = id => WORLDS.find(w => w.id === id);
 const C = id => CHARS.find(c => c.id === id);
 const EN = x => x.en || String(x.id || '').toUpperCase();
-const NAV = [['home','HOME','トップ'],['news','NEWS','更新履歴'],['chars','CHARACTER','キャラクター'],['worlds','WORLD','世界観'],['relations','RELATION','関係図'],['talks','TALK','掛け合い'],['gallery','GALLERY','ギャラリー']];
+const NAV = [['home','HOME','トップ'],['news','NEWS','更新履歴'],['chars','CHARACTER','キャラクター'],['worlds','WORLD','世界観'],['relations','RELATION','関係図'],['talks','TALK','掛け合い'],['gallery','GALLERY','ギャラリー'],['prompts','PROMPT','配布']];
+const NAV2 = [...NAV, ['about','ABOUT','リンク']];
 let gid = 0, ro = null, wf = 'all', nf = 'all';
 /* 更新履歴：手書きの NEWS ＋ added から自動生成 */
 const ymd = v => { const m = String(v || '').match(/(\d{4})\D+(\d{1,2})\D+(\d{1,2})/); return m ? `${m[1]}.${m[2].padStart(2, '0')}.${m[3].padStart(2, '0')}` : ''; };
 const isNew = v => { const d = ymd(v); if (!d) return false; const [y, m, dd] = d.split('.').map(Number); const t = new Date(y, m - 1, dd), now = new Date(); return now - t < 7 * 864e5 && now >= t; };
 function autoNews() {
   const out = [], G = typeof GALLERY === 'undefined' ? [] : GALLERY;
-  const dates = new Set([...WORLDS, ...CHARS, ...G, ...TL()].map(x => ymd(x.added)).filter(Boolean));
+  const dates = new Set([...WORLDS, ...CHARS, ...G, ...TL(), ...PL()].map(x => ymd(x.added)).filter(Boolean));
   dates.forEach(d => {
     WORLDS.forEach(w => {
       const cs = CHARS.filter(c => c.world === w.id && ymd(c.added) === d), names = cs.map(c => c.name).join('、');
@@ -575,6 +642,9 @@ function autoNews() {
     const ts = TL().filter(t => ymd(t.added) === d);
     if (ts.length === 1) out.push({date: d, cat: '掛け合い', pr: 2, title: `掛け合い「${ts[0].title}」を追加しました`, link: '#talks'});
     else if (ts.length) out.push({date: d, cat: '掛け合い', pr: 2, title: `掛け合いを${ts.length}本追加しました`, link: '#talks', body: ts.map(t => t.title).join('、')});
+    const ps = PL().filter(p => ymd(p.added) === d);
+    if (ps.length === 1) out.push({date: d, cat: '配布', pr: 2, title: `配布プロンプト「${ps[0].title}」を追加しました`, link: '#prompts'});
+    else if (ps.length) out.push({date: d, cat: '配布', pr: 2, title: `配布プロンプトを${ps.length}件追加しました`, link: '#prompts', body: ps.map(p => p.title).join('、')});
     const gs = G.filter(g => ymd(g.added) === d);
     if (gs.length === 1) out.push({date: d, cat: 'イラスト', pr: 2, title: `イラスト「${gs[0].title}」を追加しました`, link: '#gallery'});
     else if (gs.length) out.push({date: d, cat: 'イラスト', pr: 2, title: `イラストを${gs.length}枚追加しました`, link: '#gallery', body: gs.map(g => g.title).join('、')});
@@ -823,8 +893,34 @@ function openLb(k) {
 const closeLb = () => $('#lb').classList.remove('on');
 const menu = on => { $('#menu').classList.toggle('on', on); $('#menu').setAttribute('aria-hidden', !on); };
 
-const pages = {home, news: newsPage, talks: talksPage, chars: charsPage, worlds: worldsPage, relations: relPage, gallery: galPage};
-let isHome = true;
+/* 配布プロンプト */
+const PL = () => typeof PROMPTS === 'undefined' ? [] : PROMPTS;
+let pf2 = 'all', pq = '';
+function dpCard(p, i) {
+  return `<article class="dp">${p.image ? `<img class="im" src="${esc(p.image)}" alt="${esc(p.title)}" loading="lazy">` : ''}<div class="bd2">
+    <h3>${esc(p.title)}</h3><div class="meta">${p.cat ? `<span class="ct">${esc(p.cat)}</span>` : ''}${p.date ? `<time>${esc(ymd(p.date) || p.date)}</time>` : ''}${(p.tags || []).map(t => `<span>#${esc(t)}</span>`).join('')}</div>
+    ${p.desc ? `<p>${esc(p.desc)}</p>` : ''}
+    <details${i === 0 ? '' : ''}><summary>プロンプトを見る</summary><p class="ptx">${esc(p.prompt || '')}</p>${p.negative ? `<small style="display:block;margin:10px 0 6px;color:var(--sub);font-size:13px">ネガティブ</small><p class="ptx">${esc(p.negative)}</p>` : ''}</details>
+    <div class="acts"><button class="cp" data-dcopy="${i}">プロンプトをコピー</button>${p.negative ? `<button class="cp sub" data-dneg="${i}">ネガティブをコピー</button>` : ''}${p.url ? `<a class="cp sub" href="${esc(p.url)}" target="_blank" rel="noopener">配布ページ</a>` : ''}</div>
+  </div></article>`;
+}
+function dpList() {
+  const q = pq.trim().toLowerCase();
+  const r = PL().map((p, i) => [p, i]).filter(([p]) => (pf2 === 'all' || p.cat === pf2) && (!q || [p.title, p.desc, p.cat, p.prompt, ...(p.tags || [])].join(' ').toLowerCase().includes(q)));
+  return r.length ? r.map(([p, i]) => dpCard(p, i)).join('') : '<p class="empty">見つかりませんでした</p>';
+}
+const promptsPage = () => { const cats = [...new Set(PL().map(p => p.cat).filter(Boolean))];
+  return `<section class="sec" style="padding-top:140px">${sh('PROMPT', '配布プロンプト')}
+  <div class="chips">${[['all', 'すべて'], ...cats.map(c => [c, c])].map(([id, n]) => `<button class="tab${pf2 === id ? ' on' : ''}" data-pf="${esc(id)}">${esc(n)}</button>`).join('')}</div>
+  <label class="srch" style="display:block;max-width:420px;margin-bottom:22px"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><input id="pq" type="search" placeholder="タイトル・タグで検索" aria-label="配布プロンプトを検索" value="${esc(pq)}" autocomplete="off"></label>
+  <div class="dl" id="dl">${dpList()}</div></section>`; };
+/* ABOUT（リンクだけ） */
+const aboutPage = () => { const L = (SITE.links || []).filter(l => l && l.url);
+  return `<section class="sec" style="padding-top:140px">${sh('ABOUT', 'リンク')}<div class="links">${L.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener"><i></i><span><b>${esc(l.label || l.url)}</b><small>${esc(l.note || l.url)}</small></span><em>→</em></a>`).join('') || '<p class="empty">リンクはまだありません。data.js の SITE.links に追加できます。</p>'}</div></section>`; };
+/* 404 */
+const notFound = () => `<section class="nf"><div><b>404</b><h1 style="font-size:24px;margin:0">ページが見つかりません</h1><p>アドレスが変わったか、まだ公開していないページかもしれません。</p><a class="more" href="#home">HOME</a></div></section>`;
+const pages = {home, news: newsPage, talks: talksPage, chars: charsPage, worlds: worldsPage, relations: relPage, gallery: galPage, prompts: promptsPage, about: aboutPage};
+let isHome = true, routed = false;
 function route(keep) {
   if (ro) { ro.disconnect(); ro = null; }
   closeLb(); menu(false);
@@ -833,25 +929,27 @@ function route(keep) {
   if (h.startsWith('c-')) { const c = C(h.slice(2)); if (c) { w = W(c.world); html = charPage(c); title = c.name; } nav = 'chars'; }
   else if (h.startsWith('w-')) { w = W(h.slice(2)); if (w) { html = worldPage(w); title = w.name; } nav = 'worlds'; }
   else if (Object.hasOwn(pages, h)) { html = pages[h](); }
-  if (!html) { html = home(); nav = 'home'; w = null; }
+  if (!html) { if (h === 'home') { html = home(); } else { html = notFound(); title = '404'; } nav = h === 'home' ? 'home' : ''; w = null; }
   theme(w); isHome = nav === 'home';
   const app = $('#app'); app.innerHTML = html;
   document.querySelectorAll('[data-nav]').forEach(a => a.classList.toggle('on', a.dataset.nav === nav));
   document.title = title ? `${title} | ${SITE.en || SITE.title}` : (SITE.en || SITE.title);
   if (nav === 'relations') drawRel();
-  if (!keep) { window.scrollTo({top: 0, behavior: 'instant'}); if (!calm) app.animate([{opacity: 0}, {opacity: 1}], {duration: 450}); }
+  if (!keep) { window.scrollTo({top: 0, behavior: 'instant'}); if (!calm) { app.animate([{opacity: 0}, {opacity: 0, offset: .35}, {opacity: 1}], {duration: 700}); if (routed) $('#wipe').animate([{transform: 'translateX(calc(-100% - 400px)) skewX(-14deg)'}, {transform: 'translateX(calc(100vw + 400px)) skewX(-14deg)'}], {duration: 750, easing: 'cubic-bezier(.6,0,.3,1)'}); } }
+  routed = true;
   onScroll();
 }
-const onScroll = () => $('#hd').classList.toggle('solid', !isHome || scrollY > 60);
+const onScroll = () => { $('#hd').classList.toggle('solid', !isHome || scrollY > 60); $('#totop').classList.toggle('on', scrollY > 600); };
 
 $('#gnav').innerHTML = NAV.map(([h, e, j]) => `<a href="#${h}" data-nav="${h}"><b>${e}</b><small>${j}</small></a>`).join('');
-$('#mlinks').innerHTML = NAV.map(([h, e, j]) => `<a href="#${h}" data-nav="${h}"><b>${e}</b><small>${j}</small></a>`).join('');
-$('#fnav').innerHTML = NAV.map(([h, e]) => `<a href="#${h}">${e}</a>`).join('');
+$('#mlinks').innerHTML = NAV2.map(([h, e, j]) => `<a href="#${h}" data-nav="${h}"><b>${e}</b><small>${j}</small></a>`).join('');
+$('#fnav').innerHTML = NAV2.map(([h, e]) => `<a href="#${h}">${e}</a>`).join('');
 $('#logoE').textContent = $('#ftE').textContent = SITE.en || SITE.title;
 $('#logoJ').textContent = SITE.sub || '';
 $('#ftC').textContent = `© ${SITE.author}　${SITE.footer || ''}`;
 
 $('#burger').addEventListener('click', () => menu(true));
+$('#totop').addEventListener('click', () => window.scrollTo({top: 0, behavior: calm ? 'auto' : 'smooth'}));
 $('#mx').addEventListener('click', () => menu(false));
 $('#app').addEventListener('click', e => {
   const fb = e.target.closest('[data-f]'); if (fb) { const k = fb.dataset.f, v = fb.dataset.v; L[k] = L[k].includes(v) ? L[k].filter(x => x !== v) : [...L[k], v]; relist(); return; }
@@ -863,6 +961,9 @@ $('#app').addEventListener('click', e => {
   if (e.target.closest('[data-copy]')) { const p = e.target.closest('.pt').querySelector('.pp:not([hidden]) .ptx'); if (p.classList.contains('none')) toast('まだ書かれていません'); else copyText(p.textContent); return; }
   if (e.target.closest('[data-copyneg2]')) { copyText(SITE.iconNegative || ''); return; }
   if (e.target.closest('[data-copyall]')) { const c = C(location.hash.slice(3)), P = (c && c.prompt) || {}; const lk = (P.look || '').trim(); copyText(lk && P.outfit ? lk + (lk.endsWith(',') ? '\n' : ',\n') + P.outfit : lk || P.outfit || ''); return; }
+  const pfb = e.target.closest('[data-pf]'); if (pfb) { pf2 = pfb.dataset.pf; document.querySelectorAll('[data-pf]').forEach(b => b.classList.toggle('on', b === pfb)); $('#dl').innerHTML = dpList(); return; }
+  const dc = e.target.closest('[data-dcopy]'); if (dc) { copyText(PL()[+dc.dataset.dcopy].prompt || ''); return; }
+  const dn = e.target.closest('[data-dneg]'); if (dn) { copyText(PL()[+dn.dataset.dneg].negative || ''); return; }
   const nfb = e.target.closest('[data-nf]'); if (nfb) { nf = nfb.dataset.nf; route(true); return; }
   const f = e.target.closest('[data-wf]'); if (f) { wf = f.dataset.wf; route(true); return; }
   const nd = e.target.closest('.nd'); if (nd) { location.hash = 'c-' + nd.dataset.id; return; }
@@ -870,7 +971,7 @@ $('#app').addEventListener('click', e => {
   const sb = e.target.closest('[data-s]'); if (sb) { const st = $('#strip'); st.scrollBy({left: +sb.dataset.s * st.clientWidth * .8, behavior: 'smooth'}); }
 });
 const updClr = () => { const lb = $('.srch'); if (!lb) return; const x = lb.querySelector('.clr,kbd'); x && x.remove(); lb.insertAdjacentHTML('beforeend', L.q ? '<button class="clr" data-clr aria-label="検索をクリア">✕</button>' : '<kbd>/</kbd>'); };
-$('#app').addEventListener('input', e => { if (e.target.id === 'q') { L.q = e.target.value; $('#flt').innerHTML = filters(); $('#res').innerHTML = resultsHTML(); updClr(); } });
+$('#app').addEventListener('input', e => { if (e.target.id === 'pq') { pq = e.target.value; $('#dl').innerHTML = dpList(); return; } if (e.target.id === 'q') { L.q = e.target.value; $('#flt').innerHTML = filters(); $('#res').innerHTML = resultsHTML(); updClr(); } });
 $('#app').addEventListener('change', e => { if (e.target.id === 'srt') { L.sort = e.target.value; relist(); } });
 $('#app').addEventListener('keydown', e => { const nd = e.target.closest('.nd'); if (nd && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); location.hash = 'c-' + nd.dataset.id; } });
 $('#lb').addEventListener('click', e => { if (e.target.id === 'lb' || e.target.id === 'lbx') closeLb(); });
@@ -885,6 +986,16 @@ addEventListener('scroll', onScroll, {passive: true});
 /* 画像が見つからないときは仮のシルエットに差し替える */
 document.addEventListener('error', e => { const el = e.target; if (el.tagName !== 'IMG' || !el.dataset.c) return; const c = C(el.dataset.c); if (c) el.outerHTML = fig({...c, image: '', icon: ''}, el.dataset.face === '1'); }, true);
 addEventListener('hashchange', () => route());
+/* オープニング（1回の訪問につき1度だけ） */
+(() => {
+  let seen = false; try { seen = sessionStorage.getItem('oc-op') === '1'; sessionStorage.setItem('oc-op', '1'); } catch (e) {}
+  if (calm || seen || (location.hash && location.hash !== '#home')) return;
+  const o = document.createElement('div'); o.id = 'op'; o.setAttribute('aria-hidden', 'true');
+  o.innerHTML = `<div class="cl"></div><div class="cr"></div><div class="lg"><i></i><b>${esc(SITE.en || SITE.title)}</b><small>${esc(SITE.sub || '')}</small></div>`;
+  document.body.appendChild(o); document.documentElement.style.overflow = 'hidden';
+  const open = () => { if (o.classList.contains('open')) return; o.classList.add('open'); document.documentElement.style.overflow = ''; setTimeout(() => o.remove(), 1100); };
+  o.addEventListener('click', open); setTimeout(open, 1900);
+})();
 route();
 }
 </script>
