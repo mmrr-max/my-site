@@ -24,11 +24,23 @@ a:hover{background:#ff8fbc;color:#0c080c}
   <h1>ページが見つかりません</h1>
   <p>アドレスが変わったか、まだ公開していないページかもしれません。</p>
   <a id="home" href="/my-site/">HOME</a>
+  <div id="egg" hidden style="margin-top:34px;padding:20px 24px;border:1px dashed #ff8fbc;border-radius:4px">
+    <p style="margin:0 0 8px;color:#f7e9f0">……見つけたね。</p>
+    <p id="hint" style="margin:0 0 8px;color:#ff8fbc;font-weight:800"></p>
+    <a id="door" href="/my-site/#secret" style="clip-path:none;border:0;min-height:auto;padding:0;font-family:inherit;letter-spacing:0">扉をひらく →</a>
+  </div>
 </main>
 <script>
 // リポジトリ名が変わっても戻れるように、アドレスの1つ目のフォルダをトップとして使う
 { const seg = location.pathname.split('/').filter(Boolean)[0];
-  if (location.hostname.endsWith('github.io') && seg) document.getElementById('home').href = '/' + seg + '/'; }
+  const base = location.hostname.endsWith('github.io') && seg ? '/' + seg + '/' : '/my-site/';
+  document.getElementById('home').href = base; document.getElementById('door').href = base + '#secret';
+  // 「404」を3回タップすると、隠しメッセージが出る
+  let n = 0; const b = document.querySelector('b');
+  b.addEventListener('click', () => { if (++n < 3) return; document.getElementById('egg').hidden = false;
+    const sc = document.createElement('script'); sc.src = base + 'data.js';
+    sc.onload = () => { try { document.getElementById('hint').textContent = SECRET.hint || ''; } catch (e) {} };
+    document.body.appendChild(sc); }); }
 </script>
 </body>
 </html>
