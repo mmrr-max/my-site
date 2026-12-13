@@ -524,6 +524,11 @@ html{overflow-x:hidden}
 @media(max-width:600px){.kvf{height:60%;bottom:24%}.kvf a:first-child:not(:only-child),.kvf a:last-child:not(:only-child){display:none}.kvf a:nth-child(3):nth-last-child(3){z-index:6!important}.kvf a{margin:0 -14vw}}
 @media(min-width:601px) and (max-width:860px){.kvf a{margin:0 -9vw}}
 </style>
+<style>
+/* 立ち絵の中央寄せを transform に頼らない形に（iPhoneで右に寄ったまま止まる問題の修正） */
+.vis .fg{left:0;right:0;margin:0 auto;transform:none;max-width:100%;animation:slin2 .8s cubic-bezier(.2,.8,.2,1) both}
+@keyframes slin2{from{opacity:0;translate:60px 0}to{opacity:1;translate:0 0}}
+</style>
 <main id="app"></main>
 <div class="lb" id="lb" role="dialog" aria-modal="true"></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
