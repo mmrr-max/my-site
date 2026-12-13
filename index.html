@@ -517,6 +517,13 @@ html{overflow-x:hidden}
 @media(max-width:860px){.kv .ring{left:50%;right:auto;width:min(92vw,520px);margin-left:calc(min(92vw,520px) / -2);margin-right:0;top:40%;margin-top:calc(min(92vw,520px) / -2)}}
 @media(max-width:600px){.info h1{font-size:clamp(34px,10vw,52px)}.wk h1{font-size:clamp(30px,9vw,48px)}.bar .cnt b{font-size:24px}}
 </style>
+<style>
+/* トップの立ち絵：縦横比を崩さない。スマホ縦では中央の3人だけ */
+.kvf a{flex:none}
+.kvf .fg{object-fit:contain;object-position:bottom}
+@media(max-width:600px){.kvf{height:60%;bottom:24%}.kvf a:first-child:not(:only-child),.kvf a:last-child:not(:only-child){display:none}.kvf a:nth-child(3):nth-last-child(3){z-index:6!important}.kvf a{margin:0 -14vw}}
+@media(min-width:601px) and (max-width:860px){.kvf a{margin:0 -9vw}}
+</style>
 <main id="app"></main>
 <div class="lb" id="lb" role="dialog" aria-modal="true"></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
