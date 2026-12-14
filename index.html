@@ -1259,6 +1259,54 @@ html.lite .wfx-doors .dc{filter:none}
 /* トップの更新履歴：飾り線が並びの1マスを占領して崩れていたのを修正 */
 .nwrap::before{grid-column:1/-1}
 </style>
+<style>
+.ftn{margin:10px auto 0;font-size:11px;line-height:1.9;letter-spacing:.06em;color:var(--sub);text-align:center}
+.notice{margin-top:34px;padding:18px 22px;border:1px solid var(--line);background:var(--card);max-width:640px}
+.notice b{display:block;font:700 12px "Cinzel Decorative",serif;letter-spacing:.2em;color:var(--accent);margin-bottom:6px}
+.notice p{margin:0;font-size:14px;line-height:1.9}
+</style>
+<style>
+/* ===== 隠し要素 その2 ===== */
+.thief{position:fixed;z-index:97;display:flex;align-items:center;gap:10px;padding:8px 16px 8px 8px;background:#14040a;border:1px solid #b3243f;border-radius:999px;color:#ffd0e2;font-size:15px;box-shadow:0 10px 30px rgba(0,0,0,.6),0 0 20px rgba(179,36,63,.5);pointer-events:none;animation:thf 2.3s both}
+.thief .th{width:44px;height:44px;flex:none}
+@keyframes thf{0%{opacity:0;scale:.6}10%{opacity:1;scale:1.05}15%,85%{opacity:1;scale:1}100%{opacity:0;scale:.95}}
+.vbub.special{border-color:#b3243f;box-shadow:0 0 18px rgba(179,36,63,.5),0 10px 26px rgba(0,0,0,.35)}
+.wordrx{display:flex;align-items:flex-start;gap:12px;margin:0 0 20px;max-width:620px;animation:sdin .45s both}
+.wordrx>.th{width:58px;height:58px;flex:none}
+.wordrx .vb{flex:1;background:var(--card);border:1px solid color-mix(in srgb,var(--cc) 55%,var(--line));padding:10px 16px;border-radius:2px 14px 14px 14px}
+.wordrx .vb b{font-size:12px;color:var(--cc)}
+.wordrx .vb p{margin:2px 0 0}
+.sdx{background:#0c0408;border-color:#5a1020;color:#f3e6ea}
+.sdx .tv .fg{filter:brightness(0) drop-shadow(0 0 12px #b3243f)!important}
+.sdx h3,.sdx .sdp{color:#ff4d6d;animation:abg 2.4s infinite}
+.ptalk{margin:0 0 26px}
+.ptalk .lb2{display:block;font:700 11px "Cinzel Decorative",serif;letter-spacing:.16em;color:var(--accent);margin-bottom:8px}
+.ptalk .talk{border-color:var(--accent);box-shadow:0 0 24px color-mix(in srgb,var(--accent) 25%,transparent)}
+#rs .wh{cursor:pointer}
+.doorop{position:fixed;inset:0;z-index:96;display:grid;place-items:center;background:rgba(0,0,0,.0);animation:dop 2.4s both;pointer-events:none}
+@keyframes dop{0%{background:rgba(0,0,0,0)}20%,75%{background:rgba(5,0,3,.92)}100%{background:rgba(5,0,3,0)}}
+.doorop i{position:absolute;top:0;bottom:0;width:50%;background:#1a0d14;border:1px solid #5a1020}
+.doorop i:nth-child(1){left:0;animation:dpl 2.4s both}.doorop i:nth-child(2){right:0;animation:dpr 2.4s both}
+@keyframes dpl{0%{transform:translateX(-100%)}20%,50%{transform:translateX(0)}75%,100%{transform:translateX(-100%)}}
+@keyframes dpr{0%{transform:translateX(100%)}20%,50%{transform:translateX(0)}75%,100%{transform:translateX(100%)}}
+.doorop b{position:relative;color:#ffd0e2;font-size:18px;letter-spacing:.3em;animation:mmin 1s .5s both}
+.retrof{position:fixed;inset:0;z-index:96;display:grid;place-items:center;background:#000;pointer-events:none;animation:rtf 1.3s steps(6) both}
+.retrof b{font:400 clamp(28px,8vw,64px) "DotGothic16",monospace;color:#7fff7f;letter-spacing:.1em;text-shadow:4px 4px 0 #0a5a0a}
+@keyframes rtf{0%{opacity:1}70%{opacity:1}100%{opacity:0}}
+html.retro body,html.retro body *:not(svg):not(svg *){font-family:"DotGothic16",monospace!important;border-radius:0!important;letter-spacing:.04em}
+html.retro .fg.fg.fg{filter:url(#pixelate)!important;image-rendering:pixelated}
+html.retro .th .fg.fg.fg,html.retro .th img,html.retro .th svg{filter:url(#pixelate-s)!important}
+html.retro .cc,html.retro .news li,html.retro .card,html.retro .talk,html.retro .sdc,html.retro .ac,html.retro .more,html.retro .prof,html.retro .vbub{box-shadow:0 0 0 3px var(--ink),5px 5px 0 3px var(--acc2)!important}
+html.retro::after{content:"";position:fixed;inset:0;z-index:95;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 2px,transparent 2px 4px)}
+html.retro .sh .e,html.retro .info h1,html.retro .kvt h1{text-shadow:4px 4px 0 var(--acc2)!important}
+html.zoro::before{content:"";position:fixed;inset:0;z-index:94;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,transparent 35%,rgba(120,0,20,.55));animation:zfl 2.2s infinite}
+@keyframes zfl{0%,100%{opacity:.7}45%{opacity:1}48%{opacity:.2}52%{opacity:1}}
+html.zoro .logo b,html.zoro .sh .e{animation:flick 1.6s infinite}
+.zorof{position:fixed;inset:0;z-index:96;display:grid;place-items:center;background:rgba(10,0,4,.85);pointer-events:none;animation:zrf 2.6s both}
+.zorof b{font:700 clamp(60px,20vw,180px) "Cinzel Decorative",serif;color:#ff2a4d;text-shadow:0 0 30px rgba(255,42,77,.7),5px 0 rgba(0,255,255,.35),-5px 0 rgba(255,0,80,.6);animation:abg .5s infinite}
+@keyframes zrf{0%{opacity:0}10%,75%{opacity:1}100%{opacity:0}}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="pixelate" x="0" y="0" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="discrete" tableValues="0 .2 .4 .6 .8 1"/><feFuncG type="discrete" tableValues="0 .2 .4 .6 .8 1"/><feFuncB type="discrete" tableValues="0 .2 .4 .6 .8 1"/><feFuncA type="discrete" tableValues="0 1"/></feComponentTransfer></filter><filter id="pixelate-s" x="0" y="0"><feFlood x="0" y="0" height="1" width="1"/><feComposite width="2" height="2"/><feTile result="a"/><feComposite in="SourceGraphic" in2="a" operator="in"/><feMorphology operator="dilate" radius="1"/></filter></svg>
 <main id="app"></main>
 <div class="lb" id="lb" role="dialog" aria-modal="true"></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -1523,7 +1571,7 @@ function drawRel() {
         const g = [g0[0]], rest = g0.slice(1);
         while (rest.length) { const ns2 = nb(g[g.length - 1].id); let k = rest.findIndex(c => ns2.includes(c.id)); if (k < 0) k = 0; g.push(rest.splice(k, 1)[0]); }
         const cx = (j + .5) * cw, cy = y0 + rh / 2 + 16, [rx, ry] = dims[j];
-        heads += `<text x="${cx}" y="${y0 + 28}" text-anchor="middle" font-size="13" font-weight="700" fill="${esc(w.theme.accent === '#141414' ? 'currentColor' : w.theme.accent)}">${esc(w.name)}</text>`;
+        heads += `<text class="wh" data-w="${esc(w.id)}" x="${cx}" y="${y0 + 28}" text-anchor="middle" font-size="13" font-weight="700" fill="${esc(w.theme.accent === '#141414' ? 'currentColor' : w.theme.accent)}">${esc(w.name)}</text>`;
         g.forEach((c, i) => { const a = (g.length === 2 ? Math.PI : -Math.PI / 2) + i * 2 * Math.PI / g.length; pos[c.id] = [cx + rx * Math.cos(a), cy + ry * Math.sin(a)]; });
       });
       y0 += rh;
@@ -1639,7 +1687,7 @@ const promptsPage = () => { const cats = [...new Set(PL().map(p => p.cat).filter
   <div class="dl" id="dl">${dpList()}</div></section>`; };
 /* ABOUT（リンクだけ） */
 const aboutPage = () => { const L = (SITE.links || []).filter(l => l && l.url);
-  return `<section class="sec" style="padding-top:140px">${sh('ABOUT', 'リンク')}<div class="links">${L.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener"><i></i><span><b>${esc(l.label || l.url)}</b><small>${esc(l.note || l.url)}</small></span><em>→</em></a>`).join('') || '<p class="empty">リンクはまだありません。data.js の SITE.links に追加できます。</p>'}</div></section>`; };
+  return `<section class="sec" style="padding-top:140px">${sh('ABOUT', 'リンク')}<div class="links">${L.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener"><i></i><span><b>${esc(l.label || l.url)}</b><small>${esc(l.note || l.url)}</small></span><em>→</em></a>`).join('') || '<p class="empty">リンクはまだありません。data.js の SITE.links に追加できます。</p>'}</div>${(SITE.notice || []).filter(Boolean).length ? `<div class="notice"><b>NOTICE</b>${SITE.notice.filter(Boolean).map(t => `<p>${esc(t)}</p>`).join('')}</div>` : ''}</section>`; };
 /* 404 */
 const notFound = () => `<section class="nf"><div><b data-egg title="">404</b><h1 style="font-size:24px;margin:0">ページが見つかりません</h1><p>アドレスが変わったか、まだ公開していないページかもしれません。</p><a class="more" href="#home">HOME</a><div class="egg" hidden><i></i><p>……見つけたね。</p><p class="hint">${esc((typeof SECRET !== 'undefined' && SECRET.hint) || '')}</p><a href="#secret">扉をひらく →</a></div></div></section>`;
 /* 合言葉ページ */
@@ -1710,6 +1758,15 @@ const ACHS = [
   ['idle', '見つめ返して', '何もしないで待っていた', 'なにもしないで、待ってみる'],
   ['fri13', '不吉な日', '13日の金曜日に訪れた', '不吉な日に'],
   ['april', '嘘の日', 'エイプリルフールに訪れた', '嘘をついてもいい日に'],
+  ['tabaway', 'よそ見', 'ほかのタブから戻ってきた', 'よそ見をすると'],
+  ['thief', '盗らないで', '画像を持って帰ろうとした', '持って帰ろうとすると'],
+  ['regular', '顔なじみ', '同じ子のページを10回見た', '同じ子に、何度も会いに行く'],
+  ['retro', 'ドット絵の世界', '秘密のコマンドを入力した', '↑↑↓↓……'],
+  ['word', 'ひみつの言葉', '秘密の言葉で検索した', '検索窓に、気持ちを打ち込む'],
+  ['shadow', 'こっち側', '診断で、いないはずの子が出た', 'いちばん最後の答えだけを'],
+  ['pair', 'ふたりだけの', '特別な組み合わせを比べた', 'あのふたりを、並べてみる'],
+  ['door', 'もうひとつの鍵', '関係図から扉をひらいた', '見出しにも、触れられる'],
+  ['zorome', 'ゾロ目', '時計の数字がそろう瞬間に訪れた', '時計がそろう瞬間に'],
   ['visit30', 'もう帰れない', '30回訪れた', '……'],
   ['complete', 'すべてを見た者', 'ほかの実績をすべて解除した', '……'],
 ];
@@ -1892,6 +1949,9 @@ const TRACKS = {
     mel: [72, 0, 71, 0, 75, 0, 74, 0, 70, 0, 0, 69, 0, 0, 66, 0, 72, 0, 71, 0, 78, 0, 77, 0, 75, 0, 0, 0, 0, 0, 0, 0], melInst: 'box', melVol: .12},
   ushi: {name: '丑三つ時', spb: .6, chords: [[45, 52, 57, 60], [41, 48, 53, 57], [38, 45, 50, 53], [40, 47, 52, 56]], arp: [0, -1, 2, -1, 3, -1, 2, -1], arpInst: 'box', arpVol: .08,
     mel: [69, 0, 0, 0, 0, 0, 68, 0, 65, 0, 0, 0, 0, 0, 0, 0, 64, 0, 0, 0, 62, 0, 0, 0, 64, 0, 0, 0, 0, 0, 0, 0], melInst: 'box', melVol: .11},
+  retro: {name: '8ビットの冒険', spb: .16, chords: [[57, 60, 64, 69], [53, 57, 60, 65], [55, 59, 62, 67], [52, 56, 59, 64]], arp: [0, 1, 2, 3, 2, 1, 2, 3], arpInst: 'chip', arpVol: .03,
+    bass: {steps: [0, 2, 4, 6], notes: [[45, 57, 45, 57], [41, 53, 41, 53], [43, 55, 43, 55], [40, 52, 40, 52]]}, drum: [2, 6],
+    mel: [76, 0, 76, 79, 81, 0, 79, 76, 77, 0, 77, 81, 79, 0, 77, 76, 74, 0, 74, 77, 79, 0, 77, 74, 76, 0, 71, 0, 76, 0, 0, 0], melInst: 'chip', melVol: .045},
   gold: {name: '天上の調べ', spb: .26, chords: [[60, 67, 72, 76], [57, 64, 69, 72], [53, 60, 65, 69], [55, 62, 67, 71]], arp: [0, 1, 2, 3, 2, 3, 2, 1], arpInst: 'bell', arpVol: .045,
     bass: {steps: [0], notes: [[48], [45], [41], [43]]},
     mel: [72, 0, 0, 71, 72, 0, 76, 0, 74, 0, 0, 72, 71, 0, 69, 0, 69, 0, 0, 67, 69, 0, 72, 0, 71, 0, 0, 0, 0, 0, 0, 0], melInst: 'bell', melVol: .08},
@@ -1902,7 +1962,7 @@ const BGM = {on: false, ctx: null, el: null, timer: null, step: 0, next: 0, out:
 function bgmWant() {
   if (BGM.force && TRACKS[BGM.force]) return BGM.force;
   const R = document.documentElement.classList, h = location.hash.slice(1) || 'home';
-  if (h === 'abyss') return 'abyss'; if (R.contains('ura')) return 'ura'; if (R.contains('ushi')) return 'ushi'; if (R.contains('gold')) return 'gold';
+  if (h === 'abyss') return 'abyss'; if (R.contains('ura')) return 'ura'; if (R.contains('ushi')) return 'ushi'; if (R.contains('retro')) return 'retro'; if (R.contains('gold')) return 'gold';
   let w = null; if (h.startsWith('c-')) w = W((C(h.slice(2)) || {}).world); else if (h.startsWith('w-')) w = W(h.slice(2));
   const k = w && (w.bgm || w.id); return TRACKS[k] ? k : 'main';
 }
@@ -1917,6 +1977,8 @@ function bgmTone(t, midi, vol, len, inst, detune) {
     const o = c.createOscillator(), lp = c.createBiquadFilter(), g = c.createGain(); o.type = 'triangle'; o.frequency.value = f; lp.type = 'lowpass';
     lp.frequency.setValueAtTime(inst === 'bass' ? 700 : 3200, t); lp.frequency.exponentialRampToValueAtTime(inst === 'bass' ? 200 : 600, t + .3); o.connect(lp);
     g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .004); g.gain.exponentialRampToValueAtTime(.0001, t + (inst === 'bass' ? .45 : .35)); lp.connect(g); g.connect(OUT); o.start(t); o.stop(t + .5);
+  } else if (inst === 'chip') {
+    const o = c.createOscillator(), g = c.createGain(); o.type = 'square'; o.frequency.value = f; g.gain.setValueAtTime(vol, t); g.gain.setValueAtTime(vol * .6, t + .06); g.gain.exponentialRampToValueAtTime(.0001, t + .28); o.connect(g); g.connect(OUT); o.start(t); o.stop(t + .3);
   } else if (inst === 'organ') {
     const g = c.createGain(), lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = midi < 50 ? 700 : 1300; g.connect(lp); lp.connect(OUT);
     g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .08); g.gain.setValueAtTime(vol, t + len); g.gain.exponentialRampToValueAtTime(.0001, t + len + .5);
@@ -1981,7 +2043,7 @@ function onRoute(h) {
   if (h.startsWith('w-') && W(h.slice(2))) seeWorld(h.slice(2));
   if (h === 'talks') ach('talk');
   setCharFx(h.startsWith('c-') ? C(h.slice(2)) : null); if (h.startsWith('c-') && C(h.slice(2))) pushRecent(h.slice(2));
-  placeFrag(h); bgmUpdate();
+  placeFrag(h); bgmUpdate(); if (h.startsWith('c-') && C(h.slice(2))) charVisit(C(h.slice(2)));
   if (h === 'home' || h === '') typeVoice();
   if (h === 'shindan' && !sdAns.length) sdStarted = false;
 }
@@ -2252,6 +2314,7 @@ function debugPage() {
   ${G('HIDDEN ／ 隠し要素', [B('ura', '裏モード 切り替え', 'ロゴ7回タップと同じ'), B('meme', 'ずっと、見てるよ', 'めめの演出'), B('hearts', 'ハートの雨', 'めめの演出の最後'), B('ushi', '丑三つ時モード 切り替え', '色だけ切り替え'), B('egg', '404ページ（アプリ内）', '「404」を3回タップ'), B('egg2', '404ページ（単体）', 'GitHubでだけ動きます'), B('secret', '合言葉のページ', '#secret')])}
   ${G('ABYSS ／ 最深部', [B('frag-show', '欠片を表示', '裏モードにして、欠片の場所を濃く表示'), B('frag-all', '欠片を全部持った状態にする', 'そのあとキャラ一覧で検索'), B('abyss', '最深部へ', '欠片を全部持って移動')])}
   ${G('EFFECT ／ 演出その3', [B('cut', 'カットイン', 'キャラページへ'), ...Object.entries(WFX).map(([id, k]) => B('wfx-' + id, (W(id) || {}).name || id, '世界観の切り替え：' + k)), B('idle', '放置したときの演出', '何か操作すると消えます'), B('day-fri13', '13日の金曜日', '読み込み直します'), B('day-april', 'エイプリルフール', '読み込み直します'), B('day-off', '特別な日を元に戻す', '読み込み直します')])}
+  ${G('HIDDEN 2 ／ 隠し要素その2', [B('h-thief', '盗らないで', '画像の長押し・右クリック'), B('h-regular', '同じ子を10回', '莉子のページで再生'), B('h-retro', 'レトロモード 切り替え', '↑↑↓↓←→←→BA'), B('h-word', '秘密の検索ワード', '「たすけて」で検索'), B('h-shadow', '診断の隠し結果', '全部4番目を選ぶ'), B('h-pair', '特別な組み合わせ', '莉子と陽太を比べる'), B('h-door', '関係図の扉', '見出しを下から順に'), B('h-zoro', 'ゾロ目（4:44）', '読み込み直します')])}
   ${G('EVENT ／ イベント', [B('bday', '誕生日の演出', '莉子の誕生日として表示'), B('ending', 'エンディング', '全解除のスタッフロール'), B('gold', '金のしるし 切り替え', '全解除のごほうび'), B('ach', '実績のお知らせ', 'ためしに1つ出す')])}
   ${G('SEASON ／ 季節（ページを読み込み直します）', ['xmas', 'newyear', 'valentine', 'sakura', 'halloween'].map(k => B('ssn-' + k, k, '?season=' + k)).concat(B('ssn-off', '季節を元に戻す', '今日の日付どおり')))}
   ${G('TIME ／ 時間帯の空（ページを読み込み直します）', ['morning', 'day', 'evening', 'night'].map(k => B('tod-' + k, k, TODL[k])))}
@@ -2284,6 +2347,14 @@ $('#app').addEventListener('click', e => {
   else if (k.startsWith('tod-')) reloadWith('tod=' + k.slice(4), 'debug');
   else if (k.startsWith('tr-')) { SITE.fx = Object.assign({}, SITE.fx, {transition: k.slice(3)}); location.hash = 'home'; }
   else if (k === 'bgm') bgmToggle();
+  else if (k === 'h-thief') thief(innerWidth / 2, innerHeight / 2);
+  else if (k === 'h-regular') { location.hash = 'c-riko'; setTimeout(() => { const v = document.querySelector('.vis'); if (v) sayOn(v, '……また来たの？　もう10回目だけど', 4200); }, 1800); }
+  else if (k === 'h-retro') retro();
+  else if (k === 'h-word') { location.hash = 'chars'; setTimeout(() => { const q = $('#q'); if (q) { q.value = 'たすけて'; q.dispatchEvent(new Event('input', {bubbles: true})); } }, 500); }
+  else if (k === 'h-shadow') { location.hash = 'shindan'; setTimeout(() => { const S = SD(); if (!S) return; sdStarted = true; sdAns = S.questions.map(q => q.a.length - 1); $('#sdw').innerHTML = sdStep(); }, 500); }
+  else if (k === 'h-pair') { cmpA = 'riko'; cmpB = 'hinata'; location.hash = 'compare'; }
+  else if (k === 'h-door') { location.hash = 'relations'; setTimeout(() => toast('世界の見出しを、下から順にタップ'), 900); }
+  else if (k === 'h-zoro') reloadWith('time=0444', 'debug');
   else if (k === 'cut') { lastWorld = (C('riko') || CHARS[0]).world; location.hash = 'c-' + (C('riko') || CHARS[0]).id; }
   else if (k.startsWith('wfx-')) { const w = W(k.slice(4)); if (w) worldFx(w, $('#app')); }
   else if (k === 'idle') setTimeout(() => idleShow(true), 300);
@@ -2473,6 +2544,141 @@ if (!calm && !LITEM() && matchMedia('(pointer: fine)').matches && FX3().trail !=
   }
 }
 
+/* ===================== 隠し要素 その2 ===================== */
+const HT = () => typeof HIDDEN === 'undefined' ? {} : HIDDEN;
+
+/* ---- 1. タブを離れると ---- */
+{ let real = '', away = false, t2 = null;
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) { if (!away) real = document.title; away = true; clearTimeout(t2); document.title = HT().away || '……どこいくの？'; }
+    else if (away) { away = false; document.title = HT().back || '……おかえり'; ach('tabaway'); t2 = setTimeout(() => { document.title = real; }, 2200); }
+  }); }
+
+/* ---- 2. 画像を保存しようとすると ---- */
+let thiefT = 0;
+function thief(x, y) {
+  if (Date.now() - thiefT < 2500) return; thiefT = Date.now(); ach('thief');
+  const m = C('meme'), o = document.createElement('div'); o.className = 'thief'; o.setAttribute('aria-hidden', 'true');
+  o.style.left = Math.min(innerWidth - 230, Math.max(10, x - 40)) + 'px'; o.style.top = Math.min(innerHeight - 110, Math.max(70, y - 100)) + 'px';
+  o.innerHTML = `${m ? `<span class="th" style="--tc:${esc(m.color)}">${fig(m, 1)}</span>` : ''}<b>${esc(HT().thief || '……盗らないで')}</b>`;
+  document.body.appendChild(o); setTimeout(() => o.remove(), 2300);
+}
+document.addEventListener('contextmenu', e => { if (e.target.closest('img, .fg, .gp') && !e.target.closest('.cardov')) thief(e.clientX, e.clientY); });
+{ let lp = null; document.addEventListener('touchstart', e => { const t = e.target.closest('img, .fg, .gp'); if (!t || t.closest('.cardov')) return; const p = e.touches[0]; lp = setTimeout(() => thief(p.clientX, p.clientY), 650); }, {passive: true});
+  ['touchend', 'touchmove', 'touchcancel'].forEach(ev => document.addEventListener(ev, () => clearTimeout(lp), {passive: true})); }
+
+/* ---- 3. 同じ子を何度も見ると ---- */
+function charVisit(c) {
+  const V = LS.get('oc-cv', {}); V[c.id] = (V[c.id] || 0) + 1; LS.set('oc-cv', V); const n = V[c.id];
+  if (n < 10 || n % 10) return; ach('regular');
+  const t = c.id === 'meme' ? `……${n}回目。わたしも、ちゃんと数えてたよ` : (c.visit10 || `……また来たの？　もう${n}回目だけど`);
+  setTimeout(() => { const v = document.querySelector(`.vis[data-vc="${c.id}"]`); if (v) sayOn(v, t, 4200); }, 1500);
+}
+function sayOn(vis, t, ms) {
+  let b = vis.querySelector('.vbub'); if (!b) { b = document.createElement('div'); b.className = 'vbub'; vis.appendChild(b); }
+  b.classList.remove('on'); void b.offsetWidth; b.textContent = t; placeBub(vis, b); b.classList.add('on', 'special');
+  clearTimeout(speakT); speakT = setTimeout(() => { b.classList.remove('on', 'special'); vis.classList.remove('talking'); }, ms || 3200);
+}
+
+/* ---- 4. 開発者ツールを開いた人へ ---- */
+try {
+  console.log('%c' + (SITE.en || 'OC ARCHIVE'), 'font:700 28px serif;color:#ff8fbc;text-shadow:0 0 8px #c4456f');
+  console.log('%c……覗いてるの？', 'font:16px serif;color:#ffb3cf');
+  console.log('%cここまで来たあなたに、ひとつだけ。\n' + (HT().console || '関係図の、世界の名前。下から順に、触れてみて。'), 'font:13px sans-serif;color:#b99aab;line-height:1.8');
+} catch (e) {}
+
+/* ---- 5. コナミコマンド（↑↑↓↓←→←→BA）／スマホは同じ順にスワイプしてから2回タップ ---- */
+const KONAMI = ['up', 'up', 'down', 'down', 'left', 'right', 'left', 'right', 'b', 'a'];
+let kseq = [];
+function kpush(k) { kseq.push(k); kseq = kseq.slice(-10); if (kseq.join() === KONAMI.join()) { kseq = []; retro(); } }
+addEventListener('keydown', e => { if (/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)) return; const m = {ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right', b: 'b', B: 'b', a: 'a', A: 'a'}[e.key]; if (m) kpush(m); });
+{ let sx = 0, sy = 0, st = 0;
+  addEventListener('touchstart', e => { const t = e.touches[0]; sx = t.clientX; sy = t.clientY; st = Date.now(); }, {passive: true});
+  addEventListener('touchend', e => { const t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy, ad = Math.max(Math.abs(dx), Math.abs(dy));
+    if (ad > 40 && Date.now() - st < 700) kpush(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up'));
+    else if (ad < 10 && kseq.length >= 8 && kseq.slice(-8).join() === KONAMI.slice(0, 8).join()) kpush(kseq[kseq.length - 1] === 'b' ? 'a' : 'b');
+    else if (ad < 10 && kseq.length === 9 && kseq[8] === 'b') kpush('a');
+  }, {passive: true}); }
+function retro() {
+  const on = !document.documentElement.classList.contains('retro');
+  if (on && !document.getElementById('dotfont')) { const l = document.createElement('link'); l.id = 'dotfont'; l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=DotGothic16&display=swap'; document.head.appendChild(l); }
+  if (!calm) { const f = document.createElement('div'); f.className = 'retrof'; f.setAttribute('aria-hidden', 'true'); f.innerHTML = `<b>${on ? 'RETRO MODE' : 'NORMAL MODE'}</b>`; document.body.appendChild(f); setTimeout(() => f.remove(), 1300); }
+  setMode('retro', on); try { sessionStorage.setItem('oc-retro', on ? '1' : '0'); } catch (e) {} if (on) ach('retro');
+  toast(on ? 'RETRO MODE ON' : 'RETRO MODE OFF');
+}
+try { if (sessionStorage.getItem('oc-retro') === '1') document.documentElement.classList.add('retro'); } catch (e) {}
+
+/* ---- 6. 秘密の検索ワード ---- */
+const WORDS = () => Object.assign({
+  'たすけて': ['meme', '……だいじょうぶ。わたしが、ずっと見てるから'],
+  '助けて': ['meme', '……だいじょうぶ。わたしが、ずっと見てるから'],
+  'すき': ['riko', '……は？　急になに。……別に、うれしくないし'],
+  '好き': ['riko', '……は？　急になに。……別に、うれしくないし'],
+  'ありがとう': ['hinata', 'えへへ、どういたしまして！　こっちこそありがと！'],
+  'おなかすいた': ['hinata', '肉まん半分こする？　あ、卵焼きもあるよ！'],
+  'ねむい': ['reiji', 'わかる。……じゃ、帰って寝るわ'],
+  '眠い': ['reiji', 'わかる。……じゃ、帰って寝るわ'],
+  'さみしい': ['merino', 'だいじょうぶ。ぼくの後ろにいていいよ'],
+  '寂しい': ['merino', 'だいじょうぶ。ぼくの後ろにいていいよ'],
+  'こわい': ['meme', '……こわくないよ。こっちにおいで'],
+  '怖い': ['meme', '……こわくないよ。こっちにおいで'],
+}, HT().words || {});
+const _resHTML2 = resultsHTML;
+resultsHTML = () => {
+  const h = _resHTML2(), q = norm(L.q || '').replace(/\s+/g, ''); if (!q) return h;
+  const hit = Object.entries(WORDS()).find(([k]) => norm(k).replace(/\s+/g, '') === q); if (!hit) return h;
+  const c = C(hit[1][0]) || CHARS[0]; if (!c) return h; ach('word');
+  const box = `<div class="wordrx" style="--cc:${esc(c.color)}"><a class="th" href="#c-${esc(c.id)}" style="--tc:${esc(c.color)}">${fig(c, 1)}</a><div class="vb"><b>${esc(c.name)}</b><p>${esc(hit[1][1])}</p></div></div>`;
+  return h.replace(/<p class="empty">[\s\S]*?<\/p>/, '').replace('<div class="bar">', box + '<div class="bar">');
+};
+
+/* 反応は検索窓のすぐ下に出す */
+$('#app').addEventListener('input', e => { if (e.target.id !== 'q') return; setTimeout(() => { document.querySelectorAll('#app .wordrx.moved').forEach(x => x.remove());
+  const w = document.querySelector('#res .wordrx'), f = $('#flt'); if (w && f) { w.classList.add('moved'); f.before(w); } }, 0); });
+/* ---- 7. 診断の隠し結果（全部4番目を選ぶ） ---- */
+const _sdStep = sdStep;
+sdStep = () => {
+  const S = SD(); if (!S) return _sdStep();
+  const qs = S.questions; if (sdAns.length === qs.length && sdAns.every((a, j) => a === qs[j].a.length - 1)) {
+    ach('shadow'); const m = C('meme') || CHARS[0];
+    return `<div class="sdc sdr sdx"><span class="lb2">RESULT ／ あなたに近いのは</span><a class="tv" href="#c-${esc(m.id)}">${fig(m)}</a><h3>？？？</h3><div class="en2">UNKNOWN</div>
+      <div class="sdp"><b>100</b>%<small>シンクロ率</small></div><p class="catch">${esc(HT().shadow || 'いちばん最後の答えばかり、選んだね。……あなたは、こっち側。')}</p>
+      <div class="bt"><button class="more" data-sdre>RETRY</button></div></div>`; }
+  return _sdStep();
+};
+
+/* ---- 8. 比較ページの特別な組み合わせ ---- */
+const _cmpInner = compareInner;
+compareInner = () => {
+  const h = _cmpInner(), P = typeof PAIRS === 'undefined' ? [] : PAIRS;
+  const p = P.find(x => (x.a === cmpA && x.b === cmpB) || (x.a === cmpB && x.b === cmpA)); if (!p) return h;
+  ach('pair'); const t = {title: p.title || 'SECRET TALK', world: (C(p.a) || {}).world, lines: p.lines};
+  return `<div class="ptalk"><span class="lb2">SECRET TALK ／ ふたりだけの</span>${talkHTML(t)}</div>` + h;
+};
+
+/* ---- 9. 関係図の見出しを、下から順に ---- */
+let wseq = [];
+$('#app').addEventListener('click', e => {
+  const t = e.target.closest('#rs .wh'); if (!t) return;
+  const order = [...document.querySelectorAll('#rs .wh')].map(x => x.dataset.w).reverse();
+  wseq.push(t.dataset.w); wseq = wseq.slice(-order.length);
+  t.animate([{opacity: .3}, {opacity: 1}], {duration: 400});
+  if (wseq.join() === order.join()) { wseq = []; ach('door'); try { sessionStorage.setItem('oc-sec', '1'); } catch (x) {}
+    const o = document.createElement('div'); o.className = 'doorop'; o.setAttribute('aria-hidden', 'true'); o.innerHTML = '<i></i><i></i><b>……扉が、ひらいた</b>';
+    document.body.appendChild(o); setTimeout(() => { location.hash = 'secret'; }, 1500); setTimeout(() => o.remove(), 2400); }
+});
+
+/* ---- 10. ゾロ目の時刻 ---- */
+const zoro = () => { const q = (location.search.match(/[?&]time=(\d{3,4})/) || [])[1]; if (q) return q.padStart(4, '0'); const d = new Date(); return String(d.getHours()).padStart(2, '0') + String(d.getMinutes()).padStart(2, '0'); };
+let zoroOn = '';
+function checkZoro() {
+  const t = zoro(), hit = {'0000': '……日付が、変わったね。今日も、見てるよ', '0444': '……4時44分', '1111': '1、1、1、1。……揃ったね', '2222': '……2が、ならんでる'}[t] || (HT().times || {})[t];
+  if (hit && zoroOn !== t) { zoroOn = t; ach('zorome'); setMode('zoro', true); toast(hit);
+    if (!calm) { const o = document.createElement('div'); o.className = 'zorof'; o.setAttribute('aria-hidden', 'true'); o.innerHTML = `<b>${t.slice(0, 2)}:${t.slice(2)}</b>`; document.body.appendChild(o); setTimeout(() => o.remove(), 2600); } }
+  else if (!hit && zoroOn) { zoroOn = ''; setMode('zoro', false); }
+}
+setTimeout(checkZoro, 2500); setInterval(checkZoro, 15000);
+
 const pages = {debug: debugPage, abyss: abyssPage, favs: favsPage, collection: collectionPage, shindan: shindanPage, home, news: newsPage, talks: talksPage, chars: charsPage, worlds: worldsPage, relations: relPage, gallery: galPage, prompts: promptsPage, about: aboutPage, birthdays: birthdaysPage, compare: comparePage, secret: secretPage};
 let isHome = true, routed = false;
 function route(keep) {
@@ -2501,6 +2707,7 @@ $('#fnav').innerHTML = NAV2.map(([h, e]) => `<a href="#${h}">${e}</a>`).join('')
 $('#logoE').textContent = $('#ftE').textContent = SITE.en || SITE.title;
 $('#logoJ').textContent = SITE.sub || '';
 $('#ftC').textContent = `© ${SITE.author}　${SITE.footer || ''}`;
+{ const N = (SITE.notice || []).filter(Boolean); if (N.length) $('#ftC').insertAdjacentHTML('afterend', `<p class="ftn">${N.map(esc).join('<br>')}</p>`); }
 { const b = document.createElement('button'); b.className = 'litet'; b.textContent = window.OC_LITE ? '軽量モード：ON' : '軽量モード：OFF'; b.title = '演出をへらして動きを軽くします';
   b.addEventListener('click', () => { try { localStorage.setItem('oc-lite', window.OC_LITE ? '0' : '1'); } catch (e) {} location.reload(); }); $('.ft').appendChild(b); }
 
