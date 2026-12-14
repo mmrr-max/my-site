@@ -2014,7 +2014,9 @@ html.pad #rhud{right:auto;left:50%;translate:-50% 0;bottom:178px;z-index:97}html
 .dplo{position:fixed;inset:0;z-index:150;background:#000;display:grid;place-items:center;animation:mmin .3s both}.dplo.out{animation:mmout .6s both}
 .dplf{height:80vh;display:grid;place-items:center;filter:grayscale(.8) brightness(.8);transform:scaleX(-1);transition:transform .15s}.dplf .fg{height:100%}
 .dplo.turn .dplf{transform:none;filter:grayscale(1) contrast(1.6) brightness(.6);animation:jsjit .08s steps(2) 8}
-.dplo p{position:absolute;left:0;right:0;bottom:8vh;text-align:center;font-size:18px;letter-spacing:.15em;color:#eee}.dplo p b{display:block;font-size:12px;color:#ff4d6d;margin-bottom:6px}
+.dplo p{position:absolute;left:0;right:0;bottom:8vh;text-align:center;font-size:18px;letter-spacing:.15em;color:#eee}.stayw{position:fixed;inset:0;z-index:140;display:grid;place-content:center;gap:10px;text-align:center;background:rgba(0,0,0,.88);pointer-events:none;animation:mmin .4s both}.stayw.out{animation:mmout .9s both}
+.stayw p{margin:0;color:#e9d6dc;font-size:18px;letter-spacing:.25em;animation:sdin 1s both}.stayw p+p{color:#ff6b7d;animation-delay:1.2s}
+.dplo p b{display:block;font-size:12px;color:#ff4d6d;margin-bottom:6px}
 </style>
 <main id="app"></main>
 <div class="lb" id="lb" role="dialog" aria-modal="true"></div>
@@ -2518,6 +2520,7 @@ const ACHS = [
   ['radio', '深夜放送', '深夜ラジオを最後まで聴いた', '0時から3時のあいだに'],
   ['voicemail', '留守番電話', '不在着信を全部聞いた', 'しばらく来ないでいると'],
   ['doppel', 'ドッペルゲンガー', 'にせものを見つけた', 'キャラ一覧を、よく見て'],
+  ['stay', 'まだいて', 'しばらくいたあと、よそ見をした', '……'],
   ['visit30', 'もう帰れない', '30回訪れた', '……'],
   ['complete', 'すべてを見た者', 'ほかの実績をすべて解除した', '……'],
 ];
@@ -3070,7 +3073,7 @@ function debugPage() {
   ${G('EFFECT ／ 演出その3', [B('cut', 'カットイン', 'キャラページへ'), ...Object.entries(WFX).map(([id, k]) => B('wfx-' + id, (W(id) || {}).name || id, '世界観の切り替え：' + k)), B('idle', '放置したときの演出', '何か操作すると消えます'), B('day-fri13', '13日の金曜日', '読み込み直します'), B('day-april', 'エイプリルフール', '読み込み直します'), B('day-off', '特別な日を元に戻す', '読み込み直します')])}
   ${G('HIDDEN 2 ／ 隠し要素その2', [B('h-thief', '盗らないで', '画像の長押し・右クリック'), B('h-regular', '同じ子を10回', '莉子のページで再生'), B('h-retro', 'レトロモード 切り替え', '↑↑↓↓←→←→BA'), B('rt-pal', 'レトロ：いろ切り替え', 'レトロモード中'), B('rt-jm', 'レトロ：ふっかつのじゅもん', ''), B('rt-stg', 'レトロ：シューティング', ''), B('rt-msg', 'レトロ：メッセージ', ''), B('rt-items', 'レトロ：宝箱をリセット', ''), B('rt-pad', 'レトロ：コントローラー', 'PCでも出す'), B('h-word', '秘密の検索ワード', '「たすけて」で検索'), B('h-shadow', '診断の隠し結果', '全部4番目を選ぶ'), B('h-pair', '特別な組み合わせ', '莉子と陽太を比べる'), B('h-door', '関係図の扉', '見出しを下から順に'), B('h-zoro', 'ゾロ目（4:44）', '読み込み直します')])}
   ${G('PLAY ／ 遊べるもの', [B('p-gacha', 'ガチャをもう一回', '今日の分をリセット'), B('p-ssr', 'SSRを引く', 'かならずSSR'), B('p-kuji', 'おみくじをもう一回', '今日の分をリセット'), B('p-novel', 'ノベル風に読む', '最初の掛け合い'), B('p-mail', '手紙を全部届ける', '条件を無視して届く'), B('p-mailx', '手紙をリセット', '届いた記録を消す')])}
-  ${G('EERIE ／ 不穏系', [B('e-eyes', '増えていく目', '来た回数を30回にする'), B('e-bug', '文字化け', '今すぐ1回'), B('e-redact', '黒塗りの更新履歴', '更新履歴で表示'), B('e-drain', '色が抜けていく', 'すぐに色を抜く'), B('e-drain0', '色を元に戻す', ''), B('x-bd', 'あなたの誕生日', '今日を誕生日にして表示'), B('x-xmas', 'クリスマス', 'トップにプレゼント'), B('x-radio', '深夜ラジオ', '時間に関係なく開く'), B('x-vm', '留守番電話', '今すぐ表示'), B('x-dpl', 'ドッペルゲンガー', 'キャラ一覧に出す'), B('x-reset', '追加演出の記録リセット', ''), B('e-stranger', '知らない子', '一覧に混ぜる'), B('e-cursed', '呪いのカード', 'ガチャで引く'), B('e-anon', '差出人不明の手紙', 'すぐ届く'), B('e-name', '名前を聞く手紙', 'すぐ届く'), B('e-nameclr', '名前を忘れさせる', '教えた名前を消す'), B('e-deep', 'ページの底の底', 'トップの底へ'), B('e-back', '戻れない', '次に「戻る」を押したとき')])}
+  ${G('EERIE ／ 不穏系', [B('e-eyes', '増えていく目', '来た回数を30回にする'), B('e-bug', '文字化け', '今すぐ1回'), B('e-redact', '黒塗りの更新履歴', '更新履歴で表示'), B('e-drain', '色が抜けていく', 'すぐに色を抜く'), B('e-drain0', '色を元に戻す', ''), B('x-bd', 'あなたの誕生日', '今日を誕生日にして表示'), B('x-xmas', 'クリスマス', 'トップにプレゼント'), B('x-radio', '深夜ラジオ', '時間に関係なく開く'), B('x-vm', '留守番電話', '今すぐ表示'), B('x-dpl', 'ドッペルゲンガー', 'キャラ一覧に出す'), B('x-away', 'まだいて', '押したあと、別のアプリやタブに5秒移って戻る'), B('x-reset', '追加演出の記録リセット', ''), B('e-stranger', '知らない子', '一覧に混ぜる'), B('e-cursed', '呪いのカード', 'ガチャで引く'), B('e-anon', '差出人不明の手紙', 'すぐ届く'), B('e-name', '名前を聞く手紙', 'すぐ届く'), B('e-nameclr', '名前を忘れさせる', '教えた名前を消す'), B('e-deep', 'ページの底の底', 'トップの底へ'), B('e-back', '戻れない', '次に「戻る」を押したとき')])}
   ${G('GAME ／ ゲーム風の演出', [B('g-boss', 'ボス登場', 'めめのページへ'), B('g-tips', 'ロード画面のTIPS', '次のページ移動で'), B('g-enc', 'エンカウント', '莉子のページへ'), B('g-over', 'GAME OVER', '今すぐ'), B('g-lv', 'レベルアップ', 'レベルを1つ下げて再計算'), B('g-save', 'セーブ画面', 'フッターのクリスタルと同じ'), B('g-trophy', 'トロフィー', '銅・銀・金・プラチナを順に'), B('g-choice', '選択肢', '陽太のページで')])}
   ${G('HORROR ／ ホラー系', [B('h2-diary', '観察日記', '#diary を開く'), B('h2-dark', '停電（懐中電灯）', '今すぐ'), B('h2-knock', 'ノック', '今すぐ'), B('h2-cd', 'カウントダウン', '残り日数を見る'), B('h2-cd0', 'カウントダウン 0日目', 'はじめて来た日を7日前にする'), B('h2-mirror', '鏡の世界 切り替え', 'ロゴ長押しと同じ'), B('h2-scare', 'ジャンプスケア（ランダム）', '大きな音が鳴ります'), B('h2-sc-text', 'ジャンプスケア：文字', 'みつけたで埋め尽くす'), B('h2-sc-crack', 'ジャンプスケア：画面が割れる', 'ひび→破片'), B('h2-sc-err', 'ジャンプスケア：偽エラー', '読み込み失敗画面'), B('h2-sc-char', 'ジャンプスケア：キャラが壊れる', '立ち絵が迫る'), B('h2-sc-call', 'ジャンプスケア：偽の着信', '応答／拒否'), B('h2-sc-type', 'ジャンプスケア：勝手に入力', 'ずっとみてる'), B('h2-sc-knock', 'ジャンプスケア：画面を叩く', 'だんだん激しく'), B('h2-sc-sound', 'ジャンプスケア：音だけ', '無音→ささやき'), B('h2-ask', 'はじめの注意書き', 'もう一度出す')])}
   ${G('EVENT ／ イベント', [B('bday', '誕生日の演出', '莉子の誕生日として表示'), B('ending', 'エンディング', '全解除のスタッフロール'), B('gold', '金のしるし 切り替え', '全解除のごほうび'), B('ach', '実績のお知らせ', 'ためしに1つ出す')])}
@@ -3133,8 +3136,9 @@ $('#app').addEventListener('click', e => {
   else if (k === 'x-bd') { const [mm, dd] = todayMD(); LS.set('oc-mybd', [mm, dd]); localStorage.removeItem('oc-mybd-seen'); location.hash = 'home'; setTimeout(() => { route(true); myBdShow(); }, 300); }
   else if (k === 'x-xmas') { window.__xmas = true; location.hash = 'home'; }
   else if (k === 'x-radio') { window.__radio = true; location.hash = 'radio'; }
-  else if (k === 'x-vm') voicemail(true);
-  else if (k === 'x-dpl') { window.__doppel = CHARS[Math.random() * CHARS.length | 0].id; doppelId = null; location.hash = 'chars'; }
+  else if (k === 'x-vm') { voicemail(true); }
+  else if (k === 'x-away') { window.__awayReady(); toast('別のアプリかタブに5秒ほど移ってから、戻ってきてください'); }
+  else if (k === 'x-dpl') { window.__doppel = CHARS[Math.random() * CHARS.length | 0].id; doppelId = null; L.q = ''; L.w = []; L.a = []; L.h = []; if (location.hash === '#chars') route(true); else location.hash = 'chars'; toast('キャラ一覧に、にせものが1人まざっています'); }
   else if (k === 'x-reset') { ['oc-mybd', 'oc-mybd-seen', 'oc-xmas', 'oc-stay-asked'].forEach(x => localStorage.removeItem(x)); try { sessionStorage.removeItem('oc-dpl'); } catch (e) {} doppelId = null; toast('リセットしました'); }
   else if (k === 'e-drain0') { drainReset(); toast('色を元に戻しました'); }
   else if (k === 'e-drain') { window.__drainSkip = -20 * 60000; toast('数秒で色が抜けます'); }
@@ -4808,24 +4812,25 @@ $('#app').addEventListener('click', e => { const b = e.target.closest('[data-rad
 const LASTSEEN = LS.get('oc-lastseen', 0); LS.set('oc-lastseen', Date.now()); setInterval(() => { if (!document.hidden) LS.set('oc-lastseen', Date.now()); }, 30000);
 function voicemail(force) {
   const gap = (Date.now() - LASTSEEN) / 864e5; if (!force && (!LASTSEEN || gap < 3 || calm)) return;
-  const days = force ? 5 : Math.floor(gap), cs = pickN(CHARS, 2), withStranger = !H0();
+  const days = force ? 5 : Math.floor(gap), cs = pickN(CHARS, 2), withStranger = force || !H0();
   const msgs = [[cs[0], `……もしもし。${NM() || ''}${NM() ? '？' : ''}　最近、来ないから。……べつに、心配してたわけじゃないけど。`], [cs[1], `${days}日ぶりだね。また、会いに来てくれる？　待ってるから。`]];
   if (withStranger) msgs.push([null, '…………ザ……どこに、いるの……ずっと……ここで……まってたのに……']);
-  const show = () => { if (document.querySelector('#op, #memeop, #bdop, #endop, .rgame, .swarn, .ubdop')) { setTimeout(show, 1500); return; }
-    const o = document.createElement('div'); o.className = 'vm'; o.setAttribute('role', 'dialog');
+  const show = () => { if (!force && document.querySelector('#op, #memeop, #bdop, #endop, .rgame, .swarn, .ubdop')) { setTimeout(show, 1500); return; }
+    document.querySelectorAll('.vm').forEach(x => x.remove()); const o = document.createElement('div'); o.className = 'vm'; o.setAttribute('role', 'dialog');
     o.innerHTML = `<div class="vmin"><small>VOICEMAIL</small><h3>不在着信 ${msgs.length}件</h3><p class="note">${days}日のあいだに、伝言が届いています。</p><ul>${msgs.map(([c], i) => `<li><button data-vm="${i}"><span class="ic"${c ? ` style="--tc:${esc(c.color)}"` : ''}>${c ? fig(c, 1) : '？'}</span><span><b>${c ? esc(c.name) : '非通知'}</b><small>伝言 ${i + 1}</small></span><i>▶</i></button><p class="vmt"></p></li>`).join('')}</ul><button class="more vmx">とじる</button></div>`;
     document.body.appendChild(o);
     o.addEventListener('click', e => { if (e.target === o || e.target.closest('.vmx')) { o.classList.add('out'); setTimeout(() => o.remove(), 400); return; }
       const b = e.target.closest('[data-vm]'); if (!b || b.classList.contains('pl')) return; b.classList.add('pl'); const [c, t] = msgs[+b.dataset.vm], out = b.nextElementSibling;
       try { sfx([[83, .25]], 'sine'); } catch (x) {} if (!c) { try { jsWhisper(2.5); } catch (x) {} out.classList.add('st'); }
       let k = 0; setTimeout(function st() { out.textContent = t.slice(0, ++k); if (k < t.length) setTimeout(st, 45); else if (o.querySelectorAll('.pl').length === msgs.length) ach('voicemail'); }, 500); }); };
-  setTimeout(show, 2600);
+  setTimeout(show, force ? 100 : 2600);
 }
 
 /* ---- 11. ドッペルゲンガー ---- */
 let doppelId = null;
-{ const _rh = resultsHTML; resultsHTML = () => { let h = _rh(); if (H0() || L.view === 'list') return h;
-  if (!doppelId && (window.__doppel || (VISITS >= 3 && !sessionStorage.getItem('oc-dpl') && Math.random() < .03))) { doppelId = (window.__doppel && C(window.__doppel)) ? window.__doppel : CHARS[Math.random() * CHARS.length | 0].id; try { sessionStorage.setItem('oc-dpl', '1'); } catch (e) {} }
+{ const _rh = resultsHTML; resultsHTML = () => { if (window.__doppel && L.view === 'list') L.view = 'card'; let h = _rh(); if (!window.__doppel && (H0() || L.view === 'list')) return h;
+  const onPage = [...h.matchAll(/<a class="cc" href="#c-([^"]+)"/g)].map(m => m[1]); if (window.__doppel && !onPage.includes(window.__doppel)) window.__doppel = onPage[0];
+  if (!doppelId && (window.__doppel || (VISITS >= 3 && !sessionStorage.getItem('oc-dpl') && Math.random() < .03))) { doppelId = (window.__doppel && C(window.__doppel)) ? window.__doppel : onPage[Math.random() * onPage.length | 0]; try { sessionStorage.setItem('oc-dpl', '1'); } catch (e) {} }
   if (!doppelId || doppelId === 'gone') return h; const st = h.indexOf(`<a class="cc" href="#c-${doppelId}"`); if (st < 0) return h; const en = h.indexOf('</a>', st) + 4;
   const card = h.slice(st, en).replace('class="cc"', 'class="cc dpl" data-dpl').replace(`href="#c-${doppelId}"`, 'href="#chars"');
   return h.slice(0, en) + card + h.slice(en); }; }
@@ -4836,9 +4841,18 @@ $('#app').addEventListener('click', e => { const d = e.target.closest('[data-dpl
   setTimeout(() => { o.classList.add('out'); doppelId = 'gone'; ach('doppel'); route(true); setTimeout(() => o.remove(), 700); }, 3800); });
 
 /* ---- 12. 閉じようとすると ---- */
-{ const T0 = Date.now(), icon = document.querySelector('link[rel="icon"]'), orig = icon ? icon.href : '';
+{ let T0 = Date.now(), hidAt = 0, said = false; const icon = document.querySelector('link[rel="icon"]'), orig = icon ? icon.href : '';
+  let force = false; window.__awayReady = () => { T0 = Date.now() - 600000; said = false; force = true; };
   const eye = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="#0a0204"/><path d="M3 16Q16 4 29 16Q16 28 3 16Z" fill="#f3e6ea"/><circle cx="16" cy="16" r="6" fill="#b3243f"/><circle cx="16" cy="16" r="2.5" fill="#000"/></svg>');
-  document.addEventListener('visibilitychange', () => { if (!icon || H0() || Date.now() - T0 < 180000) return; icon.href = document.hidden ? eye : orig; if (document.hidden) setTimeout(() => { if (document.hidden) document.title = 'まだいて'; }, 4000); });
+  const ready = () => force || (!H0() && !calm && Date.now() - T0 > 60000);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) { if (!ready()) return; hidAt = Date.now(); if (icon) icon.href = eye; setTimeout(() => { if (document.hidden) document.title = 'まだいて'; }, 1500); return; }
+    if (icon) icon.href = orig;
+    /* スマホでも分かるように、戻ってきたときに画面にも出す（1回の訪問で1度だけ） */
+    if (hidAt && Date.now() - hidAt > 4000 && !said) { said = true; const o = document.createElement('div'); o.className = 'stayw'; o.setAttribute('role', 'status');
+      o.innerHTML = `<p>……どこ、行ってたの。</p><p>まだいて、って　言ったのに。</p>`; document.body.appendChild(o); try { jsWhisper(1.4); } catch (e) {} ach('stay');
+      setTimeout(() => { o.classList.add('out'); setTimeout(() => o.remove(), 900); }, 3600); }
+    hidAt = 0; force = false; });
   addEventListener('beforeunload', e => { if (H0() || calm || Date.now() - T0 < 600000 || LS.get('oc-stay-asked', false)) return; LS.set('oc-stay-asked', true); e.preventDefault(); e.returnValue = 'まだいて'; return 'まだいて'; }); }
 
 /* つなぎこみ */
