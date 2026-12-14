@@ -3,6 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<script>/* 軽量モード：スマホ（タッチ操作）は自動でON。oc-lite に "1"/"0" を保存すると手動で切り替え */
+(function () { var v = null; try { v = localStorage.getItem('oc-lite'); } catch (e) {}
+  window.OC_LITE = v === '1' ? true : v === '0' ? false : (matchMedia('(pointer: coarse)').matches || innerWidth <= 760);
+  if (window.OC_LITE) document.documentElement.classList.add('lite'); })();</script>
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="googlebot" content="noindex, nofollow, noimageindex">
 <title>OC ARCHIVE</title>
@@ -1092,6 +1096,20 @@ html.gold:not(.ura):not(.ushi) .achp{background:rgba(255,252,242,.96);color:var(
 html.gold:not(.ura):not(.ushi) .gnav a b,html.gold:not(.ura):not(.ushi) .logo b{color:#8a6118}
 html.gold:not(.ura):not(.ushi) ::selection{background:#e2bd62;color:#fff}
 </style>
+<style>
+/* ===== 軽量モード（スマホは自動でON） ===== */
+html.lite #bgfx{animation:none!important}
+html.lite .hd.solid{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:color-mix(in srgb,var(--bg) 96%,transparent)!important}
+html.lite #embers{mix-blend-mode:normal!important;opacity:.75}
+html.lite #sky{mix-blend-mode:normal!important;opacity:.6}
+html.lite .vis .fg,html.lite .kvf .fg,html.lite .today .tv .fg{filter:none!important}
+html.lite .vis .fg,html.lite .kvf{transform:none}
+.litet{display:block;margin:14px auto 0;font:inherit;font-size:11px;letter-spacing:.12em;padding:6px 14px;min-height:34px;border:1px solid var(--line);background:transparent;color:var(--sub);cursor:pointer}
+</style>
+<style>
+.ft{--ink:#f3e6ea;--sub:#bf9fb0;color:var(--ink)}
+html.gold:not(.ura):not(.ushi) .ft{--ink:#3b2c18;--sub:#8c7652}
+</style>
 <main id="app"></main>
 <div class="lb" id="lb" role="dialog" aria-modal="true"></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -1650,15 +1668,16 @@ if (SSN) {
   document.documentElement.classList.add('ssn-' + SSN[0]); setTimeout(() => ach('season'), 600);
   if (!calm) {
     const cv = document.createElement('canvas'); cv.id = 'season'; cv.setAttribute('aria-hidden', 'true'); document.body.appendChild(cv);
-    const g = cv.getContext('2d'), kind = SSN[0], mob = matchMedia('(max-width:600px)').matches; let Wd = 0, Ht = 0;
+    const g = cv.getContext('2d'), kind = SSN[0], mob = matchMedia('(max-width:600px)').matches || window.OC_LITE; let Wd = 0, Ht = 0, fr2 = 0;
     const N = {xmas: mob ? 50 : 90, halloween: mob ? 9 : 14, sakura: mob ? 22 : 36, valentine: mob ? 18 : 30, newyear: mob ? 26 : 44}[kind];
-    const size = () => { const r = Math.min(devicePixelRatio || 1, 2); Wd = innerWidth; Ht = innerHeight; cv.width = Wd * r; cv.height = Ht * r; g.setTransform(r, 0, 0, r, 0, 0); };
+    const size = () => { const r = window.OC_LITE ? 1 : Math.min(devicePixelRatio || 1, 2); Wd = innerWidth; Ht = innerHeight; cv.width = Wd * r; cv.height = Ht * r; g.setTransform(r, 0, 0, r, 0, 0); };
     size(); addEventListener('resize', size);
     const mk = top => ({x: Math.random() * Wd, y: top ? -20 : Math.random() * Ht, s: .5 + Math.random(), r: Math.random() * 6.28, vr: (Math.random() - .5) * .04, ph: Math.random() * 6.28});
     const P = Array.from({length: N}, () => mk(false));
     const heart = (x, y, s) => { g.beginPath(); g.moveTo(x, y + s * .9); g.bezierCurveTo(x - s * 1.6, y - s * .2, x - s * .6, y - s * 1.2, x, y - s * .3); g.bezierCurveTo(x + s * .6, y - s * 1.2, x + s * 1.6, y - s * .2, x, y + s * .9); g.fill(); };
     const bat = (s, f) => { const w = Math.sin(f) * .5 + .5; g.beginPath(); g.moveTo(0, 0); g.quadraticCurveTo(-s * .8, -s * (.2 + w * .8), -s * 2, -s * w * .6); g.quadraticCurveTo(-s * 1.5, s * .1, -s * 1.3, s * .4); g.quadraticCurveTo(-s * .8, s * .1, -s * .5, s * .5); g.quadraticCurveTo(-s * .2, s * .2, 0, s * .5); g.quadraticCurveTo(s * .2, s * .2, s * .5, s * .5); g.quadraticCurveTo(s * .8, s * .1, s * 1.3, s * .4); g.quadraticCurveTo(s * 1.5, s * .1, s * 2, -s * w * .6); g.quadraticCurveTo(s * .8, -s * (.2 + w * .8), 0, 0); g.fill(); g.beginPath(); g.arc(0, -s * .1, s * .32, 0, 6.28); g.fill(); };
     const tick = () => {
+      if (window.OC_LITE && (fr2 ^= 1)) { requestAnimationFrame(tick); return; }
       if (!document.hidden) {
         g.clearRect(0, 0, Wd, Ht);
         for (const p of P) {
@@ -1667,7 +1686,7 @@ if (SSN) {
           else { p.y += (kind === 'xmas' ? .5 : kind === 'newyear' ? .35 : .8) * p.s + .2; p.x += Math.sin(p.ph) * (kind === 'sakura' ? 1 : .4) + (kind === 'sakura' ? .5 : 0); if (p.y > Ht + 20 || p.x > Wd + 30) Object.assign(p, mk(true)); }
           g.save(); g.translate(p.x, p.y); g.rotate(kind === 'halloween' ? Math.sin(p.ph) * .15 : p.r);
           if (kind === 'xmas') { g.globalAlpha = .45 + p.s * .35; g.fillStyle = '#fff'; g.beginPath(); g.arc(0, 0, 1 + p.s * 2, 0, 6.28); g.fill(); }
-          else if (kind === 'halloween') { g.globalAlpha = .75; g.fillStyle = '#0a0306'; g.shadowColor = 'rgba(255,120,60,.55)'; g.shadowBlur = 8; bat(6 + p.s * 7, p.ph * 6); }
+          else if (kind === 'halloween') { g.globalAlpha = .75; g.fillStyle = '#0a0306'; if (!window.OC_LITE) { g.shadowColor = 'rgba(255,120,60,.55)'; g.shadowBlur = 8; } bat(6 + p.s * 7, p.ph * 6); }
           else if (kind === 'sakura') { g.globalAlpha = .8; g.fillStyle = '#ffc8da'; g.beginPath(); g.ellipse(0, 0, 3 + p.s * 3, 2 + p.s * 1.5, 0, 0, 6.28); g.fill(); }
           else if (kind === 'valentine') { g.globalAlpha = .55 + p.s * .3; g.fillStyle = p.s > 1 ? '#ff8fbc' : '#c4456f'; heart(0, 0, 4 + p.s * 4); }
           else { const a = .4 + .6 * Math.abs(Math.sin(p.ph * 2)); g.globalAlpha = a; g.fillStyle = '#ffd98a'; g.beginPath(); const s = 2 + p.s * 3; g.moveTo(0, -s * 2); g.lineTo(s * .4, -s * .4); g.lineTo(s * 2, 0); g.lineTo(s * .4, s * .4); g.lineTo(0, s * 2); g.lineTo(-s * .4, s * .4); g.lineTo(-s * 2, 0); g.lineTo(-s * .4, -s * .4); g.fill(); }
@@ -1902,8 +1921,8 @@ const fxOf = c => { const f = c.fx || {}, d = FXMAP[c.id] || ['star', c.color ||
 const CFX = {on: false, kind: '', col: '#fff', P: []};
 if (!calm) {
   const cv = document.createElement('canvas'); cv.id = 'cfx'; cv.setAttribute('aria-hidden', 'true'); document.body.appendChild(cv);
-  const g = cv.getContext('2d'), mob = matchMedia('(max-width:600px)').matches; let Wd = 0, Ht = 0;
-  const size = () => { const r = Math.min(devicePixelRatio || 1, 2); Wd = innerWidth; Ht = innerHeight; cv.width = Wd * r; cv.height = Ht * r; g.setTransform(r, 0, 0, r, 0, 0); };
+  const g = cv.getContext('2d'), mob = matchMedia('(max-width:600px)').matches || window.OC_LITE; let Wd = 0, Ht = 0, fr3 = 0;
+  const size = () => { const r = window.OC_LITE ? 1 : Math.min(devicePixelRatio || 1, 2); Wd = innerWidth; Ht = innerHeight; cv.width = Wd * r; cv.height = Ht * r; g.setTransform(r, 0, 0, r, 0, 0); };
   size(); addEventListener('resize', size);
   const UP = {ember: 1, bubble: 1, smoke: 1};
   const mk = (first) => { const up = UP[CFX.kind]; return {x: Math.random() * Wd, y: first ? Math.random() * Ht : (up ? Ht + 30 : -30), s: .6 + Math.random() * .8, r: Math.random() * 6.28, vr: (Math.random() - .5) * .05, ph: Math.random() * 6.28, k: Math.floor(Math.random() * 4)}; };
@@ -1917,6 +1936,7 @@ if (!calm) {
     [[0, -s * .55], [-s * .55, s * .15], [s * .55, s * .15]].forEach(([x, y]) => { g.beginPath(); g.arc(x, y, s * .5, 0, 6.28); g.fill(); }); g.fillRect(-s * .15, 0, s * .3, s * 1.1);
   };
   const tick = () => {
+    if (window.OC_LITE && (fr3 ^= 1)) { requestAnimationFrame(tick); return; }
     if (CFX.on && !document.hidden) {
       g.clearRect(0, 0, Wd, Ht); const K = CFX.kind;
       for (const p of CFX.P) {
@@ -1964,11 +1984,14 @@ if (!calm) {
     const ask = e => { if (!e.target.closest('.vis, .kvf')) return; removeEventListener('click', ask, true); D.requestPermission().then(s => { if (s === 'granted') addEventListener('deviceorientation', ori); }).catch(() => {}); };
     addEventListener('click', ask, true);
   }
+  let lx = 9, ly = 9, fr4 = 0;
   const loop = t => {
-    if (!tilt && Date.now() - last > 2500) { tx = Math.sin(t / 2600) * .45; ty = Math.cos(t / 3400) * .3; }
-    cx += (tx - cx) * .06; cy += (ty - cy) * .06;
-    R.setProperty('--px', cx.toFixed(3)); R.setProperty('--py', cy.toFixed(3));
     requestAnimationFrame(loop);
+    if (document.hidden || (window.OC_LITE && (fr4 ^= 1))) return;
+    if (!tilt && Date.now() - last > 2500) { if (window.OC_LITE) { tx = 0; ty = 0; } else { tx = Math.sin(t / 2600) * .45; ty = Math.cos(t / 3400) * .3; } }
+    cx += (tx - cx) * .06; cy += (ty - cy) * .06;
+    if (Math.abs(cx - lx) < .004 && Math.abs(cy - ly) < .004) return; lx = cx; ly = cy;
+    R.setProperty('--px', cx.toFixed(3)); R.setProperty('--py', cy.toFixed(3));
   };
   requestAnimationFrame(loop);
 }
@@ -2141,6 +2164,8 @@ $('#fnav').innerHTML = NAV2.map(([h, e]) => `<a href="#${h}">${e}</a>`).join('')
 $('#logoE').textContent = $('#ftE').textContent = SITE.en || SITE.title;
 $('#logoJ').textContent = SITE.sub || '';
 $('#ftC').textContent = `© ${SITE.author}　${SITE.footer || ''}`;
+{ const b = document.createElement('button'); b.className = 'litet'; b.textContent = window.OC_LITE ? '軽量モード：ON' : '軽量モード：OFF'; b.title = '演出をへらして動きを軽くします';
+  b.addEventListener('click', () => { try { localStorage.setItem('oc-lite', window.OC_LITE ? '0' : '1'); } catch (e) {} location.reload(); }); $('.ft').appendChild(b); }
 
 $('#burger').addEventListener('click', () => menu(true));
 $('#totop').addEventListener('click', () => window.scrollTo({top: 0, behavior: calm ? 'auto' : 'smooth'}));
@@ -2207,7 +2232,7 @@ function pageFx(t, app) {
 }
 /* 雰囲気：ノイズ・走査線・ときどき走るグリッチ（SITE.fx.noise / SITE.fx.glitch で切り替え） */
 (() => {
-  if (calm) return; const FX = SITE.fx || {};
+  if (calm || window.OC_LITE) return; const FX = SITE.fx || {};
   if (FX.noise !== false) { const n = document.createElement('div'); n.id = 'grain'; n.setAttribute('aria-hidden', 'true'); document.body.appendChild(n);
     if (FX.scanlines) { const sc = document.createElement('div'); sc.id = 'scan'; sc.setAttribute('aria-hidden', 'true'); document.body.appendChild(sc); } }
   if (FX.glitch === false) return;
@@ -2335,13 +2360,14 @@ route();
     /* 漂う光の粒（火の粉のようにゆらゆら上る） */
     const cv = document.createElement('canvas'); cv.id = 'embers'; cv.setAttribute('aria-hidden', 'true'); document.body.appendChild(cv);
     const cx = cv.getContext('2d'); let W = 0, H = 0, dpr = 1, col = '255,143,188';
-    const mobile = matchMedia('(max-width:600px)').matches, N = mobile ? 26 : 54;
-    const size = () => { dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+    const mobile = matchMedia('(max-width:600px)').matches, LITE = window.OC_LITE, N = LITE ? 12 : mobile ? 26 : 54; let fr = 0;
+    const size = () => { dpr = LITE ? 1 : Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0); };
     const readCol = () => { const v = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim(); const m = v.match(/^#([0-9a-f]{6})$/i); if (m) { const n = parseInt(m[1], 16); const r = n >> 16, g = n >> 8 & 255, b = n & 255; col = (r + g + b < 200) ? '200,200,210' : `${r},${g},${b}`; } };
     const mk = (y) => ({x: Math.random() * W, y: y ?? H + 10, r: .6 + Math.random() * 1.9, v: .18 + Math.random() * .45, a: Math.random() * 6.28, s: .004 + Math.random() * .01, w: 8 + Math.random() * 22, f: Math.random() * 6.28});
     size(); readCol(); const P = Array.from({length: N}, () => mk(Math.random() * H));
     addEventListener('resize', size); addEventListener('hashchange', () => setTimeout(readCol, 60)); addEventListener('oc-theme', () => setTimeout(readCol, 30));
     const tick = () => {
+      if (LITE && (fr ^= 1)) { requestAnimationFrame(tick); return; }
       if (!document.hidden) {
         cx.clearRect(0, 0, W, H); cx.globalCompositeOperation = 'lighter';
         for (const p of P) {
@@ -2364,7 +2390,7 @@ route();
     addEventListener('pointerdown', e => {
       if (live > 40) return;
       const st = getComputedStyle(document.documentElement), cols = [st.getPropertyValue('--accent').trim() || '#ff8fbc', st.getPropertyValue('--acc2').trim() || '#c4456f', '#ffffff'];
-      const n = mobile ? 8 : 11;
+      const n = LITE ? 5 : mobile ? 8 : 11;
       for (let i = 0; i < n; i++) {
         const el = document.createElement('span'), ang = (i / n) * 6.283 + Math.random() * .5, dist = 38 + Math.random() * 62;
         el.className = 'bp'; el.innerHTML = SH[Math.floor(Math.random() * SH.length)];
