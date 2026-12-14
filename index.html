@@ -1543,6 +1543,168 @@ html.fri13 #drain{opacity:.45!important}
 .nmf .more{color:#c4456f;border-color:#c4456f;background:transparent}
 .nmdone{margin:16px 0 0;color:#b3243f;font-size:16px;line-height:1.9}
 </style>
+<style>
+/* ===== ゲーム風の演出 ===== */
+/* トロフィー */
+.achp .cup{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,var(--g1),var(--g2));box-shadow:0 0 14px var(--g2)}
+.achp .cup svg{width:24px;height:24px;fill:#fff;filter:drop-shadow(0 1px 1px rgba(0,0,0,.4))}
+.achp.g-bronze,.ac.g-bronze{--g1:#f0b47a;--g2:#9a5a2a}
+.achp.g-silver,.ac.g-silver{--g1:#f4f4fa;--g2:#8a8a9a}
+.achp.g-gold,.ac.g-gold{--g1:#ffe9a0;--g2:#c08a1a}
+.achp.g-platinum,.ac.g-platinum{--g1:#e8f6ff;--g2:#7fa8d8}
+.achp.g-platinum .cup{animation:hol 2s linear infinite}
+.achp small .gr{margin-left:6px;color:var(--g2);filter:brightness(1.4)}
+.ac.got[class*="g-"] i{background:radial-gradient(circle at 35% 30%,var(--g1),var(--g2))!important;border-color:var(--g2)!important}
+.ac.got[class*="g-"] i::after{background:#fff!important}
+/* レベルアップ */
+.lvup{position:fixed;z-index:92;left:50%;top:50%;translate:-50% -50%;min-width:min(320px,86vw);padding:20px 24px;text-align:center;background:linear-gradient(#1a1030,#0c0818);border:3px solid #ffe066;box-shadow:0 0 0 3px #3a2a10,0 0 40px rgba(255,224,102,.5);color:#fff;font-family:"DotGothic16","Zen Kaku Gothic New",sans-serif;animation:lvin .5s cubic-bezier(.3,1.6,.5,1) both}
+.lvup.out{animation:mmout .5s both}
+@keyframes lvin{from{scale:.3;opacity:0}}
+.lvup>b{display:block;font:700 clamp(30px,8vw,44px) "Cinzel Decorative",serif;color:#ffe066;text-shadow:3px 3px 0 #c4456f;letter-spacing:.06em;animation:lvb .6s steps(2) 3}
+@keyframes lvb{50%{color:#fff}}
+.lvup p{margin:6px 0 2px;font-size:20px}
+.lvup p i{font-style:normal;color:#7fffd4;margin:0 6px}
+.lvup p strong{color:#ffe066}
+.lvup small{display:block;color:#c9b6ff;margin-bottom:10px}
+.lvup ul{list-style:none;margin:0;padding:10px 0 0;border-top:1px dashed #5a4a80;display:grid;gap:4px}
+.lvup li{display:flex;justify-content:space-between;font-size:15px;opacity:0;animation:rgF .01s both}
+.lvup li:nth-child(1){animation-delay:.6s}.lvup li:nth-child(2){animation-delay:.9s}.lvup li:nth-child(3){animation-delay:1.2s}.lvup li:nth-child(4){animation-delay:1.5s}.lvup li:nth-child(5){animation-delay:1.8s}
+.lvup li em{font-style:normal;color:#7fffd4}
+/* セーブポイント */
+.savept{display:flex;flex-direction:column;align-items:center;gap:4px;margin:0 auto 18px;background:none;border:0;cursor:pointer;color:var(--sub);font:700 10px "Cinzel Decorative",serif;letter-spacing:.2em}
+.savept i{width:26px;height:26px;rotate:45deg;background:linear-gradient(135deg,#bff6ff,#6fb8ff 50%,#c9a6ff);box-shadow:0 0 14px #6fb8ff,0 0 30px rgba(111,184,255,.5);animation:svp 2.4s ease-in-out infinite}
+@keyframes svp{50%{translate:0 -6px;box-shadow:0 0 22px #6fb8ff,0 0 44px rgba(111,184,255,.7)}}
+.savew{position:fixed;inset:0;z-index:94;display:grid;place-items:center;padding:16px;background:rgba(0,0,0,.6);animation:mmin .2s both}
+.savew.out{animation:mmout .3s both}
+.sw{width:min(440px,100%);padding:20px 22px;background:linear-gradient(#141a3a,#0a0d22);border:3px solid #fff;border-radius:8px;box-shadow:0 0 0 3px #1a2050,0 14px 40px rgba(0,0,0,.6);color:#fff;font-family:"DotGothic16","Zen Kaku Gothic New",sans-serif}
+.sw h3{margin:0 0 12px;font-size:18px;letter-spacing:.2em;text-align:center}
+.sv-slot{padding:12px 14px;border:2px solid #6fb8ff;border-radius:6px;background:rgba(111,184,255,.08);display:grid;gap:6px}
+.sl1{display:flex;gap:12px;align-items:baseline}
+.sl1 b{color:#6fb8ff}.sl1 span{flex:1;font-size:17px}.sl1 em{font-style:normal;color:#ffe066}
+.sl2{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px;color:#c8d4ff}
+.sv-xpb{height:8px;background:#0a0d22;border:1px solid #6fb8ff}
+.sv-xpb i{display:block;height:100%;background:linear-gradient(90deg,#7fffd4,#6fb8ff)}
+.sv-q{text-align:center;margin:16px 0 8px;font-size:16px}
+.sv-yn,.go-yn{display:flex;justify-content:center;gap:16px}
+.sv-yn button,.go-yn button{font:inherit;font-size:16px;background:none;border:0;color:#fff;cursor:pointer;min-height:40px;padding:0 10px}
+.sv-yn button.on,.sv-yn button:hover{color:#ffe066}
+/* ボス */
+.boss{position:fixed;inset:0;z-index:62;pointer-events:none;overflow:hidden;background:rgba(60,0,10,.0);animation:bbg 3.3s both}
+@keyframes bbg{0%{background:rgba(60,0,10,0)}8%{background:rgba(60,0,10,.85)}12%{background:rgba(255,0,40,.6)}16%,80%{background:rgba(30,0,6,.92)}100%{background:rgba(30,0,6,0)}}
+.bst{position:absolute;left:0;right:0;height:44px;display:flex;gap:30px;align-items:center;background:repeating-linear-gradient(-45deg,#ffcc00 0 16px,#1a0004 16px 32px);white-space:nowrap;overflow:hidden}
+.bst span{flex:none;font:900 22px "Zen Kaku Gothic New",sans-serif;letter-spacing:.2em;color:#fff;background:#b3001e;padding:0 12px;animation:bscr 1.4s linear infinite}
+.bst.t{top:14vh}.bst.b{bottom:14vh}.bst.b span{animation-direction:reverse}
+@keyframes bscr{to{transform:translateX(-160px)}}
+.bw{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;color:#ff2a4d;animation:bwf .5s steps(2) 3}
+@keyframes bwf{50%{opacity:.2}}
+.bw i{display:grid;place-items:center;width:84px;height:74px;font:900 54px sans-serif;font-style:normal;color:#1a0004;background:#ff2a4d;clip-path:polygon(50% 0,100% 100%,0 100%);padding-top:14px}
+.bw b{font:900 clamp(40px,12vw,90px) "Zen Kaku Gothic New",sans-serif;letter-spacing:.12em;text-shadow:0 0 24px rgba(255,42,77,.8)}
+.bw small{color:#ffb3c0;letter-spacing:.2em;font-size:14px}
+.bn{position:absolute;left:50%;top:50%;translate:-50% -50%;width:min(420px,86vw);text-align:center;color:#fff;opacity:0}
+.boss.two .bw{display:none}.boss.two .bn{opacity:1;animation:bnin .5s cubic-bezier(.2,.9,.3,1.3) both}
+@keyframes bnin{from{transform:scale(1.8);filter:blur(6px);opacity:0}}
+.bn small{display:block;font:700 14px "Cinzel Decorative",serif;letter-spacing:.4em;color:#ff2a4d}
+.bn b{display:block;font:800 clamp(44px,13vw,80px) "Shippori Mincho",serif;text-shadow:0 0 20px rgba(255,42,77,.8),4px 0 rgba(0,255,255,.3),-4px 0 rgba(255,0,80,.5)}
+.bn em{font-style:normal;color:#ffb3c0;font-size:14px}
+.hp{display:flex;align-items:center;gap:8px;margin-top:14px}
+.hp span{font:700 14px "Cinzel Decorative",serif;color:#ffe066}
+.hp i{flex:1;height:14px;border:2px solid #fff;background:linear-gradient(90deg,#ff2a4d,#ff8fbc) 0 0/0% 100% no-repeat;animation:hpf .9s .2s ease-out forwards}
+@keyframes hpf{to{background-size:100% 100%}}
+.boss.out{animation:mmout .5s both}
+/* ロード画面 */
+.loadg{position:fixed;inset:0;z-index:62;display:grid;place-content:center;justify-items:center;gap:14px;padding:20px;background:#08060c;color:#fff;pointer-events:none;animation:mmin .15s both}
+.loadg.out{animation:mmout .4s both}
+.lgc i{display:block;width:34px;height:46px;background:var(--accent);-webkit-mask:var(--crs) center/contain no-repeat;mask:var(--crs) center/contain no-repeat;animation:lgr 1s linear infinite}
+@keyframes lgr{to{transform:rotateY(360deg)}}
+.lgt{margin:0;font:700 13px "Cinzel Decorative",serif;letter-spacing:.4em;color:var(--accent)}
+.lgb{width:min(260px,60vw);height:4px;background:#2a1f27}
+.lgb i{display:block;height:100%;width:0;background:var(--accent);animation:lgbf 1.3s ease-in-out forwards}
+@keyframes lgbf{to{width:100%}}
+.tip{position:absolute;left:0;right:0;bottom:8vh;margin:0 auto;width:min(560px,88vw);padding:12px 16px;border-top:1px solid #3d2a36;border-bottom:1px solid #3d2a36;font-size:14px;line-height:1.7;color:#e8d4de;text-align:left}
+.tip b{display:inline-block;margin-right:12px;padding:1px 8px;background:var(--accent);color:#120c11;font:700 11px "Cinzel Decorative",serif;letter-spacing:.14em}
+/* エンカウント */
+.enc{position:fixed;inset:0;z-index:62;pointer-events:none;overflow:hidden}
+.e-sh i{position:absolute;inset:0;background:linear-gradient(135deg,#fff,color-mix(in srgb,var(--cc) 40%,#fff));animation:esh .7s .1s cubic-bezier(.5,0,.8,.5) both}
+@keyframes esh{0%{transform:none;opacity:1}100%{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
+.e-sh{animation:eflash .12s steps(2) 3}
+@keyframes eflash{50%{filter:invert(1)}}
+.e-bt{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,color-mix(in srgb,var(--cc) 30%,#101018),#050508);opacity:0;font-family:"DotGothic16","Zen Kaku Gothic New",sans-serif}
+.enc.e-bt2 .e-bt{opacity:1;transition:opacity .2s}
+.e-pl{position:absolute;left:50%;top:58%;width:min(70vw,420px);height:60px;translate:-50% 0;border-radius:50%;background:radial-gradient(ellipse,color-mix(in srgb,var(--cc) 60%,#000),transparent 70%)}
+.e-ef{position:absolute;left:50%;bottom:36%;height:46vh;translate:-50% 0;display:flex;align-items:flex-end;animation:eef .6s .7s steps(4) both}
+.e-ef .fg{height:100%;width:auto;object-fit:contain;object-position:bottom}
+@keyframes eef{from{transform:translateX(60vw)}}
+.e-tb{position:absolute;left:4vw;right:4vw;bottom:5vh;padding:18px 22px;background:#0a0a14;border:3px solid #fff;border-radius:6px;box-shadow:0 0 0 3px #222;color:#fff;font-size:clamp(16px,4vw,20px)}
+.e-tb p{margin:0;overflow:hidden;white-space:nowrap;width:0;animation:etp 1s 1.1s steps(22) forwards}
+@keyframes etp{to{width:100%}}
+.e-tb b{color:#ffe066}
+.enc.out{animation:mmout .5s both}
+/* GAME OVER */
+.gover{position:fixed;inset:0;z-index:97;display:grid;place-content:center;justify-items:center;gap:18px;background:#000;color:#fff;font-family:"DotGothic16","Zen Kaku Gothic New",sans-serif;animation:mmin .8s both}
+.gover.out{animation:mmout .6s both}
+.gover>b{font:900 clamp(44px,13vw,96px) "Zen Kaku Gothic New",sans-serif;letter-spacing:.06em;color:#ff2a4d;text-shadow:4px 4px 0 #4a0010}
+.gover>b span{display:inline-block;animation:godrop .5s calc(.4s + var(--i) * .12s) cubic-bezier(.3,1.5,.5,1) both}
+@keyframes godrop{from{transform:translateY(-70vh)}}
+.go-why{margin:0;color:#a8909a;font-size:14px;letter-spacing:.2em;animation:rgF .01s 1.8s both}
+.go-ct{margin:20px 0 0;font-size:20px;letter-spacing:.3em;animation:rgF .01s 2.2s both}
+.go-yn{animation:rgF .01s 2.4s both}
+.go-yn button.on{color:#ffe066}
+/* 選択肢 */
+.choice{position:fixed;z-index:70;left:50%;bottom:20px;translate:-50% 140%;width:min(460px,calc(100vw - 20px));padding:16px 18px 14px;background:linear-gradient(#141a3a,#0a0d22);border:3px solid #fff;border-radius:8px;box-shadow:0 0 0 3px #1a2050,0 14px 34px rgba(0,0,0,.6);color:#fff;font-family:"DotGothic16","Zen Kaku Gothic New",sans-serif;transition:translate .35s cubic-bezier(.2,.9,.3,1.2)}
+.choice.on{translate:-50% 0}
+.choice p{margin:0 0 10px;font-size:15px}
+.choice div{display:grid;gap:4px}
+.choice [data-ch]{font:inherit;font-size:16px;text-align:left;background:none;border:0;color:#fff;cursor:pointer;min-height:38px;padding:0 6px}
+.choice [data-ch]:hover,.choice [data-ch]:focus-visible{color:#ffe066;background:rgba(255,224,102,.08)}
+.choice .cx{position:absolute;top:6px;right:8px;min-height:30px;font-size:14px;color:#8a94c8}
+</style>
+<style>
+/* ===== ホラー系 ===== */
+.whisper.dlink{cursor:pointer;text-decoration:underline dotted;text-underline-offset:4px}
+.diary .dbook{max-width:640px;margin:0 auto;padding:34px clamp(18px,5vw,44px) 40px;background:#f6f0e4;color:#3a2a2e;border-radius:4px;box-shadow:0 18px 40px rgba(0,0,0,.5);background-image:repeating-linear-gradient(transparent 0 33px,rgba(180,120,140,.25) 33px 34px);font-family:"Zen Maru Gothic","Kaisei Decol",sans-serif;rotate:-.6deg}
+.diary h1{margin:0;font:900 28px "Zen Maru Gothic",sans-serif;color:#b3243f;letter-spacing:.2em}
+.dsub{margin:0 0 18px;color:#8a6a72;text-align:right}
+.diary h2{margin:22px 0 4px;font-size:17px;color:#6a3a48;border-bottom:2px solid #e8b8c8;display:inline-block}
+.diary p{margin:0;line-height:34px;font-size:15px}
+.diary time{display:inline-block;min-width:5.5em;color:#a05a70;font-weight:700}
+.diary em{display:block;padding-left:5.5em;font-style:normal;color:#b3243f}
+.dend{margin-top:22px!important;color:#b3243f;font-weight:900;font-size:17px!important}
+#dark{position:fixed;inset:0;z-index:90;--lx:50vw;--ly:50vh}
+.dmask{position:absolute;inset:0;background:radial-gradient(circle 110px at var(--lx) var(--ly),transparent 0,rgba(0,0,0,.55) 60%,#000 100%);animation:dkin .9s steps(4) both}
+@keyframes dkin{0%{background:#fff;opacity:.6}20%{opacity:0}40%{opacity:1}55%{opacity:.3}100%{opacity:1}}
+.dthings{position:absolute;inset:0;pointer-events:none}
+.dthing{position:absolute;width:24vw;max-width:150px;height:42vh;translate:-50% -50%;display:flex;align-items:flex-end;opacity:.9}
+.dthing .fg{height:100%;width:auto;object-fit:contain;filter:brightness(.15) saturate(0)}
+.deye{position:absolute;width:16px;height:7px;border-radius:50%;background:radial-gradient(circle,#ff2a4d 0 30%,#fff 32%);box-shadow:0 0 6px #ff2a4d}
+.dmsg{position:absolute;left:0;right:0;top:20vh;text-align:center;color:#ccc;letter-spacing:.3em;font-size:16px;margin:0;text-shadow:0 0 8px #000}
+.dsw{position:absolute;left:50%;bottom:10vh;translate:-50% 0;font:inherit;font-size:13px;letter-spacing:.2em;padding:8px 16px;border:1px solid #555;background:rgba(0,0,0,.6);color:#aaa;border-radius:4px;cursor:pointer}
+#dark.on2 .dmask{animation:dkout .9s steps(5) forwards}
+@keyframes dkout{0%{opacity:1}20%{opacity:.2}40%{opacity:1}100%{opacity:0}}
+#dark.on2 .dthings{opacity:0;transition:opacity .2s .3s}
+html.knocked #app{animation:knk .35s 2}
+@keyframes knk{20%{translate:3px 0}40%{translate:-3px 0}60%{translate:2px 0}80%{translate:-1px 0}}
+.knock{position:fixed;z-index:88;left:50%;bottom:90px;translate:-50% 0;padding:14px 22px;font:inherit;font-size:14px;line-height:1.8;text-align:center;letter-spacing:.2em;color:#ccb;background:rgba(10,4,6,.9);border:1px solid #4a1a24;border-radius:6px;cursor:pointer;animation:mmin 1s both}
+.knock b{color:#ff4d6d;font-size:17px}
+.kopen{position:fixed;inset:0;z-index:97;display:grid;place-items:center;background:#000;pointer-events:none;animation:nbk 2.2s both}
+.kopen b{color:#ff4d6d;letter-spacing:.25em;font-size:clamp(16px,4.5vw,24px);text-align:center;padding:0 20px}
+#cdn{position:fixed;z-index:19;right:10px;top:74px;font:700 13px "Cinzel Decorative",serif;color:rgba(255,77,109,.45);text-decoration:none;min-width:24px;min-height:24px;display:grid;place-items:center}
+#cdn:hover{color:#ff4d6d}
+.cdp{min-height:100svh;display:grid;place-content:center;justify-items:center;text-align:center;background:#000;color:#ccc;padding:100px 20px}
+.cdp .cn{font:900 clamp(120px,40vw,260px)/1 "Cinzel Decorative",serif;color:#b3243f;text-shadow:0 0 40px rgba(179,36,63,.6);animation:abg 3s infinite}
+.cdp .cl{margin:0;letter-spacing:.4em}
+.cdp .cm{margin:20px 0 0;color:#ff8fa8;letter-spacing:.15em;line-height:2}
+.cdp.z .cf{height:46vh;display:flex;align-items:flex-end;margin-top:-30px}
+.cdp.z .cf .fg{height:100%;width:auto;object-fit:contain;filter:drop-shadow(0 0 30px rgba(179,36,63,.8))}
+.cdp.z .cn{font-size:60px}
+.cdp .more{margin-top:24px;color:#ff8fa8;border-color:#5a1020}
+html.mirror #app,html.mirror .hd,html.mirror .ft{transform:scaleX(-1)}
+html.mirror::after{content:"";position:fixed;inset:0;z-index:92;pointer-events:none;background:linear-gradient(115deg,rgba(150,180,210,.12),transparent 40%,rgba(150,180,210,.12) 60%,transparent),rgba(90,110,140,.18);mix-blend-mode:multiply}
+.mexit{display:none;position:fixed;z-index:93;right:14px;bottom:86px;font:inherit;font-size:12px;letter-spacing:.15em;padding:8px 14px;border:1px solid rgba(160,190,220,.6);background:rgba(10,14,22,.85);color:#c8d8ea;border-radius:999px;cursor:pointer}
+html.mirror .mexit{display:block}
+.mflash{position:fixed;inset:0;z-index:97;display:grid;place-items:center;pointer-events:none;background:linear-gradient(115deg,#cfe0ee,#fff 45%,#b8cde0);animation:mfl 1.4s both}
+.mflash b{color:#3a4a5a;letter-spacing:.3em;font-size:18px}
+@keyframes mfl{0%{opacity:0;transform:scaleX(1)}25%{opacity:1}50%{transform:scaleX(-1);opacity:1}100%{opacity:0;transform:scaleX(-1)}}
+</style>
 <main id="app"></main>
 <div class="lb" id="lb" role="dialog" aria-modal="true"></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -2021,6 +2183,17 @@ const ACHS = [
   ['named', '名前を教えた', 'あの子に名前を教えた', '聞かれたら、答える'],
   ['deep', '底の底', 'ページの底の、さらに下までおりた', '一番下の、もっと下'],
   ['noback', '戻れない', '戻ろうとして、引き止められた', '戻ろうとすると'],
+  ['boss', 'ボス戦', 'ボスの登場を見た'],
+  ['encounter', 'エンカウント', '野生のうちの子に出会った', 'ページを移動していると、まれに'],
+  ['gameover', 'GAME OVER', 'ゲームオーバーになった', 'やられてしまうと'],
+  ['save', 'セーブ', '冒険の記録を書き込んだ'],
+  ['choice', 'どうする？', 'キャラに選択肢で話しかけた'],
+  ['lv10', 'レベル10', '訪問者レベルが10になった', 'こつこつ、通いつめる'],
+  ['diary', '観察日記', 'あの子の日記を見つけた', 'あの子のささやきの先に'],
+  ['blackout', '停電', '暗闇の中を照らした', '夜は、明かりに気をつけて'],
+  ['knock', 'ノック', '夜中に、だれかが来た', '夜中に開いていると'],
+  ['day7', '七日目', '七日間のカウントダウンを見届けた', '七日、待つ'],
+  ['mirror', '鏡の向こう側', '鏡の世界に入った', 'ロゴを、長く見つめる'],
   ['visit30', 'もう帰れない', '30回訪れた', '……'],
   ['complete', 'すべてを見た者', 'ほかの実績をすべて解除した', '……'],
 ];
@@ -2038,7 +2211,8 @@ function achPop() {
   if (document.getElementById('op') || document.getElementById('memeop') || document.getElementById('bdop')) { setTimeout(achPop, 800); return; }
   achBusy = true; const k = achQ.shift(), a = ACHS.find(x => x[0] === k);
   const el = document.createElement('a'); el.className = 'achp'; el.href = '#collection'; el.setAttribute('role', 'status');
-  el.innerHTML = `<i></i><span><small>ACHIEVEMENT ／ 実績解除</small><b>${esc(a[1])}</b><em>${esc(a[2])}</em></span>`;
+  const gr = typeof gradeOf === 'function' ? gradeOf(k) : 'bronze'; el.classList.add('g-' + gr);
+  el.innerHTML = `<span class="cup">${typeof CUP !== 'undefined' ? CUP : ''}</span><span><small>トロフィーを獲得しました<span class="gr">${GRADE_JP[gr] || ''}</span></small><b>${esc(a[1])}</b><em>${esc(a[2])}</em></span>`; if (typeof playSfx === 'function' && (gr === 'gold' || gr === 'platinum')) playSfx([[84, .08], [88, .08], [91, .25]], 'triangle');
   document.body.appendChild(el); requestAnimationFrame(() => el.classList.add('on'));
   setTimeout(() => { el.classList.remove('on'); setTimeout(() => { el.remove(); achBusy = false; achPop(); }, 450); }, 3200);
 }
@@ -2055,7 +2229,7 @@ let collectionPage = () => {
   <h3 class="h2">CHARACTERS <small>${seen} / ${CHARS.length}</small></h3><div class="pbar"><i style="width:${(seen / Math.max(1, CHARS.length) * 100).toFixed(1)}%"></i></div>
   <div class="colg">${CHARS.map(c => AS.seen.includes(c.id) ? `<a href="#c-${esc(c.id)}" class="th" style="--tc:${esc(c.color)}" title="${esc(c.name)}">${fig(c, 1)}</a>` : `<span class="th unk" aria-label="まだ会っていない">?</span>`).join('')}</div>
   <h3 class="h2">ACHIEVEMENTS <small>${got} / ${ACHS.length}</small></h3><div class="pbar"><i style="width:${(got / ACHS.length * 100).toFixed(1)}%"></i></div>
-  <div class="achg">${ACHS.map(([k, n, d, hint]) => AS.got[k] ? `<div class="ac got"><i></i><b>${esc(n)}</b><span>${esc(d)}</span><time>${esc(AS.got[k])}</time></div>` : `<div class="ac"><i></i><b>${hint ? '？？？' : esc(n)}</b><span>${esc(hint || d)}</span></div>`).join('')}</div>
+  <div class="achg">${ACHS.map(([k, n, d, hint]) => AS.got[k] ? `<div class="ac got g-${gradeOf(k)}"><i></i><b>${esc(n)}</b><span>${esc(d)}</span><time>${esc(AS.got[k])}</time></div>` : `<div class="ac"><i></i><b>${hint ? '？？？' : esc(n)}</b><span>${esc(hint || d)}</span></div>`).join('')}</div>
   <p style="margin-top:30px"><button class="more" data-achreset>記録をリセット</button></p></section>`;
 };
 
@@ -2297,7 +2471,7 @@ function onRoute(h) {
   if (h.startsWith('w-') && W(h.slice(2))) seeWorld(h.slice(2));
   if (h === 'talks') ach('talk');
   setCharFx(h.startsWith('c-') ? C(h.slice(2)) : null); if (h.startsWith('c-') && C(h.slice(2))) pushRecent(h.slice(2));
-  placeFrag(h); bgmUpdate(); eerieRoute(h); if (typeof deliverMail === 'function' && routedOnce) deliverMail(); routedOnce = true; if (h.startsWith('c-') && C(h.slice(2))) charVisit(C(h.slice(2)));
+  placeFrag(h); bgmUpdate(); eerieRoute(h); gameRoute(h); horrorRoute(h); if (typeof deliverMail === 'function' && routedOnce) deliverMail(); routedOnce = true; if (h.startsWith('c-') && C(h.slice(2))) charVisit(C(h.slice(2)));
   if (h === 'home' || h === '') typeVoice();
   if (h === 'shindan' && !sdAns.length) sdStarted = false;
 }
@@ -2571,6 +2745,8 @@ function debugPage() {
   ${G('HIDDEN 2 ／ 隠し要素その2', [B('h-thief', '盗らないで', '画像の長押し・右クリック'), B('h-regular', '同じ子を10回', '莉子のページで再生'), B('h-retro', 'レトロモード 切り替え', '↑↑↓↓←→←→BA'), B('h-word', '秘密の検索ワード', '「たすけて」で検索'), B('h-shadow', '診断の隠し結果', '全部4番目を選ぶ'), B('h-pair', '特別な組み合わせ', '莉子と陽太を比べる'), B('h-door', '関係図の扉', '見出しを下から順に'), B('h-zoro', 'ゾロ目（4:44）', '読み込み直します')])}
   ${G('PLAY ／ 遊べるもの', [B('p-gacha', 'ガチャをもう一回', '今日の分をリセット'), B('p-ssr', 'SSRを引く', 'かならずSSR'), B('p-kuji', 'おみくじをもう一回', '今日の分をリセット'), B('p-novel', 'ノベル風に読む', '最初の掛け合い'), B('p-mail', '手紙を全部届ける', '条件を無視して届く'), B('p-mailx', '手紙をリセット', '届いた記録を消す')])}
   ${G('EERIE ／ 不穏系', [B('e-eyes', '増えていく目', '来た回数を30回にする'), B('e-bug', '文字化け', '今すぐ1回'), B('e-redact', '黒塗りの更新履歴', '更新履歴で表示'), B('e-drain', '色が抜けていく', 'すぐに色を抜く'), B('e-stranger', '知らない子', '一覧に混ぜる'), B('e-cursed', '呪いのカード', 'ガチャで引く'), B('e-anon', '差出人不明の手紙', 'すぐ届く'), B('e-name', '名前を聞く手紙', 'すぐ届く'), B('e-nameclr', '名前を忘れさせる', '教えた名前を消す'), B('e-deep', 'ページの底の底', 'トップの底へ'), B('e-back', '戻れない', '次に「戻る」を押したとき')])}
+  ${G('GAME ／ ゲーム風の演出', [B('g-boss', 'ボス登場', 'めめのページへ'), B('g-tips', 'ロード画面のTIPS', '次のページ移動で'), B('g-enc', 'エンカウント', '莉子のページへ'), B('g-over', 'GAME OVER', '今すぐ'), B('g-lv', 'レベルアップ', 'レベルを1つ下げて再計算'), B('g-save', 'セーブ画面', 'フッターのクリスタルと同じ'), B('g-trophy', 'トロフィー', '銅・銀・金・プラチナを順に'), B('g-choice', '選択肢', '陽太のページで')])}
+  ${G('HORROR ／ ホラー系', [B('h2-diary', '観察日記', '#diary を開く'), B('h2-dark', '停電（懐中電灯）', '今すぐ'), B('h2-knock', 'ノック', '今すぐ'), B('h2-cd', 'カウントダウン', '残り日数を見る'), B('h2-cd0', 'カウントダウン 0日目', 'はじめて来た日を7日前にする'), B('h2-mirror', '鏡の世界 切り替え', 'ロゴ長押しと同じ')])}
   ${G('EVENT ／ イベント', [B('bday', '誕生日の演出', '莉子の誕生日として表示'), B('ending', 'エンディング', '全解除のスタッフロール'), B('gold', '金のしるし 切り替え', '全解除のごほうび'), B('ach', '実績のお知らせ', 'ためしに1つ出す')])}
   ${G('SEASON ／ 季節（ページを読み込み直します）', ['xmas', 'newyear', 'valentine', 'sakura', 'halloween'].map(k => B('ssn-' + k, k, '?season=' + k)).concat(B('ssn-off', '季節を元に戻す', '今日の日付どおり')))}
   ${G('TIME ／ 時間帯の空（ページを読み込み直します）', ['morning', 'day', 'evening', 'night'].map(k => B('tod-' + k, k, TODL[k])))}
@@ -2603,6 +2779,20 @@ $('#app').addEventListener('click', e => {
   else if (k.startsWith('tod-')) reloadWith('tod=' + k.slice(4), 'debug');
   else if (k.startsWith('tr-')) { SITE.fx = Object.assign({}, SITE.fx, {transition: k.slice(3)}); location.hash = 'home'; }
   else if (k === 'bgm') bgmToggle();
+  else if (k === 'h2-diary') location.hash = 'diary';
+  else if (k === 'h2-dark') setTimeout(blackout, 200);
+  else if (k === 'h2-knock') knock();
+  else if (k === 'h2-cd') location.hash = 'countdown';
+  else if (k === 'h2-cd0') { LS.set('oc-first', Date.now() - 7 * 86400000); location.hash = 'countdown'; setTimeout(() => location.reload(), 300); }
+  else if (k === 'h2-mirror') mirror();
+  else if (k === 'g-boss') { try { sessionStorage.removeItem('oc-boss'); } catch (x) {} location.hash = 'c-meme'; }
+  else if (k === 'g-tips') { window.__tipNext = true; routeN = 9; location.hash = 'chars'; }
+  else if (k === 'g-enc') { window.__encNext = true; location.hash = 'c-riko'; }
+  else if (k === 'g-over') gameOver('……テストです');
+  else if (k === 'g-lv') { LS.set('oc-lv', Math.max(1, lvOf(xpNow()) - 1)); checkLevel(); }
+  else if (k === 'g-save') saveScreen();
+  else if (k === 'g-trophy') { ['first', 'charsHalf', 'ura', 'complete'].forEach(x => achQ.push(x)); achPop(); }
+  else if (k === 'g-choice') { window.__choiceNext = true; location.hash = 'c-hinata'; }
   else if (k === 'e-eyes') { LS.set('oc-visits', 30); try { sessionStorage.setItem('oc-v', '1'); } catch (x) {} location.reload(); }
   else if (k === 'e-bug') { const el = [...document.querySelectorAll('#app .dbb span')].find(x => x.getBoundingClientRect().top > 80 && x.getBoundingClientRect().bottom < innerHeight); if (el) { const o = el.textContent; el.textContent = [...o].map((c, i) => i % 2 ? KANJI_BUG[i % KANJI_BUG.length] : c).join(''); el.classList.add('mojibake'); setTimeout(() => { el.textContent = o; el.classList.remove('mojibake'); }, 380); } }
   else if (k === 'e-redact') { location.hash = 'news'; setTimeout(() => redactNews(true), 600); }
@@ -3247,7 +3437,7 @@ gachaPull = () => {
   o.innerHTML = `<div class="gflip"><div class="gback"><span>✕</span><small>TAP</small></div><div class="gfront">${cursedCard()}</div></div><p class="ghint">タップしてめくる</p>`;
   document.body.appendChild(o); document.documentElement.style.overflow = 'hidden'; let st = 0;
   o.addEventListener('click', () => { if (!st) { st = 1; o.classList.add('open'); o.querySelector('.ghint').textContent = '？？？'; if (typeof sfx === 'function') sfx([[48, .2], [47, .2], [46, .5]], 'sawtooth'); return; }
-    o.classList.add('out'); document.documentElement.style.overflow = ''; setTimeout(() => { o.remove(); if (location.hash === '#gacha') route(true); }, 400); });
+    o.classList.add('out'); document.documentElement.style.overflow = ''; setTimeout(() => { o.remove(); if (location.hash === '#gacha') route(true); setTimeout(() => gameOver('……呪われてしまった'), 700); }, 400); });
 };
 const cursedCard = () => { const m = C('meme') || CHARS[0]; return `<div class="gcard r-cursed"><div class="gin"><span class="grar">???</span><div class="gfig">${fig({...m, image: '', icon: ''})}</div><div class="gnm"><small>█████</small><b>？？？</b></div><p class="gln">「……やっと、見つけてくれた」</p></div></div>`; };
 const _gachaPage = gachaPage;
@@ -3300,7 +3490,266 @@ function eerieRoute(h) {
   if (h === 'c-noone') { ach('stranger'); setTimeout(() => { const nf = document.querySelector('#app .nf h1'); if (nf) { nf.textContent = NM() ? `……${NM()}、その子はもういないよ` : '……その子は、もういないよ'; } }, 50); }
 }
 
-const pages = {gacha: gachaPage, omikuji: kujiPage, mail: mailPage, debug: debugPage, abyss: abyssPage, favs: favsPage, collection: collectionPage, shindan: shindanPage, home, news: newsPage, talks: talksPage, chars: charsPage, worlds: worldsPage, relations: relPage, gallery: galPage, prompts: promptsPage, about: aboutPage, birthdays: birthdaysPage, compare: comparePage, secret: secretPage};
+/* ===================== ゲーム風の演出 ===================== */
+const playSfx = (n, t) => { if (typeof sfx === 'function') sfx(n, t); };
+
+/* ---- 7. トロフィー風の実績（銅・銀・金・プラチナ） ---- */
+const GOLD = ['charsAll', 'gachaAll', 'mailAll', 'visit30', 'worlds', 'abyss', 'fragAll'], SILVER = ['charsHalf', 'fav5', 'visit10', 'gachaSSR', 'daikichi', 'shindan', 'bday', 'season', 'regular', 'pair'];
+function gradeOf(k) { if (k === 'complete') return 'platinum'; const a = ACHS.find(x => x[0] === k); if (GOLD.includes(k) || (a && a[3])) return 'gold'; if (SILVER.includes(k)) return 'silver'; return 'bronze'; }
+const GRADE_JP = {bronze: 'ブロンズ', silver: 'シルバー', gold: 'ゴールド', platinum: 'プラチナ'};
+const CUP = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h12v2h3v3a5 5 0 0 1-4.6 5A6 6 0 0 1 13 15.9V18h3v2H8v-2h3v-2.1A6 6 0 0 1 7.6 12 5 5 0 0 1 3 7V4h3V2zm0 4H5v1a3 3 0 0 0 1.4 2.5A6 6 0 0 1 6 8V6zm12 0v2a6 6 0 0 1-.4 1.5A3 3 0 0 0 19 7V6h-1z"/><rect x="6" y="21" width="12" height="2"/></svg>';
+
+/* ---- 5. 訪問者レベル ---- */
+const LV_TITLE = ['迷いこんだ人', '旅人', '常連さん', '観測者', '物語の読み手', '顔なじみ', '共犯者', 'うちの子の友だち', '住人', '……もう、帰れない人'];
+function xpNow() {
+  const tr = ['SSR', 'SR', 'R'], pulls = Object.values(GA.got || {}).reduce((a, g) => a + tr.reduce((b, r) => b + (g[r] || 0), 0), 0);
+  return VISITS * 12 + AS.seen.filter(C).length * 6 + Object.keys(AS.got).length * 15 + pulls * 8 + Object.values(MAIL).filter(m => m.read).length * 6 + FAV.length * 4;
+}
+const lvOf = xp => Math.floor(Math.sqrt(xp / 18)) + 1, xpFor = lv => Math.pow(lv - 1, 2) * 18;
+const lvTitle = lv => LV_TITLE[Math.min(LV_TITLE.length - 1, Math.floor((lv - 1) / 3))];
+function checkLevel() {
+  const xp = xpNow(), lv = lvOf(xp), old = LS.get('oc-lv', 0);
+  if (!old) { LS.set('oc-lv', lv); return; }
+  if (lv <= old) return; LS.set('oc-lv', lv); if (lv >= 10) ach('lv10');
+  if (calm || document.querySelector('#op, #memeop, #bdop, #endop, .rgame, .gpop, .novel, .gover')) { setTimeout(() => { LS.set('oc-lv', old); checkLevel(); }, 2500); return; }
+  const st = [['HP', 8, 20], ['好奇心', 2, 6], ['観察力', 1, 5], ['勇気', 1, 4], ['うちの子愛', 3, 9]].map(([n, a, b]) => [n, a + Math.floor(Math.random() * (b - a + 1))]);
+  const o = document.createElement('div'); o.className = 'lvup'; o.setAttribute('role', 'status');
+  o.innerHTML = `<b>LEVEL UP!</b><p>Lv ${old} <i>▶</i> <strong>Lv ${lv}</strong></p><small>称号：${esc(lvTitle(lv))}</small><ul>${st.map(([n, v]) => `<li><span>${n}</span><em>+${v}</em></li>`).join('')}</ul>`;
+  document.body.appendChild(o); playSfx([[72, .08], [76, .08], [79, .08], [84, .1], [0, .05], [79, .08], [84, .35]], 'square');
+  setTimeout(() => o.classList.add('out'), 3200); setTimeout(() => o.remove(), 3700);
+}
+const _ach2 = ach;
+ach = k => { const had = AS.got[k]; _ach2(k); if (!had && AS.got[k]) setTimeout(checkLevel, 3800); };
+
+/* ---- プレイ時間 ---- */
+setInterval(() => { if (!document.hidden) LS.set('oc-play', (LS.get('oc-play', 0) || 0) + 10); }, 10000);
+const fmtPlay = s => { const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60); return `${h}:${String(m).padStart(2, '0')}`; };
+
+/* ---- 6. セーブポイント ---- */
+{ const ft = $('.ft'); if (ft) { const b = document.createElement('button'); b.className = 'savept'; b.setAttribute('aria-label', 'セーブポイント'); b.innerHTML = '<i></i><span>SAVE</span>'; ft.insertBefore(b, ft.firstChild); b.addEventListener('click', saveScreen); } }
+const PAGE_JP = {home: 'トップ', chars: 'キャラクター一覧', news: '更新履歴', worlds: '世界観', relations: '関係図', talks: '掛け合い', gallery: 'ギャラリー', prompts: '配布プロンプト', birthdays: '誕生日', compare: '2人比較', about: 'ABOUT', favs: 'お気に入り', collection: 'コレクション', shindan: 'うちの子診断', gacha: 'ガチャ', omikuji: 'おみくじ', mail: '手紙', debug: '確認用ページ', secret: '扉の向こう', abyss: '……'};
+function saveScreen() {
+  const h = location.hash.slice(1) || 'home', c = h.startsWith('c-') && C(h.slice(2)), w = h.startsWith('w-') && W(h.slice(2));
+  const place = c ? c.name + 'のページ' : w ? w.name : (PAGE_JP[h] || '？？？'), xp = xpNow(), lv = lvOf(xp), sv = LS.get('oc-save', null);
+  const nxt = xpFor(lv + 1), cur = xpFor(lv), pct = Math.min(100, (xp - cur) / Math.max(1, nxt - cur) * 100);
+  const o = document.createElement('div'); o.className = 'savew'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-label', 'セーブ');
+  o.innerHTML = `<div class="sw"><h3>冒険の記録</h3><div class="sv-slot"><div class="sl1"><b>SLOT 1</b><span>${esc(NM() || 'あなた')}</span><em>Lv ${lv}</em></div>
+    <div class="sl2"><span>称号：${esc(lvTitle(lv))}</span><span>プレイ時間 ${fmtPlay(LS.get('oc-play', 0) || 0)}</span></div>
+    <div class="sv-xpb"><i style="width:${pct.toFixed(0)}%"></i></div><div class="sl2"><span>EXP ${xp}</span><span>次のレベルまで ${Math.max(0, nxt - xp)}</span></div>
+    <div class="sl2"><span>会ったキャラ ${AS.seen.filter(C).length} / ${CHARS.length}</span><span>実績 ${Object.keys(AS.got).length} / ${ACHS.length}</span></div>
+    <div class="sl2"><span>いる場所：${esc(place)}</span>${sv ? `<span>前回のセーブ ${esc(sv.at)}</span>` : ''}</div></div>
+    <p class="sv-q">セーブしますか？</p><div class="sv-yn"><button data-sv="1" class="on">▶ はい</button><button data-sv="0">　いいえ</button></div></div>`;
+  document.body.appendChild(o); playSfx([[76, .06], [83, .12]], 'square');
+  const close = () => { o.classList.add('out'); setTimeout(() => o.remove(), 300); };
+  o.addEventListener('click', e => { const b = e.target.closest('[data-sv]');
+    if (!b) { if (e.target === o) close(); return; }
+    if (b.dataset.sv === '1') { const d = new Date(); LS.set('oc-save', {at: `${d.getMonth() + 1}/${d.getDate()} ${d.getHours()}:${String(d.getMinutes()).padStart(2, '0')}`, place}); ach('save');
+      o.querySelector('.sv-q').textContent = 'セーブしました！'; o.querySelector('.sv-yn').innerHTML = ''; playSfx([[72, .08], [79, .08], [84, .08], [88, .3]], 'triangle'); setTimeout(close, 1300); }
+    else close(); });
+}
+
+/* ---- 1. ボス登場（めめのページ） ---- */
+function bossFx(c, app) {
+  const o = document.createElement('div'); o.className = 'boss'; o.setAttribute('aria-hidden', 'true');
+  o.innerHTML = `<div class="bst t">${'<span>WARNING</span>'.repeat(8)}</div><div class="bst b">${'<span>WARNING</span>'.repeat(8)}</div><div class="bw"><i>!</i><b>WARNING</b><small>強大な気配が近づいてくる……</small></div><div class="bn"><small>BOSS</small><b>${esc(c.name)}</b><em>${esc(c.role || '')}</em><div class="hp"><span>HP</span><i></i></div></div>`;
+  document.body.appendChild(o); app.animate([{opacity: 0}, {opacity: 0, offset: .8}, {opacity: 1}], {duration: 3000});
+  playSfx([[69, .25], [62, .25], [69, .25], [62, .25], [69, .25], [62, .25]], 'sawtooth');
+  setTimeout(() => o.classList.add('two'), 1500); setTimeout(() => o.classList.add('out'), 2800); setTimeout(() => o.remove(), 3300);
+  setTimeout(revealVis, 2700); ach('boss');
+}
+
+/* ---- 2. ロード画面のTIPS ---- */
+const TIPS = () => (HT().tips) || ['ロゴは、ノックするもの。何度でも。', '丑三つ時には、気をつけて。', '「たすけて」と打ち込むと、誰かが答えてくれる。', '関係図の世界の名前は、下から順に。', '↑↑↓↓←→←→BA', 'ページの一番下の、もっと下に何かいる。', '何もしないで、待ってみると……', '同じ子に会いに行き続けると、気づかれる。', '404 は、3回たたいてみて。', '診断で、いちばん最後の答えばかり選ぶと……', 'ガチャのいちばん奥には、名前のないカードがある。', '時計の数字がそろう瞬間がある。', 'セーブは、フッターのクリスタルから。', '毎日来ると、手紙が届くかもしれない。', 'あの子のささやきは、どこかへ続いている。', 'ロゴを、長く見つめると……', '右上の小さな数字は、毎日ひとつずつ減っていく。', '夜中に開いていると、だれかが来る。'];
+function loadFx(app) {
+  const o = document.createElement('div'); o.className = 'loadg'; o.setAttribute('aria-hidden', 'true');
+  o.innerHTML = `<div class="lgc"><i></i></div><p class="lgt">NOW LOADING</p><div class="lgb"><i></i></div><p class="tip"><b>TIPS</b>${esc(pickOf(TIPS()))}</p>`;
+  document.body.appendChild(o); app.animate([{opacity: 0}, {opacity: 0, offset: .7}, {opacity: 1}], {duration: 1900});
+  setTimeout(() => o.classList.add('out'), 1500); setTimeout(() => o.remove(), 1900);
+}
+
+/* ---- 3. エンカウント ---- */
+function encounterFx(c, app) {
+  const o = document.createElement('div'); o.className = 'enc'; o.setAttribute('aria-hidden', 'true'); o.style.setProperty('--cc', c.color || '#ff8fbc');
+  const shards = Array.from({length: 14}, (_, i) => { const a = i / 14 * 360, x = (50 + Math.cos(a * Math.PI / 180) * 120).toFixed(0), y = (50 + Math.sin(a * Math.PI / 180) * 120).toFixed(0), a2 = (i + 1) / 14 * 360, x2 = (50 + Math.cos(a2 * Math.PI / 180) * 120).toFixed(0), y2 = (50 + Math.sin(a2 * Math.PI / 180) * 120).toFixed(0);
+    return `<i style="clip-path:polygon(50% 50%,${x}% ${y}%,${x2}% ${y2}%);--dx:${(Math.cos((a + 12) * Math.PI / 180) * 60).toFixed(0)}vw;--dy:${(Math.sin((a + 12) * Math.PI / 180) * 60).toFixed(0)}vh;--r:${(Math.random() * 120 - 60).toFixed(0)}deg"></i>`; }).join('');
+  o.innerHTML = `<div class="e-sh">${shards}</div><div class="e-bt"><div class="e-pl"></div><div class="e-ef">${fig(c)}</div><div class="e-tb"><p>野生の <b>${esc(c.name)}</b> が あらわれた！</p></div></div>`;
+  document.body.appendChild(o); app.animate([{opacity: 0}, {opacity: 0, offset: .85}, {opacity: 1}], {duration: 3200});
+  playSfx([[84, .04], [79, .04], [84, .04], [79, .04], [84, .04], [79, .04], [0, .1], [60, .1], [64, .1], [67, .1], [72, .3]], 'square');
+  setTimeout(() => o.classList.add('e-bt2'), 600); setTimeout(() => o.classList.add('out'), 2900); setTimeout(() => o.remove(), 3400);
+  setTimeout(revealVis, 2900); ach('encounter');
+}
+
+/* ---- 1〜3をページ切り替えに組みこむ ---- */
+let routeN = 0;
+const _specialFx = specialFx;
+specialFx = (h, w, app) => {
+  routeN++;
+  if (calm) return _specialFx(h, w, app);
+  const c = h.startsWith('c-') && C(h.slice(2));
+  if (c && c.id === 'meme' && FX3().boss !== false) { let seen = false; try { seen = sessionStorage.getItem('oc-boss') === '1'; } catch (e) {}
+    if (!seen || Math.random() < .25) { try { sessionStorage.setItem('oc-boss', '1'); } catch (e) {} lastWorld = w ? w.id : null; bossFx(c, app); return true; } }
+  if (c && FX3().encounter !== false && (Math.random() < .03 || window.__encNext)) { window.__encNext = false; lastWorld = w ? w.id : null; encounterFx(c, app); return true; }
+  if (FX3().tips !== false && routeN > 2 && (Math.random() < .1 || window.__tipNext)) { window.__tipNext = false; lastWorld = w ? w.id : null; loadFx(app); return true; }
+  return _specialFx(h, w, app);
+};
+
+/* ---- 4. GAME OVER ---- */
+let goT = null;
+function gameOver(why) {
+  if (document.querySelector('.gover')) return; ach('gameover');
+  const idle = document.getElementById('idle'); if (idle) { idle.remove(); idleOn = false; }
+  const o = document.createElement('div'); o.className = 'gover'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-label', 'GAME OVER');
+  o.innerHTML = `<b>${'GAME OVER'.split('').map((ch, i) => `<span style="--i:${i}">${ch === ' ' ? '&nbsp;' : ch}</span>`).join('')}</b><p class="go-why">${esc(why || '')}</p><p class="go-ct">CONTINUE?</p><div class="go-yn"><button data-go="1">▶ YES</button><button data-go="0">　NO</button></div>`;
+  document.body.appendChild(o); document.documentElement.style.overflow = 'hidden';
+  playSfx([[67, .3], [66, .3], [65, .3], [64, .8]], 'triangle');
+  const sel = v => o.querySelectorAll('[data-go]').forEach(b => { const on = b.dataset.go === v; b.textContent = (on ? '▶ ' : '　') + (b.dataset.go === '1' ? 'YES' : 'NO'); b.classList.toggle('on', on); });
+  sel('1');
+  o.addEventListener('pointerover', e => { const b = e.target.closest('[data-go]'); if (b) sel(b.dataset.go); });
+  o.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (!b) return;
+    const yes = b.dataset.go === '1'; o.querySelector('.go-ct').textContent = yes ? (NM() ? `……つづけるんだね、${NM()}` : '……つづけるんだね') : '……そう。でも、逃がさないよ';
+    o.querySelector('.go-yn').innerHTML = ''; playSfx(yes ? [[72, .1], [76, .1], [79, .3]] : [[60, .2], [59, .5]], 'square');
+    setTimeout(() => { o.classList.add('out'); document.documentElement.style.overflow = ''; setTimeout(() => o.remove(), 600); }, 1600); });
+}
+const _idleShow = idleShow;
+idleShow = f => { _idleShow(f); clearTimeout(goT); goT = setTimeout(() => { if (idleOn) gameOver('……ずっと、待ってたのに'); }, f === true && window.__goFast ? 3000 : 60000); };
+addEventListener('pointerdown', () => clearTimeout(goT), {passive: true});
+addEventListener('keydown', () => clearTimeout(goT));
+
+/* ---- 8. 選択肢 ---- */
+const GIFTS = ['クッキー', '花束', 'リボン', 'ホットミルク', 'ぬいぐるみ', '手紙', 'キャンディ', '紅茶の葉', '銀の指輪', '本'];
+function choiceFor(c) {
+  if (document.querySelector('.choice')) return;
+  const vis = document.querySelector(`.vis[data-vc="${c.id}"]`); if (!vis) return;
+  const o = document.createElement('div'); o.className = 'choice'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-label', 'どうする？');
+  o.innerHTML = `<p>${esc(c.short || c.name)}がこっちを見ている。どうする？</p><div>${[['talk', '話しかける'], ['gift', 'プレゼントを渡す'], ['stare', 'じっと見る']].map(([k, t]) => `<button data-ch="${k}">▶ ${t}</button>`).join('')}</div><button class="cx" data-ch="x" aria-label="閉じる">✕</button>`;
+  document.body.appendChild(o); requestAnimationFrame(() => o.classList.add('on')); playSfx([[79, .06], [84, .1]], 'square');
+  const close = () => { o.classList.remove('on'); setTimeout(() => o.remove(), 300); };
+  o.addEventListener('click', e => { const b = e.target.closest('[data-ch]'); if (!b) return; const k = b.dataset.ch; close(); if (k === 'x') return;
+    ach('choice'); const v = document.querySelector(`.vis[data-vc="${c.id}"]`); if (!v) return; const R = c.react || {}, m = c.id === 'meme';
+    if (k === 'talk') { speak(v); return; }
+    if (k === 'gift') { const g = pickOf(GIFTS); sayOn(v, R.gift || (m ? `${g}……？　ふふ、ずっと大事にするね。ずっと、ずっと` : pickOf([`${g}？　……ありがとう。大事にする`, `え、${g}！？　いいの？　うれしい……！`, `${g}……。べつに、もらってあげてもいいけど`])), 3600); playSfx([[76, .08], [81, .08], [88, .25]], 'triangle'); return; }
+    if (k === 'stare') sayOn(v, R.stare || (m ? '……わたしも、ずっと見てるよ' : pickOf(['……なに？　顔になにかついてる？', '……そんなに見られると、困るんだけど', 'ふふ、見とれちゃった？', '……………（目をそらした）'])), 3400);
+  });
+  addEventListener('hashchange', close, {once: true});
+}
+function gameRoute(h) {
+  const c = h.startsWith('c-') && C(h.slice(2));
+  if (c && !calm && (Math.random() < .3 || window.__choiceNext)) { window.__choiceNext = false; setTimeout(() => { if (location.hash === '#' + h) choiceFor(c); }, c.id === 'meme' ? 4200 : 2600); }
+  checkLevel();
+}
+
+/* ===================== ホラー系 ===================== */
+const nowHM = d => `${d.getHours()}時${String(d.getMinutes()).padStart(2, '0')}分`;
+const pageName = h => { const c = h.startsWith('c-') && C(h.slice(2)), w = h.startsWith('w-') && W(h.slice(2)); return c ? c.name + 'のページ' : w ? w.name + 'のページ' : (PAGE_JP[h] || (h === 'diary' ? 'この日記' : 'どこか')); };
+
+/* ---- 1. めめの観察日記：見たページと時間を記録している ---- */
+let LOG = LS.get('oc-log', []), curLog = null;
+function logRoute(h) {
+  const now = Date.now();
+  if (curLog) { curLog.d = Math.round((now - curLog.t) / 1000); }
+  curLog = {t: now, h, d: 0}; LOG.push(curLog); LOG = LOG.slice(-80); LS.set('oc-log', LOG);
+}
+addEventListener('pagehide', () => { if (curLog) { curLog.d = Math.round((Date.now() - curLog.t) / 1000); LS.set('oc-log', LOG); } });
+function diaryNote(e) {
+  const d = new Date(e.t), h = d.getHours(), c = e.h.startsWith('c-') && C(e.h.slice(2));
+  if (e.h === 'c-meme') return 'わたしのページ。……うれしかった。';
+  if (e.h === 'diary') return '……この日記を、見つけたんだね。';
+  if (h >= 1 && h < 5) return 'こんな夜中に。眠れないの？';
+  if (e.d > 180) return c ? `ずいぶん長く見てたね。${c.short || c.name}のこと、そんなに好きなの？　……妬けちゃう。` : 'ずいぶん長く、そこにいたね。';
+  if (e.h === 'gacha') return 'ガチャを引いてた。……わたしが出ればいいのに。';
+  if (e.h === 'mail') return '手紙を読んでた。わたしの手紙も、読んでくれた？';
+  if (e.h === 'favs') return 'お気に入りを見てた。そこに、わたしはいる？';
+  if (e.d > 0 && e.d < 4) return 'すぐに、どこかへ行っちゃった。';
+  return '';
+}
+function diaryPage() {
+  ach('diary'); const nm = NM() || 'あなた', groups = {};
+  LOG.filter(e => e.h).forEach(e => { const d = new Date(e.t), k = `${d.getMonth() + 1}月${d.getDate()}日`; (groups[k] = groups[k] || []).push(e); });
+  const fmtD = s => s >= 60 ? `${Math.floor(s / 60)}分${s % 60}秒` : `${s}秒`;
+  const days = Object.entries(groups).slice(-5);
+  return `<section class="sec diary" style="padding-top:140px"><div class="dbook"><h1>かんさつにっき</h1><p class="dsub">── めめ</p>
+  ${days.map(([day, es]) => `<h2>${day}</h2>${es.slice(-14).map(e => { const n = diaryNote(e); return `<p><time>${nowHM(new Date(e.t))}</time>${esc(nm)}は、${esc(pageName(e.h))}を${e === curLog ? '見ている。' : `開いた。${e.d ? fmtD(e.d) + '、見ていた。' : ''}`}${n ? `<em>${esc(n)}</em>` : ''}</p>`; }).join('')}`).join('')}
+  <p class="dend">……いまも、見てるよ。${esc(nm)}が、この日記を読んでいるところも。</p></div></section>`;
+}
+
+/* ---- 2. 懐中電灯（夜、ときどき停電する） ---- */
+let darkOn = false;
+function blackout() {
+  if (darkOn || calm || document.querySelector('#op, #memeop, .boss, .loadg, .enc, .gover')) return; darkOn = true;
+  const m = C('meme') || CHARS[0], o = document.createElement('div'); o.id = 'dark'; o.setAttribute('aria-hidden', 'true');
+  const things = Array.from({length: 3}, () => `<div class="dthing" style="left:${(10 + Math.random() * 70).toFixed(0)}vw;top:${(20 + Math.random() * 50).toFixed(0)}vh">${fig({...m, image: m.image})}</div>`).join('') + Array.from({length: 6}, () => `<i class="deye" style="left:${(Math.random() * 90 + 3).toFixed(0)}vw;top:${(Math.random() * 80 + 10).toFixed(0)}vh"></i>`).join('');
+  o.innerHTML = `<div class="dthings">${things}</div><div class="dmask"></div><p class="dmsg">……停電？</p><button class="dsw" data-dsw>明かりをつける</button>`;
+  document.body.appendChild(o); ach('blackout'); playSfx([[40, .08], [0, .1], [38, .3]], 'sawtooth');
+  const mv = (x, y) => { o.style.setProperty('--lx', x + 'px'); o.style.setProperty('--ly', y + 'px'); };
+  mv(innerWidth / 2, innerHeight / 2);
+  const pm = e => mv(e.clientX, e.clientY), tm = e => { const t = e.touches[0]; if (t) mv(t.clientX, t.clientY); };
+  addEventListener('pointermove', pm, {passive: true}); addEventListener('touchmove', tm, {passive: true}); addEventListener('pointerdown', pm, {passive: true});
+  const end = () => { if (!o.isConnected) return; o.classList.add('on2'); setTimeout(() => { o.remove(); darkOn = false; removeEventListener('pointermove', pm); removeEventListener('touchmove', tm); removeEventListener('pointerdown', pm); }, 900); };
+  o.querySelector('[data-dsw]').addEventListener('click', e => { e.stopPropagation(); o.querySelector('.dmsg').textContent = NM() ? `……${NM()}、こっちだよ` : '……こっちだよ'; o.querySelector('[data-dsw]').remove(); setTimeout(end, 1400); });
+  setTimeout(() => o.querySelector('.dmsg') && (o.querySelector('.dmsg').textContent = '……だれか、いる？'), 6000);
+  setTimeout(end, 25000);
+}
+
+/* ---- 3. ノック（夜中に、ときどき） ---- */
+function knockSound() {
+  try { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return; sfxCtx = sfxCtx || (typeof BGM !== 'undefined' && BGM.ctx) || new AC(); const c = sfxCtx; c.resume && c.resume();
+    [0, .32].forEach(dt => { const t = c.currentTime + .05 + dt, o = c.createOscillator(), g = c.createGain(), lp = c.createBiquadFilter(); o.type = 'sine'; o.frequency.setValueAtTime(120, t); o.frequency.exponentialRampToValueAtTime(55, t + .12); lp.type = 'lowpass'; lp.frequency.value = 400;
+      g.gain.setValueAtTime(.7, t); g.gain.exponentialRampToValueAtTime(.001, t + .18); o.connect(lp); lp.connect(g); g.connect(c.destination); o.start(t); o.stop(t + .2); }); } catch (e) {}
+}
+function knock() {
+  if (document.querySelector('.knock') || document.hidden || calm) return;
+  knockSound(); document.documentElement.classList.add('knocked'); setTimeout(() => document.documentElement.classList.remove('knocked'), 700);
+  const o = document.createElement('button'); o.className = 'knock'; o.innerHTML = 'コン、コン。<br><b>……あけて</b>'; document.body.appendChild(o); ach('knock');
+  setTimeout(() => { knockSound(); }, 2400);
+  o.addEventListener('click', () => { o.remove(); const f = document.createElement('div'); f.className = 'kopen'; f.setAttribute('aria-hidden', 'true'); f.innerHTML = `<b>${NM() ? `……ずっと、そこにいたよ。${esc(NM())}` : '……ずっと、そこにいたよ'}</b>`; document.body.appendChild(f); setTimeout(() => f.remove(), 2200); });
+  setTimeout(() => o.remove(), 9000);
+}
+setInterval(() => { const h = new Date().getHours(); if (h < 4 && Math.random() < .2) knock(); }, 240000);
+
+/* ---- 4. カウントダウン（はじめて来た日から7日） ---- */
+const FIRST = (() => { let f = LS.get('oc-first', 0); if (!f) { f = Date.now(); LS.set('oc-first', f); } return f; })();
+const daysLeft = () => { const a = new Date(FIRST), b = new Date(); a.setHours(0, 0, 0, 0); b.setHours(0, 0, 0, 0); return Math.max(0, 7 - Math.round((b - a) / 86400000)); };
+{ const n = daysLeft(); if (n < 7) { const a = document.createElement('a'); a.id = 'cdn'; a.href = '#countdown'; a.setAttribute('aria-label', '……'); a.textContent = n ? String(n) : '♡'; document.body.appendChild(a); } }
+function countdownPage() {
+  const n = daysLeft(), m = C('meme') || CHARS[0], nm = NM();
+  if (n > 0) return `<section class="cdp"><p class="cl">あと</p><b class="cn">${n}</b><p class="cl">日</p><p class="cm">${n === 1 ? '……明日だね。' : n <= 3 ? '……もうすぐ。' : '……まだ、待っててね。'}</p></section>`;
+  ach('day7');
+  return `<section class="cdp z"><b class="cn">0</b><div class="cf">${fig(m)}</div><p class="cm">……やっと、会えるね。${nm ? esc(nm) + '。' : ''}<br>七日間、ずっと見てた。<br>これからは、ずっと一緒。</p><a class="more" href="#home">……うん</a></section>`;
+}
+
+/* ---- 5. 鏡の世界（ロゴを長押し） ---- */
+{ let lt = null; const logo = document.querySelector('.logo');
+  if (logo) { const start = () => { lt = setTimeout(() => { lt = 'done'; mirror(); }, 1500); }, stop = () => { if (lt !== 'done') clearTimeout(lt); };
+    logo.addEventListener('pointerdown', start); ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => logo.addEventListener(ev, stop));
+    logo.addEventListener('click', e => { if (lt === 'done') { e.preventDefault(); e.stopImmediatePropagation(); lt = null; } }, true);
+    logo.addEventListener('contextmenu', e => e.preventDefault()); } }
+function mirror(force) {
+  const on = force !== undefined ? force : !document.documentElement.classList.contains('mirror');
+  if (!calm) { const f = document.createElement('div'); f.className = 'mflash'; f.setAttribute('aria-hidden', 'true'); f.innerHTML = `<b>${on ? '……鏡の、向こう側' : '……こちら側'}</b>`; document.body.appendChild(f); setTimeout(() => f.remove(), 1400); }
+  setTimeout(() => { setMode('mirror', on); try { sessionStorage.setItem('oc-mirror', on ? '1' : '0'); } catch (e) {} if (on) ach('mirror'); route(true); }, calm ? 0 : 500);
+}
+try { if (sessionStorage.getItem('oc-mirror') === '1') document.documentElement.classList.add('mirror'); } catch (e) {}
+{ const b = document.createElement('button'); b.className = 'mexit'; b.textContent = '鏡から出る'; b.addEventListener('click', () => mirror(false)); document.body.appendChild(b); }
+const MIRROR_ADD = ['……でも、ほんとうは、ちがう。', '……鏡には、映らない。', '……あなたの後ろに、だれかいる。', '……ここでは、だれも笑っていない。', '……名前を、呼ばないで。'];
+function mirrorize() {
+  if (!document.documentElement.classList.contains('mirror')) return;
+  const rev = s => [...s].reverse().join('');
+  document.querySelectorAll('#app .info h1, #app .cc .nm b, #app .sh .e').forEach(el => { if (!el.dataset.mr) { el.dataset.mr = 1; el.textContent = rev(el.textContent); } });
+  document.querySelectorAll('#app .catch').forEach(el => { if (!el.dataset.mr) { el.dataset.mr = 1; el.textContent = el.textContent.replace(/[」」]?$/, '') + '　' + pickOf(MIRROR_ADD); } });
+  document.querySelectorAll('#app .prof dd').forEach(el => { if (!el.dataset.mr && Math.random() < .5) { el.dataset.mr = 1; el.textContent = [...el.textContent].map(ch => Math.random() < .4 ? '■' : ch).join(''); } });
+  document.querySelectorAll('#app .info > p:not(.catch):not(.whisper)').forEach((el, i) => { if (!el.dataset.mr && i % 2 === 0) { el.dataset.mr = 1; el.textContent += ' ' + pickOf(MIRROR_ADD); } });
+  document.querySelectorAll('#app .bub').forEach(el => { if (!el.dataset.mr && Math.random() < .35) { el.dataset.mr = 1; el.textContent = pickOf(['……', '……たすけて', '……ここから、出して', '……見ないで']); } });
+}
+
+function horrorRoute(h) {
+  logRoute(h); mirrorize();
+  if (h === 'c-meme') setTimeout(() => { const w = document.querySelector('#app .whisper'); if (w) { w.classList.add('dlink'); w.setAttribute('role', 'link'); w.tabIndex = 0; } }, 50);
+  const hr = new Date().getHours();
+  if (!calm && ((hr >= 22 || hr < 4) && Math.random() < .06 || document.documentElement.classList.contains('ushi') && Math.random() < .15)) setTimeout(blackout, 1800);
+}
+$('#app').addEventListener('click', e => { if (e.target.closest('.whisper.dlink')) location.hash = 'diary'; });
+
+const pages = {diary: diaryPage, countdown: countdownPage, gacha: gachaPage, omikuji: kujiPage, mail: mailPage, debug: debugPage, abyss: abyssPage, favs: favsPage, collection: collectionPage, shindan: shindanPage, home, news: newsPage, talks: talksPage, chars: charsPage, worlds: worldsPage, relations: relPage, gallery: galPage, prompts: promptsPage, about: aboutPage, birthdays: birthdaysPage, compare: comparePage, secret: secretPage};
 let isHome = true, routed = false;
 function route(keep) {
   if (ro) { ro.disconnect(); ro = null; }
