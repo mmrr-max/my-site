@@ -1255,6 +1255,10 @@ html.april .kvt h1{display:inline-block;transform:rotate(180deg)}
 @keyframes dnm{0%,45%{opacity:0;letter-spacing:.6em}65%,85%{opacity:1;letter-spacing:.24em}100%{opacity:0}}
 html.lite .wfx-doors .dc{filter:none}
 </style>
+<style>
+/* トップの更新履歴：飾り線が並びの1マスを占領して崩れていたのを修正 */
+.nwrap::before{grid-column:1/-1}
+</style>
 <main id="app"></main>
 <div class="lb" id="lb" role="dialog" aria-modal="true"></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
