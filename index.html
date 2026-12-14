@@ -1909,6 +1909,7 @@ html.retro .more:hover,html.retro .more:focus-visible{background:#fff!important;
 #rcrt::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(255,255,255,.03),transparent 30%);animation:rflick 4s steps(2) infinite}
 @keyframes rcrton{0%{opacity:0;transform:scaleY(.02)}50%{opacity:1;transform:scaleY(.04) scaleX(1)}100%{transform:none}}
 @keyframes rflick{50%{opacity:.6}}
+@media(pointer:coarse),(max-width:720px){html.retro #rcrt{border-radius:0!important;box-shadow:none;background:radial-gradient(ellipse at 50% 50%,transparent 60%,rgba(0,0,0,.3) 100%)}}
 html.retro #app p,html.retro #app dd,html.retro #app li,html.retro #app h2,html.retro #app h3{text-shadow:1px 0 rgba(255,60,60,.35),-1px 0 rgba(60,255,255,.3)}
 /* 3. 色数 */
 html.pal-gb #app,html.pal-gb .hd,html.pal-gb .ft{filter:url(#pal-gb)}html.pal-gb body{background:#0f380f}
