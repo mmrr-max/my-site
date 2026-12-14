@@ -1515,6 +1515,9 @@ html.ura #eyes .ey{stroke:#ff2a4d}
 .news li.redact time,.news li.redact .ct,.news li.redact .tt{color:#000!important;background:#000!important;text-shadow:none}
 .news li.redact .ct{border-color:#000}
 .news li.redact:hover .tt{background:#1a0006!important}
+#drainb{position:fixed;z-index:94;right:16px;bottom:84px;padding:8px 14px;font:inherit;font-size:12px;letter-spacing:.1em;color:var(--sub);background:color-mix(in srgb,var(--bg) 85%,transparent);border:1px solid var(--line);cursor:pointer;animation:mmin 1.5s both}
+#drainb[hidden]{display:none}
+html.pad #drainb{bottom:250px}
 #drain{position:fixed;inset:0;z-index:93;pointer-events:none;background:#808080;mix-blend-mode:saturation;opacity:0;transition:opacity 5s linear}
 html.fri13 #drain{opacity:.45!important}
 .cc.stranger{filter:none}
@@ -3020,7 +3023,7 @@ function debugPage() {
   ${G('EFFECT ／ 演出その3', [B('cut', 'カットイン', 'キャラページへ'), ...Object.entries(WFX).map(([id, k]) => B('wfx-' + id, (W(id) || {}).name || id, '世界観の切り替え：' + k)), B('idle', '放置したときの演出', '何か操作すると消えます'), B('day-fri13', '13日の金曜日', '読み込み直します'), B('day-april', 'エイプリルフール', '読み込み直します'), B('day-off', '特別な日を元に戻す', '読み込み直します')])}
   ${G('HIDDEN 2 ／ 隠し要素その2', [B('h-thief', '盗らないで', '画像の長押し・右クリック'), B('h-regular', '同じ子を10回', '莉子のページで再生'), B('h-retro', 'レトロモード 切り替え', '↑↑↓↓←→←→BA'), B('rt-pal', 'レトロ：いろ切り替え', 'レトロモード中'), B('rt-jm', 'レトロ：ふっかつのじゅもん', ''), B('rt-stg', 'レトロ：シューティング', ''), B('rt-msg', 'レトロ：メッセージ', ''), B('rt-items', 'レトロ：宝箱をリセット', ''), B('rt-pad', 'レトロ：コントローラー', 'PCでも出す'), B('h-word', '秘密の検索ワード', '「たすけて」で検索'), B('h-shadow', '診断の隠し結果', '全部4番目を選ぶ'), B('h-pair', '特別な組み合わせ', '莉子と陽太を比べる'), B('h-door', '関係図の扉', '見出しを下から順に'), B('h-zoro', 'ゾロ目（4:44）', '読み込み直します')])}
   ${G('PLAY ／ 遊べるもの', [B('p-gacha', 'ガチャをもう一回', '今日の分をリセット'), B('p-ssr', 'SSRを引く', 'かならずSSR'), B('p-kuji', 'おみくじをもう一回', '今日の分をリセット'), B('p-novel', 'ノベル風に読む', '最初の掛け合い'), B('p-mail', '手紙を全部届ける', '条件を無視して届く'), B('p-mailx', '手紙をリセット', '届いた記録を消す')])}
-  ${G('EERIE ／ 不穏系', [B('e-eyes', '増えていく目', '来た回数を30回にする'), B('e-bug', '文字化け', '今すぐ1回'), B('e-redact', '黒塗りの更新履歴', '更新履歴で表示'), B('e-drain', '色が抜けていく', 'すぐに色を抜く'), B('e-stranger', '知らない子', '一覧に混ぜる'), B('e-cursed', '呪いのカード', 'ガチャで引く'), B('e-anon', '差出人不明の手紙', 'すぐ届く'), B('e-name', '名前を聞く手紙', 'すぐ届く'), B('e-nameclr', '名前を忘れさせる', '教えた名前を消す'), B('e-deep', 'ページの底の底', 'トップの底へ'), B('e-back', '戻れない', '次に「戻る」を押したとき')])}
+  ${G('EERIE ／ 不穏系', [B('e-eyes', '増えていく目', '来た回数を30回にする'), B('e-bug', '文字化け', '今すぐ1回'), B('e-redact', '黒塗りの更新履歴', '更新履歴で表示'), B('e-drain', '色が抜けていく', 'すぐに色を抜く'), B('e-drain0', '色を元に戻す', ''), B('e-stranger', '知らない子', '一覧に混ぜる'), B('e-cursed', '呪いのカード', 'ガチャで引く'), B('e-anon', '差出人不明の手紙', 'すぐ届く'), B('e-name', '名前を聞く手紙', 'すぐ届く'), B('e-nameclr', '名前を忘れさせる', '教えた名前を消す'), B('e-deep', 'ページの底の底', 'トップの底へ'), B('e-back', '戻れない', '次に「戻る」を押したとき')])}
   ${G('GAME ／ ゲーム風の演出', [B('g-boss', 'ボス登場', 'めめのページへ'), B('g-tips', 'ロード画面のTIPS', '次のページ移動で'), B('g-enc', 'エンカウント', '莉子のページへ'), B('g-over', 'GAME OVER', '今すぐ'), B('g-lv', 'レベルアップ', 'レベルを1つ下げて再計算'), B('g-save', 'セーブ画面', 'フッターのクリスタルと同じ'), B('g-trophy', 'トロフィー', '銅・銀・金・プラチナを順に'), B('g-choice', '選択肢', '陽太のページで')])}
   ${G('HORROR ／ ホラー系', [B('h2-diary', '観察日記', '#diary を開く'), B('h2-dark', '停電（懐中電灯）', '今すぐ'), B('h2-knock', 'ノック', '今すぐ'), B('h2-cd', 'カウントダウン', '残り日数を見る'), B('h2-cd0', 'カウントダウン 0日目', 'はじめて来た日を7日前にする'), B('h2-mirror', '鏡の世界 切り替え', 'ロゴ長押しと同じ'), B('h2-scare', 'ジャンプスケア（ランダム）', '大きな音が鳴ります'), B('h2-sc-text', 'ジャンプスケア：文字', 'みつけたで埋め尽くす'), B('h2-sc-crack', 'ジャンプスケア：画面が割れる', 'ひび→破片'), B('h2-sc-err', 'ジャンプスケア：偽エラー', '読み込み失敗画面'), B('h2-sc-char', 'ジャンプスケア：キャラが壊れる', '立ち絵が迫る'), B('h2-sc-call', 'ジャンプスケア：偽の着信', '応答／拒否'), B('h2-sc-type', 'ジャンプスケア：勝手に入力', 'ずっとみてる'), B('h2-sc-knock', 'ジャンプスケア：画面を叩く', 'だんだん激しく'), B('h2-sc-sound', 'ジャンプスケア：音だけ', '無音→ささやき'), B('h2-ask', 'はじめの注意書き', 'もう一度出す')])}
   ${G('EVENT ／ イベント', [B('bday', '誕生日の演出', '莉子の誕生日として表示'), B('ending', 'エンディング', '全解除のスタッフロール'), B('gold', '金のしるし 切り替え', '全解除のごほうび'), B('ach', '実績のお知らせ', 'ためしに1つ出す')])}
@@ -3080,6 +3083,7 @@ $('#app').addEventListener('click', e => {
   else if (k === 'e-eyes') { LS.set('oc-visits', 30); try { sessionStorage.setItem('oc-v', '1'); } catch (x) {} location.reload(); }
   else if (k === 'e-bug') { const el = [...document.querySelectorAll('#app .dbb span')].find(x => x.getBoundingClientRect().top > 80 && x.getBoundingClientRect().bottom < innerHeight); if (el) { const o = el.textContent; el.textContent = [...o].map((c, i) => i % 2 ? KANJI_BUG[i % KANJI_BUG.length] : c).join(''); el.classList.add('mojibake'); setTimeout(() => { el.textContent = o; el.classList.remove('mojibake'); }, 380); } }
   else if (k === 'e-redact') { location.hash = 'news'; setTimeout(() => redactNews(true), 600); }
+  else if (k === 'e-drain0') { drainReset(); toast('色を元に戻しました'); }
   else if (k === 'e-drain') { window.__drainSkip = -20 * 60000; toast('数秒で色が抜けます'); }
   else if (k === 'e-stranger') { location.hash = 'chars'; setTimeout(() => strangerCard(true), 600); }
   else if (k === 'e-cursed') { GA.last = ''; GA.today = null; saveGA(); window.__curse = true; location.hash = 'gacha'; setTimeout(() => gachaPull(), 600); }
@@ -3672,9 +3676,12 @@ $('#app').addEventListener('click', e => { if (e.target.closest('[data-redact]')
 
 /* ---- 4. 開いたまま10分たつと、色が抜けていく ---- */
 { const dr = document.createElement('div'); dr.id = 'drain'; dr.setAttribute('aria-hidden', 'true'); document.body.appendChild(dr); if (!document.documentElement.classList.contains('fri13')) dr.style.display = 'none';
-  const t0 = Date.now(), MIN = 60000; let said = false;
+  let t0 = Date.now(); const MIN = 60000; let said = false;
+  const rb = document.createElement('button'); rb.id = 'drainb'; rb.type = 'button'; rb.textContent = '色をもどす'; rb.hidden = true; document.body.appendChild(rb);
+  window.drainReset = () => { t0 = Date.now(); window.__drainSkip = 0; said = false; dr.style.transition = 'opacity 1.2s ease-out'; dr.style.opacity = 0; rb.hidden = true; setTimeout(() => { dr.style.transition = ''; if (!document.documentElement.classList.contains('fri13')) dr.style.display = 'none'; }, 1300); };
+  rb.addEventListener('click', () => { drainReset(); toast(NM() ? `……まだ、見ててくれるの？　${NM()}` : '……まだ、見ててくれるの？'); });
   setInterval(() => { if (document.hidden) return; const m = (Date.now() - t0 - (window.__drainSkip || 0)) / MIN; const v = m < 10 || H0() ? 0 : Math.min(.88, (m - 10) / 10 * .88);
-    dr.style.display = v || document.documentElement.classList.contains('fri13') ? '' : 'none'; dr.style.opacity = v.toFixed(3); if (v > .5 && !said) { said = true; ach('drain'); toast(NM() ? `……${NM()}の色、なくなっちゃうね` : '……色、なくなっちゃうね'); } }, 5000); }
+    dr.style.display = v || document.documentElement.classList.contains('fri13') ? '' : 'none'; dr.style.opacity = v.toFixed(3); rb.hidden = v < .15; if (v > .5 && !said) { said = true; ach('drain'); toast(NM() ? `……${NM()}の色、なくなっちゃうね` : '……色、なくなっちゃうね'); } }, 5000); }
 
 /* ---- 5. 知らない子 ---- */
 function strangerCard(force) {
