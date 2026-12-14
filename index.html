@@ -1214,7 +1214,6 @@ html.lite .wfx-magic svg{filter:none}
 #idle.bye .dk{opacity:0;transition:opacity .7s}
 #idle.bye .iw{opacity:1;transition:opacity .4s .3s;opacity:0}
 /* 9. 特別な日 */
-html.fri13 body{filter:saturate(.55) contrast(1.05)}
 html.fri13 #sky{opacity:1!important;mix-blend-mode:multiply!important;background:radial-gradient(ellipse at 50% 40%,transparent 30%,rgba(90,0,10,.5))!important}
 html.fri13 .logo b{animation:flick 4s infinite}
 @keyframes flick{0%,92%,100%{opacity:1}93%,95%{opacity:.2}94%,96%{opacity:1}}
@@ -1351,6 +1350,199 @@ html.zoro .logo b,html.zoro .sh .e{animation:flick 1.6s infinite}
 @keyframes crtOff{0%{background:rgba(0,0,0,0)}30%{background:#000}100%{background:#000}}
 @keyframes crtOffL{0%{transform:scaleY(80);opacity:0}40%{transform:scaleY(1);opacity:1}80%{transform:scaleX(.02)}100%{transform:scaleX(0);opacity:0}}
 </style>
+<style>
+/* ===== ガチャ ===== */
+.gbox{display:grid;justify-items:center;gap:14px;margin:26px 0 10px}
+.gpull{position:relative;width:min(260px,70vw);aspect-ratio:3/4;border:2px solid var(--accent);border-radius:14px;cursor:pointer;color:#fff;font:inherit;background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--accent) 50%,transparent),transparent 60%),repeating-conic-gradient(from 0deg,color-mix(in srgb,var(--acc2) 70%,#000) 0 10deg,color-mix(in srgb,var(--acc2) 40%,#000) 10deg 20deg);box-shadow:0 0 30px color-mix(in srgb,var(--accent) 40%,transparent),inset 0 0 0 8px rgba(0,0,0,.3);animation:gpb 2s ease-in-out infinite}
+@keyframes gpb{50%{transform:translateY(-6px);box-shadow:0 0 50px color-mix(in srgb,var(--accent) 60%,transparent),inset 0 0 0 8px rgba(0,0,0,.3)}}
+.gpull span{display:block;font:700 40px "Cinzel Decorative",serif;letter-spacing:.12em;text-shadow:0 0 16px var(--accent)}
+.gpull small{display:block;margin-top:6px;letter-spacing:.2em}
+.gcard{position:relative;width:min(260px,70vw);aspect-ratio:3/4.4;border-radius:14px;padding:8px;background:linear-gradient(135deg,#d8d8e0,#8a8a98,#e8e8f0);box-shadow:0 18px 40px rgba(0,0,0,.5);overflow:hidden}
+.gcard.r-sr{background:linear-gradient(135deg,#ffe9a8,#b8862a,#fff3c8,#a87824)}
+.gcard.r-ssr{background:conic-gradient(from 0deg,#ff8fbc,#ffd98a,#9fe3ff,#c9a6ff,#ff8fbc);animation:hol 3s linear infinite}
+@keyframes hol{to{filter:hue-rotate(360deg)}}
+.gin{position:relative;height:100%;border-radius:8px;overflow:hidden;background:radial-gradient(circle at 50% 35%,color-mix(in srgb,var(--cc) 55%,#fff),color-mix(in srgb,var(--cc) 35%,#1a1018) 75%);display:flex;flex-direction:column}
+.gcard.r-ssr .gin{animation:hol 3s linear infinite reverse}
+.grar{position:absolute;z-index:2;top:8px;left:10px;font:700 20px "Cinzel Decorative",serif;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.4),0 0 10px rgba(255,255,255,.6)}
+.gfig{flex:1;min-height:0;display:flex;justify-content:center;align-items:flex-end}
+.gfig .fg{height:100%;width:auto;max-width:100%;object-fit:contain;object-position:bottom}
+.gnm{padding:8px 10px;background:rgba(10,6,10,.72);color:#fff;text-align:center}
+.gnm small{display:block;font:700 10px "Cinzel Decorative",serif;letter-spacing:.14em;opacity:.8}
+.gnm b{font-size:16px}
+.gln{margin:0;padding:0 10px 10px;background:rgba(10,6,10,.72);color:#ffe3ee;font-size:12px;text-align:center;line-height:1.6}
+.gholo{position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.55) 48%,transparent 60%);background-size:250% 100%;animation:shine 3.2s ease-in-out infinite;mix-blend-mode:overlay}
+.gcard.r-r .gholo{display:none}
+@keyframes shine{0%{background-position:150% 0}60%,100%{background-position:-60% 0}}
+.gnext{color:var(--sub);font-size:13px;text-align:center}
+.gbook{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:10px}
+.gb{position:relative;text-decoration:none;display:block}
+.gb .th{width:100%;aspect-ratio:1;height:auto;display:grid;place-items:center;font:700 20px "Cinzel Decorative",serif;color:var(--sub)}
+.gb.unk .th{background:var(--card);border:1px dashed var(--line);border-radius:50%}
+.gb em{position:absolute;right:-2px;bottom:-2px;font:700 10px "Cinzel Decorative",serif;font-style:normal;padding:1px 5px;border-radius:999px;background:#9a9aa8;color:#fff}
+.gb.r-sr em{background:#b8862a}.gb.r-ssr em{background:linear-gradient(90deg,#ff8fbc,#9fe3ff,#c9a6ff)}
+.gb.r-ssr .th{box-shadow:0 0 0 2px #fff,0 0 14px #ff8fbc}
+.gpop{position:fixed;inset:0;z-index:95;display:grid;place-items:center;align-content:center;gap:18px;background:radial-gradient(circle,rgba(40,10,30,.85),rgba(5,2,6,.96));perspective:1200px;cursor:pointer;animation:mmin .3s both}
+.gpop.out{animation:mmout .4s both}
+.gflip{position:relative;width:min(260px,70vw);aspect-ratio:3/4.4;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.3,1.4,.4,1);animation:gfl 1.4s ease-in-out infinite}
+@keyframes gfl{50%{translate:0 -8px}}
+.gpop.open .gflip{transform:rotateY(180deg);animation:none}
+.gback,.gfront{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.gfront{transform:rotateY(180deg)}
+.gfront .gcard{width:100%}
+.gback{display:grid;place-items:center;align-content:center;gap:6px;border-radius:14px;border:3px solid #fff;color:#fff;background:repeating-conic-gradient(from 0deg,#3a1028 0 10deg,#2a0a1c 10deg 20deg);box-shadow:0 0 40px var(--gl,#ff8fbc)}
+.gback span{font-size:64px;line-height:1;text-shadow:0 0 20px var(--gl,#ff8fbc)}
+.gback small{letter-spacing:.3em;font-size:12px}
+.gpop.r-r{--gl:#c8c8d8}.gpop.r-sr{--gl:#ffd36a}.gpop.r-ssr{--gl:#ff8fbc}
+.gpop.r-ssr .gback{animation:hol 1.2s linear infinite;box-shadow:0 0 60px #ff8fbc,0 0 120px #9fe3ff}
+.ghint{margin:0;color:#fff;letter-spacing:.3em;font-size:14px}
+.gpop.r-ssr.open .ghint{font:700 26px "Cinzel Decorative",serif;background:linear-gradient(90deg,#ff8fbc,#ffd98a,#9fe3ff,#c9a6ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* ===== おみくじ ===== */
+.kbox{display:grid;justify-items:center;margin:30px 0}
+.kshake{display:grid;justify-items:center;gap:14px;background:none;border:0;color:var(--ink);font:inherit;cursor:pointer}
+.kbx{position:relative;width:110px;height:170px;border-radius:10px;background:linear-gradient(90deg,#7a1a2a,#b3243f 50%,#7a1a2a);box-shadow:inset 0 0 0 4px #e8c66a,0 12px 30px rgba(0,0,0,.4)}
+.kbx::before{content:"御\A神\A籤";white-space:pre;position:absolute;inset:0;display:grid;place-items:center;color:#fff3d6;font:800 22px/1.25 "Shippori Mincho",serif}
+.kbx i{position:absolute;left:50%;top:-2px;width:8px;height:40px;margin-left:-4px;background:#e8d8b0;border-radius:3px;transform:translateY(20px);opacity:0}
+.kshake.go .kbx{animation:kshk .18s 6 ease-in-out}
+.kshake.go .kbx i{animation:kstk .5s 1.05s both}
+@keyframes kshk{25%{rotate:-14deg}75%{rotate:14deg}}
+@keyframes kstk{to{transform:translateY(-34px);opacity:1}}
+.kshake b{letter-spacing:.2em}
+.kres{display:grid;justify-items:center;margin:24px 0}
+.kpaper{position:relative;width:min(380px,100%);padding:26px 26px 22px;background:#fbf6ea;color:#3b2c18;border-radius:4px;box-shadow:0 14px 34px rgba(0,0,0,.4);text-align:center;animation:kin .7s cubic-bezier(.2,.9,.3,1.2) both;background-image:linear-gradient(#fbf6ea,#f3e8cc)}
+.kpaper::before{content:"";position:absolute;inset:8px;border:1px solid #b3243f;pointer-events:none}
+@keyframes kin{from{opacity:0;transform:translateY(-30px) scaleY(.2)}}
+.kpaper small{display:block;font-size:12px;letter-spacing:.2em;color:#8c7652}
+.kf{display:block;font:800 clamp(54px,16vw,80px)/1.2 "Shippori Mincho",serif;color:#b3243f;letter-spacing:.1em;margin:6px 0 10px}
+.f-0 .kf{color:#c9962e;text-shadow:0 0 18px rgba(232,198,106,.8)}
+.f-5 .kf{color:#3b2c18}
+.kby{display:flex;align-items:center;gap:12px;text-align:left;padding:12px 0;border-top:1px dashed #d8c69a;border-bottom:1px dashed #d8c69a}
+.kby .th{width:54px;height:54px;flex:none}
+.kby p{margin:0;font-size:14px;line-height:1.7}
+.kby em{display:block;font-style:normal;font-size:12px;color:#8c7652}
+.kpaper dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:14px 0 0;text-align:left;font-size:14px}
+.kpaper dt{color:#8c7652;font-size:12px;padding-top:2px}
+.kpaper dd{margin:0;display:flex;align-items:center;gap:8px}
+.kpaper dd i{width:16px;height:16px;border-radius:50%;border:1px solid rgba(0,0,0,.2);flex:none}
+/* ===== ノベル ===== */
+.nvb{margin-left:auto;font:inherit;font-size:12px;letter-spacing:.1em;padding:4px 12px;min-height:32px;border:1px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer;border-radius:999px;flex:none}
+.nvb:hover{background:var(--accent);color:var(--bg)}
+.novel{position:fixed;inset:0;z-index:95;overflow:hidden;cursor:pointer;color:#fff;animation:mmin .5s both;user-select:none}
+.novel.out{animation:mmout .4s both}
+.nbg{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,color-mix(in srgb,var(--wa) 45%,#1a1018),#0b070b 75%)}
+.nbg::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.025) 0 2px,transparent 2px 40px)}
+.nfs{position:absolute;left:0;right:0;bottom:0;top:8vh;z-index:1}
+.nf{position:absolute;bottom:0;height:88%;width:min(46vw,420px);display:flex;justify-content:center;align-items:flex-end;filter:brightness(.45) saturate(.7);transition:filter .3s,translate .3s}
+.nf .fg{height:100%;width:auto;max-width:100%;object-fit:contain;object-position:bottom}
+.nf.p0{left:4%}.nf.p1{right:4%}.nf.p2{left:50%;translate:-50% 0;z-index:0}
+.nf.on{filter:none;translate:0 -6px;z-index:1}
+.nf.p2.on{translate:-50% -6px}
+.nttl{position:absolute;z-index:3;top:16px;left:18px;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+.nttl small{display:block;font-size:11px;letter-spacing:.2em;opacity:.75}
+.nttl b{font-size:18px;letter-spacing:.1em}
+.nbox{position:absolute;z-index:3;left:max(3vw,10px);right:max(3vw,10px);bottom:max(3vh,12px);min-height:clamp(120px,22vh,170px);padding:26px 22px 18px;background:linear-gradient(rgba(14,8,14,.82),rgba(14,8,14,.92));border:1.5px solid color-mix(in srgb,var(--wa) 70%,#fff);border-radius:10px;box-shadow:0 0 0 4px rgba(0,0,0,.25),0 10px 30px rgba(0,0,0,.5)}
+.nname{position:absolute;top:-16px;left:18px;padding:4px 18px;font-weight:800;letter-spacing:.12em;background:var(--cc,var(--wa));color:#fff;border-radius:4px;text-shadow:0 1px 2px rgba(0,0,0,.4);box-shadow:0 4px 10px rgba(0,0,0,.4)}
+.nname:empty{display:none}
+.ntxt{margin:0;font-size:clamp(15px,2.2vw,19px);line-height:1.9;min-height:3.8em}
+.novel.end .ntxt{text-align:center;font:700 22px "Cinzel Decorative",serif;letter-spacing:.3em;padding-top:12px}
+.nnext{position:absolute;right:18px;bottom:10px;font-style:normal;font-size:12px;color:var(--wa);animation:nnx 1s ease-in-out infinite}
+@keyframes nnx{50%{translate:0 4px}}
+.nctl{position:absolute;z-index:4;top:12px;right:12px;display:flex;gap:6px}
+.nctl button{font:inherit;font-size:12px;letter-spacing:.1em;min-height:36px;padding:0 12px;border:1px solid rgba(255,255,255,.4);background:rgba(0,0,0,.35);color:#fff;border-radius:4px;cursor:pointer}
+.nctl button.on{background:var(--wa);border-color:var(--wa)}
+.nlogp{position:absolute;z-index:4;inset:60px max(3vw,10px) calc(max(3vh,12px) + clamp(120px,22vh,170px) + 14px);overflow:auto;padding:16px 20px;background:rgba(8,4,8,.9);border:1px solid rgba(255,255,255,.2);border-radius:8px}
+.nlogp p{margin:0 0 10px;font-size:14px;line-height:1.7}
+.nlogp b{display:block;font-size:12px;color:var(--wa)}
+@media(max-width:600px){.nf{width:58vw}.nf.p0{left:-6%}.nf.p1{right:-6%}}
+/* ===== 手紙 ===== */
+.env{display:inline-block;width:22px;height:16px;position:relative;background:#fff3f7;border-radius:2px;flex:none}
+.env::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;background:linear-gradient(to bottom right,transparent 49%,#e8b8c8 50%) left/50% 100% no-repeat,linear-gradient(to bottom left,transparent 49%,#e8b8c8 50%) right/50% 100% no-repeat}
+.env::after{content:"";position:absolute;left:50%;top:6px;width:6px;height:6px;margin-left:-3px;background:#c4456f;border-radius:50%}
+#mailb{position:fixed;z-index:18;left:14px;bottom:76px;width:44px;height:44px;border-radius:50%;display:none;place-items:center;border:1px solid color-mix(in srgb,var(--accent) 55%,transparent);background:color-mix(in srgb,var(--bg) 85%,transparent);box-shadow:0 8px 22px rgba(0,0,0,.4);text-decoration:none}
+#mailb.has{display:grid}
+#mailb em{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;padding:0 4px;border-radius:999px;background:#ff4d6d;color:#fff;font:700 11px/18px sans-serif;font-style:normal;text-align:center;display:none}
+#mailb.un em{display:block}
+#mailb.pulse{animation:mbp .6s 3}
+@keyframes mbp{50%{scale:1.2}}
+.mailn{position:fixed;z-index:81;left:50%;bottom:24px;translate:-50% 160%;display:flex;align-items:center;gap:12px;width:min(380px,calc(100vw - 24px));padding:12px 16px;background:var(--card);border:1px solid var(--accent);color:var(--ink);text-decoration:none;box-shadow:0 14px 34px rgba(0,0,0,.5);transition:translate .45s cubic-bezier(.2,.9,.3,1.2)}
+.mailn.on{translate:-50% 0}
+.mailn small{display:block;font:700 10px "Cinzel Decorative",serif;letter-spacing:.16em;color:var(--accent)}
+.mailn b{font-size:14px}
+.mlist{display:grid;gap:10px;margin-top:20px;max-width:640px}
+.mi{display:flex;align-items:center;gap:14px;width:100%;text-align:left;font:inherit;color:var(--ink);padding:12px 14px;background:var(--card);border:1px solid var(--line);cursor:pointer;border-left:4px solid var(--cc)}
+.mi .th{width:46px;height:46px;flex:none}
+.mi small{display:block;font-size:12px;color:var(--sub)}
+.mi b{font-size:15px}
+.mi em{margin-left:auto;font:700 10px "Cinzel Decorative",serif;font-style:normal;padding:2px 8px;border-radius:999px;background:#ff4d6d;color:#fff}
+.mi.un{border-color:color-mix(in srgb,var(--accent) 50%,var(--line))}
+.letter{position:fixed;inset:0;z-index:95;display:grid;place-items:center;align-content:center;gap:12px;padding:18px;background:rgba(5,2,6,.88);cursor:pointer;animation:mmin .3s both;overflow:auto}
+.letter.out{animation:mmout .4s both}
+.lp{position:relative;width:min(440px,100%);padding:34px 28px 26px;background:#fffaf2;color:#3b2c18;border-radius:3px;box-shadow:0 20px 50px rgba(0,0,0,.6);background-image:repeating-linear-gradient(transparent 0 31px,rgba(196,69,111,.14) 31px 32px);animation:lin .6s cubic-bezier(.2,.9,.3,1.1) both;font-family:"Shippori Mincho",serif}
+@keyframes lin{from{opacity:0;transform:translateY(40px) rotate(-3deg)}}
+.lp .seal{position:absolute;top:-14px;left:50%;width:34px;height:34px;margin-left:-17px;border-radius:50%;background:radial-gradient(circle at 40% 35%,color-mix(in srgb,var(--cc) 70%,#fff),var(--cc) 60%,color-mix(in srgb,var(--cc) 60%,#000));box-shadow:0 3px 8px rgba(0,0,0,.4)}
+.lp small{display:block;text-align:center;font-size:12px;letter-spacing:.2em;color:#8c7652;margin-bottom:10px}
+.ltb p{margin:0;font-size:16px;line-height:32px}
+.ls{margin:14px 0 0;text-align:right;font-size:15px;color:color-mix(in srgb,var(--cc) 70%,#3b2c18)}
+.lp>.th{position:absolute;right:-14px;bottom:-14px;width:56px;height:56px;box-shadow:0 0 0 3px #fffaf2,0 6px 14px rgba(0,0,0,.4)}
+.lx{color:rgba(255,255,255,.55);font-size:12px;letter-spacing:.2em;margin:16px 0 0;text-align:center}
+/* ===== トップの「毎日」 ===== */
+.daily{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:12px}
+.daily a{display:flex;align-items:center;gap:14px;padding:16px 18px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;transition:border-color .2s,translate .2s}
+.daily a:hover{border-color:var(--accent);translate:0 -2px}
+.daily a b{display:block;font:700 15px "Cinzel Decorative",serif;letter-spacing:.1em;color:var(--accent)}
+.daily a small{font-size:13px;color:var(--sub)}
+.daily a i{font-style:normal;font-size:28px;flex:none;width:36px;text-align:center}
+.daily a.done{opacity:.6}
+</style>
+<style>
+/* ===== 不穏系 ===== */
+#eyes{position:fixed;inset:0;z-index:-1;pointer-events:none}
+#eyes svg{position:absolute;height:auto;opacity:.16;overflow:visible}
+#eyes .ey{fill:#fff6f8;stroke:var(--accent);stroke-width:1.5}
+#eyes .pp{fill:#14040a;transform:translate(calc(var(--px,0) * 4px),calc(var(--py,0) * 2px))}
+#eyes svg{animation:eblink 7s var(--bd) infinite}
+@keyframes eblink{0%,94%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+html.ura #eyes svg{opacity:.32}
+html.ura #eyes .ey{stroke:#ff2a4d}
+.mojibake{color:#ff4d6d!important;text-shadow:2px 0 rgba(0,255,255,.5),-2px 0 rgba(255,0,80,.6)}
+.news li.redact .it{cursor:pointer}
+.news li.redact time,.news li.redact .ct,.news li.redact .tt{color:#000!important;background:#000!important;text-shadow:none}
+.news li.redact .ct{border-color:#000}
+.news li.redact:hover .tt{background:#1a0006!important}
+#drain{position:fixed;inset:0;z-index:93;pointer-events:none;background:#808080;mix-blend-mode:saturation;opacity:0;transition:opacity 5s linear}
+html.fri13 #drain{opacity:.45!important}
+.cc.stranger{filter:none}
+.cc.stranger .fg{filter:brightness(0)!important}
+.cc.stranger .nm b{letter-spacing:.2em}
+.cc.stranger{animation:abg 3s infinite}
+#deep{position:relative;height:320vh;background:linear-gradient(#0c080c,#000 25%);color:#7a5a66;overflow:hidden}
+#deep p{position:absolute;left:0;right:0;text-align:center;font-size:15px;letter-spacing:.3em}
+#deep .dfig{position:absolute;left:50%;bottom:16vh;width:min(40vw,200px);height:50vh;translate:-50% 0;display:flex;justify-content:center;align-items:flex-end}
+#deep .dfig .fg{height:100%;width:auto;max-width:100%;object-fit:contain;object-position:bottom;filter:brightness(.08) drop-shadow(0 0 20px rgba(179,36,63,.6))}
+#deep .dlast{bottom:10vh;color:#ff4d6d;font-size:18px}
+#deep [data-deepup]{position:absolute;left:50%;bottom:3vh;translate:-50% 0;color:#7a5a66;border-color:#3a2a30}
+.noback{position:fixed;inset:0;z-index:97;display:grid;place-items:center;background:#000;pointer-events:none;animation:nbk 1.8s both}
+.noback b{color:#ff2a4d;font-size:clamp(22px,6vw,40px);letter-spacing:.3em;text-shadow:0 0 20px rgba(255,42,77,.7);animation:abg .6s infinite}
+@keyframes nbk{0%{opacity:0}8%,75%{opacity:1}100%{opacity:0}}
+.gcard.r-cursed{background:#050003;box-shadow:0 0 30px rgba(179,36,63,.6)}
+.gcard.r-cursed .gin{background:radial-gradient(circle at 50% 35%,#2a0010,#000 75%)}
+.gcard.r-cursed .fg{filter:brightness(0) drop-shadow(0 0 10px #b3243f)!important}
+.gcard.r-cursed .grar,.gcard.r-cursed .gnm b{color:#ff2a4d;animation:abg 1.4s infinite}
+.gpop.r-cursed{--gl:#b3243f}
+.gpop.r-cursed .gback{background:#000;border-color:#5a1020;animation:abg 1s infinite}
+.gb.cursed .th{background:#000;color:#ff2a4d;border-radius:50%;box-shadow:0 0 12px #b3243f}
+.gb.cursed em{background:#000;color:#ff2a4d}
+.mi.anon{background:#0a0406;border-left-color:#000}
+.mi.anon b{color:#7a5a66}
+.th.anonf{display:grid;place-items:center;background:#000;color:#5a3a46;font:700 20px "Cinzel Decorative",serif;border-radius:50%}
+.letter.anon .lp{background:#f2ece4;background-image:none;filter:sepia(.2)}
+.letter.anon .seal{background:#000}
+.letter.anon .ltb p{animation:inkfade 2.4s calc(2.8s + var(--i) * .9s) forwards}
+@keyframes inkfade{to{filter:blur(4px);opacity:.08;letter-spacing:.3em}}
+.nmf{display:flex;gap:8px;margin-top:16px}
+.nmf input{flex:1;min-width:0;font:inherit;font-size:16px;padding:8px 12px;border:1px solid #c4456f;background:#fff;color:#3b2c18;border-radius:4px}
+.nmf .more{color:#c4456f;border-color:#c4456f;background:transparent}
+.nmdone{margin:16px 0 0;color:#b3243f;font-size:16px;line-height:1.9}
+</style>
 <main id="app"></main>
 <div class="lb" id="lb" role="dialog" aria-modal="true"></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -1370,7 +1562,7 @@ const W = id => WORLDS.find(w => w.id === id);
 const C = id => CHARS.find(c => c.id === id);
 const EN = x => x.en || String(x.id || '').toUpperCase();
 const NAV = [['home','HOME','トップ'],['news','NEWS','更新履歴'],['chars','CHARACTER','キャラクター'],['worlds','WORLD','世界観'],['relations','RELATION','関係図'],['talks','TALK','掛け合い'],['gallery','GALLERY','ギャラリー'],['prompts','PROMPT','配布']];
-const NAV2 = [...NAV, ['birthdays','BIRTHDAY','誕生日'], ['compare','COMPARE','2人比較'], ['favs','FAVORITE','お気に入り'], ['shindan','DIAGNOSIS','うちの子診断'], ['collection','COLLECTION','コレクション'], ['about','ABOUT','リンク']];
+const NAV2 = [...NAV, ['birthdays','BIRTHDAY','誕生日'], ['compare','COMPARE','2人比較'], ['gacha','GACHA','ガチャ'], ['omikuji','FORTUNE','おみくじ'], ['mail','LETTERS','手紙'], ['favs','FAVORITE','お気に入り'], ['shindan','DIAGNOSIS','うちの子診断'], ['collection','COLLECTION','コレクション'], ['about','ABOUT','リンク']];
 let gid = 0, ro = null, wf = 'all', nf = 'all';
 /* 更新履歴：手書きの NEWS ＋ added から自動生成 */
 const ymd = v => { const m = String(v || '').match(/(\d{4})\D+(\d{1,2})\D+(\d{1,2})/); return m ? `${m[1]}.${m[2].padStart(2, '0')}.${m[3].padStart(2, '0')}` : ''; };
@@ -1467,6 +1659,7 @@ function home() {
   ${bdayBanner()}${seasonBanner()}
   ${NEWSL().length ? `<section class="sec nwrap"><div>${sh('NEWS', '更新履歴')}<a class="more" href="#news">VIEW ALL</a></div><ul class="news">${NEWSL().slice(0, 5).map(n => ni(n)).join('')}</ul></section>` : ''}
   ${voiceSec()}
+  <section class="sec" style="padding-top:0">${sh('DAILY', '毎日のおたのしみ')}<div class="daily"><a href="#gacha" class="${GA.last === dayKey() ? 'done' : ''}"><i>✦</i><span><b>GACHA</b><small>${GA.last === dayKey() ? '今日は引きました' : '今日のガチャを引く'}</small></span></a><a href="#omikuji" class="${KJ.day === dayKey() ? 'done' : ''}"><i>吉</i><span><b>FORTUNE</b><small>${KJ.day === dayKey() ? '今日の運勢：' + esc(KJ.f) : 'おみくじを引く'}</small></span></a><a href="#mail"><i><span class="env"></span></i><span><b>LETTERS</b><small>${Object.values(MAIL).filter(m => !m.read).length ? '未読の手紙があります' : '届いた手紙'}</small></span></a></div></section>
   ${recentSec()}
   ${todaySec()}
   <section class="sec intro"${NEWSL().length ? ' style="padding-top:0"' : ''}>${sh('INTRODUCTION', 'はじめに')}<p>${esc(SITE.intro)}</p>
@@ -1811,6 +2004,23 @@ const ACHS = [
   ['pair', 'ふたりだけの', '特別な組み合わせを比べた', 'あのふたりを、並べてみる'],
   ['door', 'もうひとつの鍵', '関係図から扉をひらいた', '見出しにも、触れられる'],
   ['zorome', 'ゾロ目', '時計の数字がそろう瞬間に訪れた', '時計がそろう瞬間に'],
+  ['gacha1', 'はじめてのガチャ', 'ガチャを引いた'],
+  ['gachaSSR', 'SSR！', 'ガチャでSSRを引いた'],
+  ['gachaAll', 'カード図鑑コンプリート', '全員のカードを集めた', '毎日、こつこつと'],
+  ['kuji', '運だめし', 'おみくじを引いた'],
+  ['daikichi', '大吉', 'おみくじで大吉を引いた'],
+  ['kyo', '凶', 'おみくじで凶を引いた', '運が悪い日もある'],
+  ['novel', '読書家', '掛け合いをノベル風に読んだ'],
+  ['mail1', 'はじめての手紙', '手紙が届いた'],
+  ['mailAll', 'ぜんぶ読んだ', '届く手紙をすべて読んだ', 'いろんな時間に、いろんなことを'],
+  ['redact', '黒塗り', '黒塗りの更新履歴にさわった', '消された記録'],
+  ['drain', '色のない世界', 'サイトの色が抜けきるまで見ていた', 'ずっと開いたままにしておくと'],
+  ['stranger', '知らない子', 'いるはずのない子に会いに行った', '一覧に、知らない顔が'],
+  ['cursed', '呪いのカード', '名前の読めないカードを引いた', 'ガチャの、いちばん奥'],
+  ['anon', '差出人不明', '差出人のない手紙を読んだ', '誰からでもない手紙'],
+  ['named', '名前を教えた', 'あの子に名前を教えた', '聞かれたら、答える'],
+  ['deep', '底の底', 'ページの底の、さらに下までおりた', '一番下の、もっと下'],
+  ['noback', '戻れない', '戻ろうとして、引き止められた', '戻ろうとすると'],
   ['visit30', 'もう帰れない', '30回訪れた', '……'],
   ['complete', 'すべてを見た者', 'ほかの実績をすべて解除した', '……'],
 ];
@@ -2087,7 +2297,7 @@ function onRoute(h) {
   if (h.startsWith('w-') && W(h.slice(2))) seeWorld(h.slice(2));
   if (h === 'talks') ach('talk');
   setCharFx(h.startsWith('c-') ? C(h.slice(2)) : null); if (h.startsWith('c-') && C(h.slice(2))) pushRecent(h.slice(2));
-  placeFrag(h); bgmUpdate(); if (h.startsWith('c-') && C(h.slice(2))) charVisit(C(h.slice(2)));
+  placeFrag(h); bgmUpdate(); eerieRoute(h); if (typeof deliverMail === 'function' && routedOnce) deliverMail(); routedOnce = true; if (h.startsWith('c-') && C(h.slice(2))) charVisit(C(h.slice(2)));
   if (h === 'home' || h === '') typeVoice();
   if (h === 'shindan' && !sdAns.length) sdStarted = false;
 }
@@ -2359,6 +2569,8 @@ function debugPage() {
   ${G('ABYSS ／ 最深部', [B('frag-show', '欠片を表示', '裏モードにして、欠片の場所を濃く表示'), B('frag-all', '欠片を全部持った状態にする', 'そのあとキャラ一覧で検索'), B('abyss', '最深部へ', '欠片を全部持って移動')])}
   ${G('EFFECT ／ 演出その3', [B('cut', 'カットイン', 'キャラページへ'), ...Object.entries(WFX).map(([id, k]) => B('wfx-' + id, (W(id) || {}).name || id, '世界観の切り替え：' + k)), B('idle', '放置したときの演出', '何か操作すると消えます'), B('day-fri13', '13日の金曜日', '読み込み直します'), B('day-april', 'エイプリルフール', '読み込み直します'), B('day-off', '特別な日を元に戻す', '読み込み直します')])}
   ${G('HIDDEN 2 ／ 隠し要素その2', [B('h-thief', '盗らないで', '画像の長押し・右クリック'), B('h-regular', '同じ子を10回', '莉子のページで再生'), B('h-retro', 'レトロモード 切り替え', '↑↑↓↓←→←→BA'), B('h-word', '秘密の検索ワード', '「たすけて」で検索'), B('h-shadow', '診断の隠し結果', '全部4番目を選ぶ'), B('h-pair', '特別な組み合わせ', '莉子と陽太を比べる'), B('h-door', '関係図の扉', '見出しを下から順に'), B('h-zoro', 'ゾロ目（4:44）', '読み込み直します')])}
+  ${G('PLAY ／ 遊べるもの', [B('p-gacha', 'ガチャをもう一回', '今日の分をリセット'), B('p-ssr', 'SSRを引く', 'かならずSSR'), B('p-kuji', 'おみくじをもう一回', '今日の分をリセット'), B('p-novel', 'ノベル風に読む', '最初の掛け合い'), B('p-mail', '手紙を全部届ける', '条件を無視して届く'), B('p-mailx', '手紙をリセット', '届いた記録を消す')])}
+  ${G('EERIE ／ 不穏系', [B('e-eyes', '増えていく目', '来た回数を30回にする'), B('e-bug', '文字化け', '今すぐ1回'), B('e-redact', '黒塗りの更新履歴', '更新履歴で表示'), B('e-drain', '色が抜けていく', 'すぐに色を抜く'), B('e-stranger', '知らない子', '一覧に混ぜる'), B('e-cursed', '呪いのカード', 'ガチャで引く'), B('e-anon', '差出人不明の手紙', 'すぐ届く'), B('e-name', '名前を聞く手紙', 'すぐ届く'), B('e-nameclr', '名前を忘れさせる', '教えた名前を消す'), B('e-deep', 'ページの底の底', 'トップの底へ'), B('e-back', '戻れない', '次に「戻る」を押したとき')])}
   ${G('EVENT ／ イベント', [B('bday', '誕生日の演出', '莉子の誕生日として表示'), B('ending', 'エンディング', '全解除のスタッフロール'), B('gold', '金のしるし 切り替え', '全解除のごほうび'), B('ach', '実績のお知らせ', 'ためしに1つ出す')])}
   ${G('SEASON ／ 季節（ページを読み込み直します）', ['xmas', 'newyear', 'valentine', 'sakura', 'halloween'].map(k => B('ssn-' + k, k, '?season=' + k)).concat(B('ssn-off', '季節を元に戻す', '今日の日付どおり')))}
   ${G('TIME ／ 時間帯の空（ページを読み込み直します）', ['morning', 'day', 'evening', 'night'].map(k => B('tod-' + k, k, TODL[k])))}
@@ -2391,6 +2603,23 @@ $('#app').addEventListener('click', e => {
   else if (k.startsWith('tod-')) reloadWith('tod=' + k.slice(4), 'debug');
   else if (k.startsWith('tr-')) { SITE.fx = Object.assign({}, SITE.fx, {transition: k.slice(3)}); location.hash = 'home'; }
   else if (k === 'bgm') bgmToggle();
+  else if (k === 'e-eyes') { LS.set('oc-visits', 30); try { sessionStorage.setItem('oc-v', '1'); } catch (x) {} location.reload(); }
+  else if (k === 'e-bug') { const el = [...document.querySelectorAll('#app .dbb span')].find(x => x.getBoundingClientRect().top > 80 && x.getBoundingClientRect().bottom < innerHeight); if (el) { const o = el.textContent; el.textContent = [...o].map((c, i) => i % 2 ? KANJI_BUG[i % KANJI_BUG.length] : c).join(''); el.classList.add('mojibake'); setTimeout(() => { el.textContent = o; el.classList.remove('mojibake'); }, 380); } }
+  else if (k === 'e-redact') { location.hash = 'news'; setTimeout(() => redactNews(true), 600); }
+  else if (k === 'e-drain') { window.__drainSkip = -20 * 60000; toast('数秒で色が抜けます'); }
+  else if (k === 'e-stranger') { location.hash = 'chars'; setTimeout(() => strangerCard(true), 600); }
+  else if (k === 'e-cursed') { GA.last = ''; GA.today = null; saveGA(); window.__curse = true; location.hash = 'gacha'; setTimeout(() => gachaPull(), 600); }
+  else if (k === 'e-anon') { MAIL._anon = {d: todayKey(), read: false}; LS.set('oc-mail', MAIL); mailBadge(true); location.hash = 'mail'; }
+  else if (k === 'e-name') { MAIL._name = {d: todayKey(), read: false}; LS.set('oc-mail', MAIL); mailBadge(true); location.hash = 'mail'; }
+  else if (k === 'e-nameclr') { LS.set('oc-name', ''); toast('名前を忘れさせました'); }
+  else if (k === 'e-deep') { location.hash = 'home'; setTimeout(() => window.openDeep(), 900); }
+  else if (k === 'e-back') { window.__trapNext = true; toast('ほかのページに移ってから「戻る」を押してください'); }
+  else if (k === 'p-gacha') { GA.last = ''; GA.today = null; saveGA(); location.hash = 'gacha'; }
+  else if (k === 'p-ssr') { GA.last = ''; GA.today = null; saveGA(); const r0 = RAR[0][1]; RAR[0][1] = 1; location.hash = 'gacha'; setTimeout(() => { gachaPull(); RAR[0][1] = r0; }, 600); }
+  else if (k === 'p-kuji') { KJ = {}; LS.set('oc-kuji', KJ); location.hash = 'omikuji'; }
+  else if (k === 'p-novel') novel(TL()[0]);
+  else if (k === 'p-mail') { LETS().forEach(l => { if (!MAIL[l.id] && C(l.from)) MAIL[l.id] = {d: todayKey(), read: false}; }); LS.set('oc-mail', MAIL); mailBadge(true); location.hash = 'mail'; }
+  else if (k === 'p-mailx') { MAIL = {}; LS.set('oc-mail', MAIL); mailBadge(); toast('手紙の記録を消しました'); }
   else if (k === 'h-thief') thief(innerWidth / 2, innerHeight / 2);
   else if (k === 'h-regular') { location.hash = 'c-riko'; setTimeout(() => { const v = document.querySelector('.vis'); if (v) sayOn(v, '……また来たの？　もう10回目だけど', 4200); }, 1800); }
   else if (k === 'h-retro') retro();
@@ -2411,7 +2640,7 @@ $('#app').addEventListener('click', e => {
 /* ===================== 演出 その3 ===================== */
 const FX3 = () => SITE.fx || {};
 const LITEM = () => !!window.OC_LITE;
-let lastWorld = null;
+let lastWorld = null, routedOnce = false;
 
 /* ---- 1. キャラ登場カットイン ／ 3. シルエットから色づく ---- */
 function cutIn(c) {
@@ -2545,7 +2774,7 @@ function idleShow(force) {
   const c = C('meme') || CHARS[Math.floor(Math.random() * CHARS.length)]; if (!c) return;
   idleOn = true; ach('idle');
   const o = document.createElement('div'); o.id = 'idle'; o.setAttribute('aria-hidden', 'true');
-  o.innerHTML = `<div class="dk"></div><div class="pk" style="--cc:${esc(c.color)}">${fig(c)}</div><p class="iw">……まだ、いる？</p>`;
+  o.innerHTML = `<div class="dk"></div><div class="pk" style="--cc:${esc(c.color)}">${fig(c)}</div><p class="iw">${esc(NM() ? `……${NM()}、まだいる？` : '……まだ、いる？')}</p>`;
   document.body.appendChild(o); requestAnimationFrame(() => o.classList.add('on'));
 }
 function idleAway() {
@@ -2594,7 +2823,7 @@ const HT = () => typeof HIDDEN === 'undefined' ? {} : HIDDEN;
 /* ---- 1. タブを離れると ---- */
 { let real = '', away = false, t2 = null;
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden) { if (!away) real = document.title; away = true; clearTimeout(t2); document.title = HT().away || '……どこいくの？'; }
+    if (document.hidden) { if (!away) real = document.title; away = true; clearTimeout(t2); document.title = HT().away || (NM() ? `……${NM()}、どこいくの？` : '……どこいくの？'); }
     else if (away) { away = false; document.title = HT().back || '……おかえり'; ach('tabaway'); t2 = setTimeout(() => { document.title = real; }, 2200); }
   }); }
 
@@ -2757,7 +2986,321 @@ function checkZoro() {
 }
 setTimeout(checkZoro, 2500); setInterval(checkZoro, 15000);
 
-const pages = {debug: debugPage, abyss: abyssPage, favs: favsPage, collection: collectionPage, shindan: shindanPage, home, news: newsPage, talks: talksPage, chars: charsPage, worlds: worldsPage, relations: relPage, gallery: galPage, prompts: promptsPage, about: aboutPage, birthdays: birthdaysPage, compare: comparePage, secret: secretPage};
+/* ===================== 遊べるもの ===================== */
+const dayKey = () => { const d = new Date(); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
+const pickOf = a => a[Math.floor(Math.random() * a.length)];
+
+/* ---- 1日1回ガチャ ---- */
+const RAR = [['SSR', .05], ['SR', .2], ['R', .75]];
+let GA = Object.assign({last: '', today: null, got: {}}, LS.get('oc-gacha', {}));
+const saveGA = () => LS.set('oc-gacha', GA);
+const bestRar = id => { const g = GA.got[id] || {}; return g.SSR ? 'SSR' : g.SR ? 'SR' : g.R ? 'R' : ''; };
+function gachaCard(c, r, line) {
+  return `<div class="gcard r-${r.toLowerCase()}" style="--cc:${esc(c.color)}"><div class="gin"><span class="grar">${r}</span><div class="gfig">${fig(c)}</div><div class="gnm"><small>${esc(EN(c))}</small><b>${esc(c.name)}</b></div>${line ? `<p class="gln">「${esc(line)}」</p>` : ''}</div><i class="gholo"></i></div>`;
+}
+function gachaPage() {
+  const done = GA.last === dayKey() && GA.today, own = CHARS.filter(c => bestRar(c.id)).length;
+  const t = done ? C(GA.today.id) : null;
+  return `<section class="sec" style="padding-top:140px">${sh('GACHA', '今日のガチャ')}
+  <p class="note">1日1回、うちの子のカードが引けます。R・SR・SSR の3種類。引いたカードは下の図鑑に集まります。</p>
+  <div class="gbox">${t ? `${gachaCard(t, GA.today.r, GA.today.line)}<p class="gnext">今日はもう引きました。また明日。</p>` : `<button class="gpull" data-gpull><span>PULL</span><small>カードを引く</small></button>`}</div>
+  <h3 class="h2">CARD BOOK <small>${own} / ${CHARS.length}</small></h3><div class="pbar"><i style="width:${(own / Math.max(1, CHARS.length) * 100).toFixed(1)}%"></i></div>
+  <div class="gbook">${CHARS.map(c => { const r = bestRar(c.id); return r ? `<a href="#c-${esc(c.id)}" class="gb r-${r.toLowerCase()}" style="--cc:${esc(c.color)}" title="${esc(c.name)}"><span class="th" style="--tc:${esc(c.color)}">${fig(c, 1)}</span><em>${r}</em></a>` : `<span class="gb unk"><span class="th">?</span></span>`; }).join('')}</div></section>`;
+}
+function gachaPull() {
+  if (GA.last === dayKey() && !window.__gfree) return;
+  const x = Math.random(); let acc = 0, r = 'R'; for (const [k, p] of RAR) { acc += p; if (x < acc) { r = k; break; } }
+  const c = pickOf(CHARS), L = charLines(c, ''), line = L.length ? pickOf(L) : '';
+  GA.last = dayKey(); GA.today = {id: c.id, r, line}; GA.got[c.id] = GA.got[c.id] || {}; GA.got[c.id][r] = (GA.got[c.id][r] || 0) + 1; saveGA();
+  ach('gacha1'); if (r === 'SSR') ach('gachaSSR'); if (CHARS.every(x => bestRar(x.id))) ach('gachaAll');
+  setTimeout(deliverMail, 2500);
+  if (calm) { route(true); return; }
+  const o = document.createElement('div'); o.className = 'gpop r-' + r.toLowerCase(); o.setAttribute('role', 'dialog'); o.setAttribute('aria-label', 'ガチャの結果');
+  o.innerHTML = `<div class="gflip"><div class="gback"><span>${r === 'SSR' ? '✦' : r === 'SR' ? '◆' : '◇'}</span><small>TAP</small></div><div class="gfront">${gachaCard(c, r, line)}</div></div><p class="ghint">タップしてめくる</p>`;
+  document.body.appendChild(o); document.documentElement.style.overflow = 'hidden';
+  let st = 0;
+  o.addEventListener('click', () => {
+    if (st === 0) { st = 1; o.classList.add('open'); if (typeof sfx === 'function') sfx(r === 'SSR' ? [[72, .08], [76, .08], [79, .08], [84, .08], [88, .35]] : r === 'SR' ? [[72, .08], [79, .08], [84, .3]] : [[72, .08], [79, .2]], 'triangle'); o.querySelector('.ghint').textContent = r === 'SSR' ? '✦ SSR ✦' : r === 'SR' ? 'SR' : 'R'; return; }
+    o.classList.add('out'); document.documentElement.style.overflow = ''; setTimeout(() => { o.remove(); if (location.hash === '#gacha') route(true); }, 400);
+  });
+}
+
+/* ---- うちの子おみくじ ---- */
+const KUJI = [['大吉', 10], ['中吉', 20], ['小吉', 22], ['吉', 24], ['末吉', 16], ['凶', 8]];
+const KUJI_TXT = {
+  '大吉': ['今日は最高の日になるよ。保証する！', 'なにをやっても、うまくいく日。いってらっしゃい', 'すごい、大吉だって！　今日は甘いものを食べてもいい日'],
+  '中吉': ['なかなかいい日。ちょっとだけ、勇気を出してみて', 'いいことがひとつ、待ってるみたい', '悪くないね。午後から運気が上がるよ'],
+  '小吉': ['小さいしあわせを、見のがさないで', 'ゆっくりでいい日。あわてないでね', '帰り道に、いいことがあるかも'],
+  '吉': ['いつも通りが、いちばんの日', '肩の力を抜いていこう', '今日は、誰かにやさしくするといい日'],
+  '末吉': ['今はまだ、つぼみ。あとから咲くよ', 'のんびりいこう。夜にいいことがあるかも', '焦らなければ、だいじょうぶ'],
+  '凶': ['……今日は、早めに寝よう', '気をつけて。でも、何かあったら言ってね', 'ま、こういう日もあるって。明日は大丈夫'],
+};
+const KUJI_ITEM = ['あたたかい飲みもの', '白いハンカチ', '甘いお菓子', 'お気に入りの音楽', '古い本', '赤いリボン', '小さな鏡', '銀のアクセサリー', '猫の写真', '早起き', 'ひとくちのチョコ', '新しいペン', '窓を開けること', '寄り道'];
+let KJ = LS.get('oc-kuji', {});
+function kujiDraw() {
+  const tot = KUJI.reduce((a, b) => a + b[1], 0); let x = Math.random() * tot, f = '吉'; for (const [k, w] of KUJI) { if ((x -= w) < 0) { f = k; break; } }
+  const c = pickOf(CHARS), m = c.id === 'meme';
+  KJ = {day: dayKey(), f, id: c.id, txt: m ? (f === '凶' ? '……だいじょうぶ。わたしが、ずっと見ててあげる' : '……今日も、ずっと見てるからね') : pickOf(KUJI_TXT[f]), item: pickOf(KUJI_ITEM), col: pickOf((c.colors && c.colors.length ? c.colors : [[c.color, '']]))};
+  LS.set('oc-kuji', KJ); ach('kuji'); if (f === '大吉') ach('daikichi'); if (f === '凶') ach('kyo');
+}
+function kujiPage() {
+  const has = KJ.day === dayKey() && C(KJ.id);
+  if (!has) return `<section class="sec" style="padding-top:140px">${sh('FORTUNE', 'うちの子おみくじ')}<p class="note">1日1回。誰かが、今日の運勢を占ってくれます。</p><div class="kbox"><button class="kshake" data-kuji><span class="kbx"><i></i></span><b>おみくじを引く</b></button></div></section>`;
+  const c = C(KJ.id), [hex, cn] = KJ.col || [c.color, ''];
+  return `<section class="sec" style="padding-top:140px">${sh('FORTUNE', 'うちの子おみくじ')}
+  <div class="kres f-${KUJI.findIndex(k => k[0] === KJ.f)}" style="--cc:${esc(c.color)}"><div class="kpaper"><small>${new Date().getMonth() + 1}月${new Date().getDate()}日の運勢</small><b class="kf">${esc(KJ.f)}</b>
+    <div class="kby"><span class="th" style="--tc:${esc(c.color)}">${fig(c, 1)}</span><p><em>${esc(c.short || c.name)}</em>「${esc(KJ.txt)}」</p></div>
+    <dl><dt>ラッキーカラー</dt><dd><i style="background:${esc(hex)}"></i>${esc(cn || hex)}</dd><dt>ラッキーアイテム</dt><dd>${esc(KJ.item)}</dd></dl></div>
+  <p class="gnext">おみくじは、1日1回。また明日。</p></div></section>`;
+}
+
+/* ---- ノベルゲーム風の読み物 ---- */
+function novel(t) {
+  if (!t || !t.lines || !t.lines.length) return;
+  const w = W(t.world) || {}, ids = [...new Set(t.lines.map(l => l[0]))], L = ids[0], Rr = ids[1];
+  const o = document.createElement('div'); o.className = 'novel'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-label', t.title);
+  const acc = (w.theme && w.theme.accent) || '#ff8fbc';
+  o.style.setProperty('--wa', acc);
+  const figs = ids.slice(0, 3).map((id, i) => { const c = C(id); return c ? `<div class="nf p${i}" data-id="${esc(id)}">${fig(c)}</div>` : ''; }).join('');
+  o.innerHTML = `<div class="nbg"></div><div class="nfs">${figs}</div><div class="nttl"><small>${esc(w.name || '')}</small><b>${esc(t.title)}</b></div>
+    <div class="nbox"><span class="nname"></span><p class="ntxt"></p><i class="nnext">▼</i></div>
+    <div class="nctl"><button data-nauto>AUTO</button><button data-nlog>LOG</button><button data-nx>✕</button></div><div class="nlogp" hidden></div>`;
+  document.body.appendChild(o); document.documentElement.style.overflow = 'hidden';
+  let i = -1, typing = false, tm = null, auto = false, autoT = null;
+  const txt = o.querySelector('.ntxt'), nm = o.querySelector('.nname');
+  const close = () => { clearTimeout(tm); clearTimeout(autoT); o.classList.add('out'); document.documentElement.style.overflow = ''; setTimeout(() => o.remove(), 400); };
+  const show = () => {
+    i++; clearTimeout(autoT);
+    if (i >= t.lines.length) { if (o.classList.contains('end')) return close(); o.classList.add('end'); nm.textContent = ''; txt.textContent = '— END —'; o.querySelectorAll('.nf').forEach(f => f.classList.remove('on')); return; }
+    const [id, s, nmo] = t.lines[i], c = C(id) || {name: nmo || id, color: '#999'};
+    nm.textContent = nmo || c.short || c.name; nm.style.setProperty('--cc', c.color);
+    o.querySelectorAll('.nf').forEach(f => f.classList.toggle('on', f.dataset.id === id));
+    const lg = o.querySelector('.nlogp'); lg.insertAdjacentHTML('beforeend', `<p><b>${esc(nmo || c.short || c.name)}</b>${esc(s)}</p>`);
+    if (calm) { txt.textContent = s; afterLine(); return; }
+    typing = true; let k = 0; txt.textContent = '';
+    const step = () => { txt.textContent = s.slice(0, ++k); if (k < s.length) tm = setTimeout(step, 38); else { typing = false; afterLine(); } };
+    step();
+  };
+  const afterLine = () => { if (auto) autoT = setTimeout(show, 1600); };
+  o.addEventListener('click', e => {
+    if (e.target.closest('[data-nx]')) { close(); return; }
+    if (e.target.closest('[data-nauto]')) { auto = !auto; e.target.closest('[data-nauto]').classList.toggle('on', auto); if (auto && !typing) show(); return; }
+    if (e.target.closest('[data-nlog]')) { const p = o.querySelector('.nlogp'); p.hidden = !p.hidden; p.scrollTop = p.scrollHeight; return; }
+    if (!o.querySelector('.nlogp').hidden) { o.querySelector('.nlogp').hidden = true; return; }
+    if (typing) { clearTimeout(tm); typing = false; txt.textContent = t.lines[i][1]; afterLine(); return; }
+    show();
+  });
+  addEventListener('keydown', function kd(e) { if (!o.isConnected) { removeEventListener('keydown', kd); return; } if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); o.click(); } if (e.key === 'Escape') close(); });
+  setTimeout(show, calm ? 0 : 700); ach('novel');
+}
+const _talkHTML = talkHTML;
+talkHTML = t => { const h = _talkHTML(t); return t.id ? h.replace('</header>', `<button class="nvb" data-novel="${esc(t.id)}" aria-label="ノベル風に読む">▶ 読む</button></header>`) : h; };
+
+/* ---- キャラからの手紙（data.js の LETTERS に書く） ---- */
+let MAIL = LS.get('oc-mail', {});
+const LETS = () => typeof LETTERS === 'undefined' ? [] : LETTERS;
+function letterOk(l) {
+  const w = l.when || {}, h = new Date().getHours(), md = `${new Date().getMonth() + 1}-${new Date().getDate()}`;
+  if (w.visits && VISITS < w.visits) return false;
+  if (w.hour) { const [a, b] = w.hour; if (a <= b ? !(h >= a && h < b) : !(h >= a || h < b)) return false; }
+  if (w.seen && (typeof w.seen === 'number' ? AS.seen.filter(C).length < w.seen : !AS.seen.includes(w.seen))) return false;
+  if (w.ach && !AS.got[w.ach]) return false;
+  if (w.date && ![].concat(w.date).includes(md)) return false;
+  if (w.fav && !FAV.length) return false;
+  return true;
+}
+function deliverMail() {
+  const fresh = LETS().filter(l => l.id && !MAIL[l.id] && C(l.from) && letterOk(l));
+  if (!fresh.length) { mailBadge(); return; }
+  fresh.forEach(l => MAIL[l.id] = {d: todayKey(), read: false}); LS.set('oc-mail', MAIL); ach('mail1');
+  mailBadge(true);
+  const c = C(fresh[0].from); const n = document.createElement('a'); n.className = 'mailn'; n.href = '#mail'; n.setAttribute('role', 'status');
+  n.innerHTML = `<span class="env"></span><span><small>NEW LETTER</small><b>${esc(c.short || c.name)}から手紙が届きました${fresh.length > 1 ? `（ほか${fresh.length - 1}通）` : ''}</b></span>`;
+  const show = () => { if (document.querySelector('#op, #memeop, #bdop, #endop, .rgame, .gpop, .novel')) { setTimeout(show, 1500); return; } document.body.appendChild(n); requestAnimationFrame(() => n.classList.add('on')); setTimeout(() => { n.classList.remove('on'); setTimeout(() => n.remove(), 500); }, 5200); };
+  setTimeout(show, 1200);
+}
+function mailBadge(pulse) {
+  let b = document.getElementById('mailb'); const un = Object.values(MAIL).filter(m => !m.read).length;
+  if (!b) { b = document.createElement('a'); b.id = 'mailb'; b.href = '#mail'; b.setAttribute('aria-label', '手紙'); b.innerHTML = '<span class="env"></span><em></em>'; document.body.appendChild(b); }
+  b.classList.toggle('has', Object.keys(MAIL).length > 0); b.querySelector('em').textContent = un || ''; b.classList.toggle('un', un > 0);
+  if (pulse) { b.classList.remove('pulse'); void b.offsetWidth; b.classList.add('pulse'); }
+}
+function mailPage() {
+  const L = LETS().filter(l => MAIL[l.id] && C(l.from)).sort((a, b) => String(MAIL[b.id].d).localeCompare(String(MAIL[a.id].d)));
+  return `<section class="sec" style="padding-top:140px">${sh('LETTERS', '手紙')}
+  <p class="note">うちの子たちから届いた手紙です。サイトに来るたびに、ときどき届きます。（${L.length} / ${LETS().length}通）</p>
+  <div class="mlist">${L.map(l => { const c = C(l.from), m = MAIL[l.id]; return `<button class="mi${m.read ? '' : ' un'}" data-letter="${esc(l.id)}" style="--cc:${esc(c.color)}"><span class="th" style="--tc:${esc(c.color)}">${fig(c, 1)}</span><span><small>${esc(c.name)}より・${esc(m.d)}</small><b>${esc(l.title || '手紙')}</b></span>${m.read ? '' : '<em>NEW</em>'}</button>`; }).join('') || '<p class="empty">まだ手紙は届いていません。</p>'}</div></section>`;
+}
+function openLetter(id) {
+  const l = LETS().find(x => x.id === id), c = l && C(l.from); if (!c) return;
+  MAIL[id].read = true; LS.set('oc-mail', MAIL); mailBadge(); if (LETS().filter(x => C(x.from)).every(x => MAIL[x.id] && MAIL[x.id].read)) ach('mailAll');
+  const o = document.createElement('div'); o.className = 'letter'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-label', l.title || '手紙');
+  o.innerHTML = `<div class="lp" style="--cc:${esc(c.color)}"><span class="seal"></span><small>${esc(l.title || '')}</small><div class="ltb">${esc(l.body).split('\n').map(p => `<p>${p || '&nbsp;'}</p>`).join('')}</div><p class="ls">── ${esc(l.sign || c.name)}</p><span class="th" style="--tc:${esc(c.color)}">${fig(c, 1)}</span></div><p class="lx">タップで閉じる</p>`;
+  document.body.appendChild(o); document.documentElement.style.overflow = 'hidden';
+  o.addEventListener('click', () => { o.classList.add('out'); document.documentElement.style.overflow = ''; setTimeout(() => { o.remove(); if (location.hash === '#mail') route(true); }, 400); });
+}
+
+/* ---- クリック ---- */
+$('#app').addEventListener('click', e => {
+  if (e.target.closest('[data-gpull]')) { gachaPull(); return; }
+  if (e.target.closest('[data-kuji]')) { const b = e.target.closest('[data-kuji]'); if (b.classList.contains('go')) return; b.classList.add('go'); if (typeof sfx === 'function') sfx([[67, .06], [0, .04], [67, .06], [0, .04], [67, .06], [0, .1], [79, .25]], 'triangle'); setTimeout(() => { kujiDraw(); route(true); }, calm ? 0 : 1400); return; }
+  const nv = e.target.closest('[data-novel]'); if (nv) { e.preventDefault(); novel(TL().find(t => t.id === nv.dataset.novel)); return; }
+  const lt = e.target.closest('[data-letter]'); if (lt) { openLetter(lt.dataset.letter); return; }
+});
+setTimeout(deliverMail, document.getElementById('op') ? 5000 : 2200);
+
+/* ===================== 不穏系 ===================== */
+const NM = () => String(LS.get('oc-name', '') || '').slice(0, 12);
+const KANJI_BUG = '縺ｯ繧後∪縺吶ｼ繝ｻ譁蟄怜喧縺鬮倥ｹ繧ｸ驕弱℃縺ｦ蜈遨ｺ';
+
+/* ---- 8. 名前（めめに教えると、あちこちで呼ばれる） ---- */
+const _memeLine = memeLine;
+memeLine = n => { const nm = NM(), t = _memeLine(n); return nm ? `${nm}。${t}` : t; };
+
+/* ---- 1. 増えていく目（来た回数だけ、背景に目が増える） ---- */
+{ const n = Math.max(0, Math.min(36, VISITS - 2));
+  if (n && !calm) {
+    let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    const d = document.createElement('div'); d.id = 'eyes'; d.setAttribute('aria-hidden', 'true');
+    d.innerHTML = Array.from({length: n}, () => { const x = (rnd() * 96 + 2).toFixed(1), y = (rnd() * 92 + 4).toFixed(1), s = (14 + rnd() * 18).toFixed(0), r = (rnd() * 40 - 20).toFixed(0), dl = (rnd() * 9).toFixed(1);
+      return `<svg viewBox="0 0 40 20" style="left:${x}%;top:${y}%;width:${s}px;rotate:${r}deg;--bd:${dl}s"><path class="ey" d="M2 10C10 1 30 1 38 10C30 19 10 19 2 10Z"/><g class="pp"><circle cx="20" cy="10" r="5"/></g></svg>`; }).join('');
+    document.body.appendChild(d);
+  } }
+
+/* ---- 2. 一瞬の文字化け ---- */
+(function bug() {
+  setTimeout(() => {
+    if (!document.hidden && !calm && Math.random() < .35) {
+      const L = [...document.querySelectorAll('#app .catch, #app .tt, #app .bub, #app .info p, #app .vb p, #app .note, #app h3')].filter(el => { const r = el.getBoundingClientRect(); return el.children.length === 0 && el.textContent.length > 6 && r.top > 60 && r.bottom < innerHeight; });
+      const el = L[Math.floor(Math.random() * L.length)];
+      if (el) { const org = el.textContent, arr = [...org]; const k = Math.floor(Math.random() * Math.max(1, arr.length - 6)), len = 3 + Math.floor(Math.random() * 6);
+        for (let i = k; i < Math.min(arr.length, k + len); i++) arr[i] = KANJI_BUG[Math.floor(Math.random() * KANJI_BUG.length)];
+        el.textContent = arr.join(''); el.classList.add('mojibake'); setTimeout(() => { if (el.isConnected) { el.textContent = org; el.classList.remove('mojibake'); } }, 380); }
+    }
+    bug();
+  }, 40000 + Math.random() * 50000);
+})();
+
+/* ---- 3. 黒塗りの更新履歴 ---- */
+function redactNews(force) {
+  const ul = document.querySelector('#app .news'); if (!ul || (!force && Math.random() > .3)) return;
+  const li = document.createElement('li'); li.className = 'redact';
+  li.innerHTML = `<div class="it" data-redact><time>2026.██.██</time><span class="ct">███</span><span class="tt">██████を${Math.random() < .5 ? '追加' : '削除'}しました</span><span></span></div>`;
+  const items = ul.children; ul.insertBefore(li, items[1 + Math.floor(Math.random() * Math.max(1, items.length - 1))] || null);
+}
+$('#app').addEventListener('click', e => { if (e.target.closest('[data-redact]')) { ach('redact'); toast('……見なかったことにして'); } });
+
+/* ---- 4. 開いたまま10分たつと、色が抜けていく ---- */
+{ const dr = document.createElement('div'); dr.id = 'drain'; dr.setAttribute('aria-hidden', 'true'); document.body.appendChild(dr); if (!document.documentElement.classList.contains('fri13')) dr.style.display = 'none';
+  const t0 = Date.now(), MIN = 60000; let said = false;
+  setInterval(() => { if (document.hidden) return; const m = (Date.now() - t0 - (window.__drainSkip || 0)) / MIN; const v = m < 10 ? 0 : Math.min(.88, (m - 10) / 10 * .88);
+    dr.style.display = v || document.documentElement.classList.contains('fri13') ? '' : 'none'; dr.style.opacity = v.toFixed(3); if (v > .5 && !said) { said = true; ach('drain'); toast(NM() ? `……${NM()}の色、なくなっちゃうね` : '……色、なくなっちゃうね'); } }, 5000); }
+
+/* ---- 5. 知らない子 ---- */
+function strangerCard(force) {
+  const g = document.querySelector('#app #res .cgrid'); if (!g || (!force && Math.random() > .07)) return;
+  const m = C('meme') || CHARS[0], a = document.createElement('a'); a.className = 'cc stranger'; a.href = '#c-noone';
+  a.style.setProperty('--cc', '#1a0008'); a.innerHTML = `<span class="dots"></span>${fig({...m, image: '', icon: '', color: '#000'})}<span class="wl">──────</span><span class="nm"><small>NO NAME</small><b>？？？</b></span>`;
+  const cs = g.children; g.insertBefore(a, cs[Math.floor(Math.random() * cs.length)] || null);
+}
+
+/* ---- 9. ページの底の底 ---- */
+{ let tries = 0, open = false;
+  const deep = document.createElement('div'); deep.id = 'deep'; deep.hidden = true;
+  deep.innerHTML = `<p style="top:12%">……まだ、下りるの？</p><p style="top:30%">ここから先は、なにもないよ</p><p style="top:48%">……</p><p style="top:62%">ほんとうに、なにもないのに</p><div class="dfig"></div><p class="dlast">${'……みつけた'}</p><button class="more" data-deepup>上へもどる</button>`;
+  document.body.appendChild(deep);
+  const atBottom = () => innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+  const push = () => { if (open || !atBottom()) return; if (++tries >= 4) { open = true; deep.hidden = false; const m = C('meme') || CHARS[0]; deep.querySelector('.dfig').innerHTML = fig({...m}); deep.querySelector('.dlast').textContent = NM() ? `……みつけた、${NM()}` : '……みつけた'; } };
+  addEventListener('wheel', e => { if (e.deltaY > 0) push(); }, {passive: true});
+  let ty = 0; addEventListener('touchstart', e => { ty = e.touches[0].clientY; }, {passive: true});
+  addEventListener('touchend', e => { if (ty - e.changedTouches[0].clientY > 40) push(); }, {passive: true});
+  addEventListener('keydown', e => { if (['ArrowDown', 'PageDown', 'End', ' '].includes(e.key)) push(); });
+  const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) ach('deep'); }), {threshold: .6});
+  io.observe(deep.querySelector('.dlast'));
+  deep.addEventListener('click', e => { if (e.target.closest('[data-deepup]')) { scrollTo({top: 0, behavior: 'instant'}); closeDeep(); } });
+  window.closeDeep = () => { open = false; tries = 0; deep.hidden = true; };
+  window.openDeep = () => { tries = 3; scrollTo({top: document.documentElement.scrollHeight, behavior: 'instant'}); setTimeout(() => { scrollTo({top: document.documentElement.scrollHeight, behavior: 'instant'}); push(); }, 400); };
+  addEventListener('hashchange', () => window.closeDeep()); }
+
+/* ---- 10. 戻れない（1回だけ） ---- */
+{ const stack = []; let trapped = false;
+  try { trapped = sessionStorage.getItem('oc-noback') === '1'; } catch (e) {}
+  addEventListener('hashchange', () => {
+    const h = location.hash || '#home';
+    if (stack.length >= 2 && stack[stack.length - 2] === h) {
+      if (!trapped && !calm && (Math.random() < .06 || window.__trapNext)) { window.__trapNext = false; trapped = true; try { sessionStorage.setItem('oc-noback', '1'); } catch (e) {}
+        const to = stack[stack.length - 1]; ach('noback');
+        const o = document.createElement('div'); o.className = 'noback'; o.setAttribute('aria-hidden', 'true'); o.innerHTML = `<b>${NM() ? `……${esc(NM())}、戻らないで` : '……戻らないで'}</b>`;
+        document.body.appendChild(o); setTimeout(() => { location.hash = to; }, 60); setTimeout(() => o.remove(), 1800); return; }
+      stack.pop(); return; }
+    stack.push(h); if (stack.length > 30) stack.shift();
+  });
+  stack.push(location.hash || '#home'); }
+
+/* ---- 6. 呪いのカード ---- */
+const _gachaPull = gachaPull;
+gachaPull = () => {
+  if (GA.last === dayKey() && !window.__gfree) return;
+  if (!(Math.random() < .005 || window.__curse)) return _gachaPull();
+  window.__curse = false; GA.last = dayKey(); GA.today = {id: '__cursed', r: '???', line: ''}; GA.cursed = (GA.cursed || 0) + 1; saveGA(); ach('gacha1'); ach('cursed');
+  const o = document.createElement('div'); o.className = 'gpop r-cursed'; o.setAttribute('role', 'dialog');
+  o.innerHTML = `<div class="gflip"><div class="gback"><span>✕</span><small>TAP</small></div><div class="gfront">${cursedCard()}</div></div><p class="ghint">タップしてめくる</p>`;
+  document.body.appendChild(o); document.documentElement.style.overflow = 'hidden'; let st = 0;
+  o.addEventListener('click', () => { if (!st) { st = 1; o.classList.add('open'); o.querySelector('.ghint').textContent = '？？？'; if (typeof sfx === 'function') sfx([[48, .2], [47, .2], [46, .5]], 'sawtooth'); return; }
+    o.classList.add('out'); document.documentElement.style.overflow = ''; setTimeout(() => { o.remove(); if (location.hash === '#gacha') route(true); }, 400); });
+};
+const cursedCard = () => { const m = C('meme') || CHARS[0]; return `<div class="gcard r-cursed"><div class="gin"><span class="grar">???</span><div class="gfig">${fig({...m, image: '', icon: ''})}</div><div class="gnm"><small>█████</small><b>？？？</b></div><p class="gln">「……やっと、見つけてくれた」</p></div></div>`; };
+const _gachaPage = gachaPage;
+gachaPage = () => { let h = _gachaPage();
+  if (GA.last === dayKey() && GA.today && GA.today.id === '__cursed') h = h.replace(/<div class="gbox">[\s\S]*?<\/div>\s*<h3/, `<div class="gbox">${cursedCard()}<p class="gnext">……また明日。</p></div>\n  <h3`);
+  if (GA.cursed) h = h.replace(/(<div class="gbook">[\s\S]*?)<\/div><\/section>$/, `$1<span class="gb cursed" title="██████"><span class="th">█</span><em>???</em></span></div></section>`);
+  return h; };
+
+/* ---- 7. 差出人不明の手紙 ／ 8. 名前を聞く手紙 ---- */
+const ANON = {id: '_anon', title: '', body: 'ずっと、そこにいるね。\nわたしは、どこにもいないのに。\n\nあなたが見ているあいだだけ、\nわたしは、ここにいられる。\n\n……だから、閉じないで。'};
+const ASKN = {id: '_name', from: 'meme', title: 'おしえて', body: 'ねえ。\nいつも来てくれる、あなた。\n\nあなたの名前、教えて？\nわたし、ちゃんと呼びたいの。'};
+const _deliverMail = deliverMail;
+deliverMail = () => {
+  _deliverMail(); let note = '';
+  if (!MAIL._name && C('meme') && VISITS >= 3) { MAIL._name = {d: todayKey(), read: false}; note = 'めめから手紙が届きました'; }
+  if (!MAIL._anon && VISITS >= 4 && (AS.seen.length >= 5 || window.__anonNow)) { MAIL._anon = {d: todayKey(), read: false}; note = '差出人不明の手紙が届きました'; }
+  if (!note) return; LS.set('oc-mail', MAIL); mailBadge(true);
+  const n = document.createElement('a'); n.className = 'mailn'; n.href = '#mail'; n.innerHTML = `<span class="env"></span><span><small>NEW LETTER</small><b>${note}</b></span>`;
+  setTimeout(() => { document.body.appendChild(n); requestAnimationFrame(() => n.classList.add('on')); setTimeout(() => { n.classList.remove('on'); setTimeout(() => n.remove(), 500); }, 5200); }, 7000);
+};
+const _mailPage = mailPage;
+mailPage = () => { let h = _mailPage(); const extra = [];
+  const row = (id, who, title, col, faceHTML) => { const m = MAIL[id]; return `<button class="mi${m.read ? '' : ' un'}${id === '_anon' ? ' anon' : ''}" data-letter="${id}" style="--cc:${col}">${faceHTML}<span><small>${who}・${esc(m.d)}</small><b>${title}</b></span>${m.read ? '' : '<em>NEW</em>'}</button>`; };
+  if (MAIL._name && C('meme')) { const m = C('meme'); extra.push(row('_name', esc(m.name) + 'より', 'おしえて', esc(m.color), `<span class="th" style="--tc:${esc(m.color)}">${fig(m, 1)}</span>`)); }
+  if (MAIL._anon) extra.push(row('_anon', '差出人不明', '（件名なし）', '#000', '<span class="th anonf">?</span>'));
+  if (extra.length) h = h.replace('<div class="mlist">', '<div class="mlist">' + extra.join('')).replace('<p class="empty">まだ手紙は届いていません。</p>', '');
+  return h; };
+const _openLetter = openLetter;
+openLetter = id => {
+  if (id !== '_anon' && id !== '_name') { const l = LETS().find(x => x.id === id); if (l && /\{name\}/.test(l.body || '')) { const b = l.body; l.body = b.replace(/\{name\}/g, NM() || 'あなた'); _openLetter(id); l.body = b; return; } return _openLetter(id); }
+  MAIL[id].read = true; LS.set('oc-mail', MAIL); mailBadge();
+  const L = id === '_anon' ? ANON : ASKN, c = id === '_name' ? C('meme') : null;
+  const o = document.createElement('div'); o.className = 'letter' + (id === '_anon' ? ' anon' : ''); o.setAttribute('role', 'dialog');
+  const lines = L.body.split('\n').map((p, i) => `<p style="--i:${i}">${p ? esc(p) : '&nbsp;'}</p>`).join('');
+  const form = id === '_name' ? (NM() ? `<p class="nmdone">……${esc(NM())}。うん、覚えたよ。</p>` : `<form class="nmf"><input type="text" maxlength="12" placeholder="名前" aria-label="あなたの名前" autocomplete="nickname"><button class="more" type="submit">教える</button></form>`) : '';
+  o.innerHTML = `<div class="lp" style="--cc:${c ? esc(c.color) : '#222'}"><span class="seal"></span>${L.title ? `<small>${esc(L.title)}</small>` : ''}<div class="ltb">${lines}</div>${form}${c ? `<p class="ls">── ${esc(c.name)}</p><span class="th" style="--tc:${esc(c.color)}">${fig(c, 1)}</span>` : ''}</div><p class="lx">外をタップで閉じる</p>`;
+  document.body.appendChild(o); document.documentElement.style.overflow = 'hidden';
+  if (id === '_anon') ach('anon');
+  const close = () => { o.classList.add('out'); document.documentElement.style.overflow = ''; setTimeout(() => { o.remove(); if (location.hash === '#mail') route(true); }, 400); };
+  o.addEventListener('click', e => { if (e.target === o || e.target.classList.contains('lx')) close(); });
+  const f = o.querySelector('.nmf'); if (f) { f.querySelector('input').focus({preventScroll: true});
+    f.addEventListener('submit', e => { e.preventDefault(); const v = f.querySelector('input').value.trim().replace(/[<>]/g, '').slice(0, 12); if (!v) return; LS.set('oc-name', v); ach('named');
+      f.outerHTML = `<p class="nmdone">……${esc(v)}。<br>うん、覚えたよ。ずっと、ね。</p>`; }); }
+};
+
+/* ---- 画面ごとに ---- */
+function eerieRoute(h) {
+  if (h === 'news' || h === 'home' || h === '') setTimeout(() => redactNews(h === 'news' && Math.random() < .5), 300);
+  if (h === 'chars') setTimeout(() => strangerCard(), 200);
+  if (h === 'c-noone') { ach('stranger'); setTimeout(() => { const nf = document.querySelector('#app .nf h1'); if (nf) { nf.textContent = NM() ? `……${NM()}、その子はもういないよ` : '……その子は、もういないよ'; } }, 50); }
+}
+
+const pages = {gacha: gachaPage, omikuji: kujiPage, mail: mailPage, debug: debugPage, abyss: abyssPage, favs: favsPage, collection: collectionPage, shindan: shindanPage, home, news: newsPage, talks: talksPage, chars: charsPage, worlds: worldsPage, relations: relPage, gallery: galPage, prompts: promptsPage, about: aboutPage, birthdays: birthdaysPage, compare: comparePage, secret: secretPage};
 let isHome = true, routed = false;
 function route(keep) {
   if (ro) { ro.disconnect(); ro = null; }
