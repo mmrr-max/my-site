@@ -1301,7 +1301,14 @@ html.lite .wfx-doors .dc{filter:none}
 @keyframes rtf{0%{opacity:1}70%{opacity:1}100%{opacity:0}}
 html.retro body,html.retro body *:not(svg):not(svg *){font-family:"DotGothic16",monospace!important;border-radius:0!important;letter-spacing:.04em}
 html.retro .fg.fg.fg{filter:url(#pixelate)!important;image-rendering:pixelated}
-html.retro .th .fg.fg.fg,html.retro .th img,html.retro .th svg{filter:url(#pixelate-s)!important}
+html.retro .th .fg.fg.fg,html.retro .th img,html.retro .th svg{filter:url(#pixelate)!important;image-rendering:pixelated}
+/* 軽量モード＋レトロ：重いフィルターや演出を外す */
+html.lite.retro .fg.fg.fg,html.lite.retro .th .fg.fg.fg,html.lite.retro .th img,html.lite.retro .th svg{filter:none!important}
+html.lite.retro #app p,html.lite.retro #app dd,html.lite.retro #app li,html.lite.retro #app h2,html.lite.retro #app h3{text-shadow:none!important}
+html.lite #rcrt{display:none}
+html.lite .rwipe{animation:none}
+html.lite .rchest{animation:none}
+html.lite #rcur.on{animation:none}
 html.retro .cc,html.retro .news li,html.retro .card,html.retro .talk,html.retro .sdc,html.retro .ac,html.retro .more,html.retro .prof,html.retro .vbub{box-shadow:0 0 0 3px var(--ink),5px 5px 0 3px var(--acc2)!important}
 html.retro::after{content:"";position:fixed;inset:0;z-index:95;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 2px,transparent 2px 4px)}
 html.retro .sh .e,html.retro .info h1,html.retro .kvt h1{text-shadow:4px 4px 0 var(--acc2)!important}
@@ -4647,7 +4654,8 @@ let hero = null;
 function heroStart() {
   if (hero) return; const el = document.createElement('div'); el.id = 'rhero'; el.innerHTML = `<span class="f0">${heroSVG(0)}</span><span class="f1">${heroSVG(1)}</span>`; document.body.appendChild(el);
   hero = {el, x: innerWidth * .3, vx: 0, dir: 1, y: 0, vy: 0, auto: 0, key: 0, tm: 0};
-  const tick = () => { if (!hero) return; const h = hero;
+  let fr = 0; const tick = () => { if (!hero) return; const h = hero;
+    if (document.hidden || (document.documentElement.classList.contains('lite') && (fr++ & 1))) { requestAnimationFrame(tick); return; }
     if (h.key) { h.vx = h.key * 2.4; h.auto = 120; } else if (h.auto > 0) { h.auto--; h.vx *= .8; } else { if (Math.random() < .01) h.vx = (Math.random() < .5 ? -1 : 1) * (Math.random() < .5 ? 0 : 1); }
     h.x += h.vx; if (h.x < 0) { h.x = 0; h.vx = Math.abs(h.vx); } if (h.x > innerWidth - 34) { h.x = innerWidth - 34; h.vx = -Math.abs(h.vx); }
     if (h.vx) h.dir = h.vx > 0 ? 1 : -1; h.vy += .6; h.y = Math.min(0, h.y + h.vy); if (h.y === 0) h.vy = 0;
