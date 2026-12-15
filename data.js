@@ -602,11 +602,11 @@ const NEWS = [
 // prompt / negative は書いた場合だけ「プロンプトを見る」として表示されます（基本は省略でOK）
 const PROMPTS = [
   {
-    title: "サンプル：配布プロンプトのタイトル",
-    url: "",
-    cat: "キャラ", date: "2026.12.14",
-    desc: "これは見本です。url に配布ページのアドレスを入れると「配布ページを開く」ボタンになります。",
-    tags: ["魔法少女"],
+    title: "サンプル：プロンプト",
+    url: "https://note.com/mr_001_mm/n/nfc935e92f5e6",
+    cat: "キャラ", : "2026.10.14",
+    desc: "",
+    tags: [""],
     image: ""
   }
 ];
