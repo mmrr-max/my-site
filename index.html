@@ -2067,6 +2067,92 @@ html.abyssui:not(.ura):not(.ushi) ::selection{background:#d0244a;color:#fff}
 .aubox small{font:700 22px "Cinzel Decorative",serif;color:#ff2a4d;text-shadow:0 0 12px #ff2a4d}.aubox b{letter-spacing:.4em}.aubox span{font-size:13px;color:#c9a3ae}.aubox .more{margin-top:10px}
 @media(prefers-reduced-motion:reduce){.aukv .ausig,.aukv .aufg{animation:none}#aufx{display:none}}
 </style>
+<style>/* ===== 深淵のしるし：演出の追加 ===== */
+html.abyssui:not(.ura):not(.ushi) body{background-size:auto!important;background-repeat:no-repeat!important;background-image:radial-gradient(ellipse at 50% 120%,rgba(150,10,40,.45),transparent 60%),radial-gradient(ellipse at 50% -20%,rgba(60,20,50,.5),transparent 55%)!important}
+html.abyssui:not(.ura):not(.ushi) #bgfx{opacity:.35;filter:saturate(.6)}
+.aukv .aufig{height:min(96%,calc(100svh - 96px))!important}
+#aubg{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+#aubg .fog{position:absolute;width:70vmax;height:70vmax;border-radius:50%;filter:blur(40px);opacity:.5}
+#aubg .f1{left:-20vmax;top:10vh;background:radial-gradient(circle,rgba(120,8,32,.55),transparent 65%);animation:aufog 38s ease-in-out infinite alternate}
+#aubg .f2{right:-25vmax;top:45vh;background:radial-gradient(circle,rgba(70,20,60,.55),transparent 65%);animation:aufog 46s ease-in-out infinite alternate-reverse}
+@keyframes aufog{to{transform:translate(18vw,-12vh) scale(1.2)}}
+#aubg .wm{position:absolute;right:-2vw;bottom:-8vh;font:700 min(42vw,520px)/1 "Cinzel Decorative",serif;color:rgba(208,36,74,.035);letter-spacing:-.04em;user-select:none}
+#aubg s{position:absolute;top:0;width:1px;background:linear-gradient(rgba(208,36,74,0),rgba(208,36,74,.55));transform-origin:top;animation:authr var(--t) var(--d) ease-in-out infinite alternate}
+#aubg s::after{content:"";position:absolute;bottom:-3px;left:-2px;width:5px;height:5px;border-radius:50%;background:#ff2a4d;box-shadow:0 0 8px #ff2a4d}
+@keyframes authr{from{transform:rotate(-1.5deg)}to{transform:rotate(1.5deg)}}
+#audep{position:fixed;left:14px;top:50%;translate:0 -50%;z-index:20;display:grid;justify-items:center;gap:8px;pointer-events:none}
+#audep .ln{width:1px;height:28vh;background:rgba(208,36,74,.2);position:relative}#audep i{position:absolute;left:-1px;top:0;width:3px;background:linear-gradient(#5a1020,#ff2a4d);box-shadow:0 0 8px #ff2a4d}
+#audep b{font:700 10px "Cinzel Decorative",serif;color:#ff6b84;letter-spacing:.1em;writing-mode:vertical-rl}
+@media(max-width:760px){#audep{left:4px}#audep .ln{height:20vh}}
+.auw{position:fixed;z-index:3;pointer-events:none;font:500 clamp(14px,2vw,20px) "Shippori Mincho",serif;letter-spacing:.4em;color:rgba(255,107,132,.0);animation:auw 7s ease-in-out both}
+@keyframes auw{0%{color:rgba(255,107,132,0);filter:blur(6px);transform:translateY(10px)}40%,60%{color:rgba(255,107,132,.35);filter:blur(0)}100%{color:rgba(255,107,132,0);filter:blur(6px);transform:translateY(-10px)}}
+html.abyssui #aucur{position:fixed;left:-14px;top:-14px;width:28px;height:28px;z-index:200;pointer-events:none;border:1px solid rgba(255,42,77,.7);border-radius:50%;box-shadow:0 0 10px rgba(255,42,77,.4)}
+html.abyssui #aucur::after{content:"";position:absolute;left:12px;top:12px;width:4px;height:4px;border-radius:50%;background:#ff2a4d}
+.audot{position:fixed;z-index:199;width:4px;height:4px;margin:-2px;border-radius:50%;background:#ff2a4d;box-shadow:0 0 6px #ff2a4d;pointer-events:none;animation:audot .7s ease-out forwards}
+@keyframes audot{to{opacity:0;transform:translateY(14px) scale(.3)}}
+.aurip{position:fixed;z-index:199;width:10px;height:10px;margin:-5px;border:1px solid #ff2a4d;border-radius:50%;pointer-events:none;animation:aurip .8s ease-out forwards}
+@keyframes aurip{to{transform:scale(9);opacity:0;border-width:.2px}}
+.autr{position:fixed;inset:0;z-index:92;pointer-events:none;display:grid;place-items:center}
+.autr .cv{position:absolute;inset:0;background:linear-gradient(#07040a 0,#07040a 85%,#7a0f24 97%,#ff2a4d 100%);animation:autr 1.2s cubic-bezier(.7,0,.3,1) forwards}
+@keyframes autr{0%{transform:translateY(-100%)}40%,52%{transform:translateY(0)}100%{transform:translateY(105%)}}
+.autr b{position:relative;font:700 clamp(14px,2.4vw,22px) "Cinzel Decorative",serif;letter-spacing:.4em;color:#ff4d6d;text-shadow:0 0 14px #ff2a4d;animation:autrb 1.2s both}
+@keyframes autrb{0%,30%{opacity:0;filter:blur(8px)}45%{opacity:1;filter:none}60%{opacity:1}75%,100%{opacity:0}}
+#app.ausink{animation:ausink 1.2s cubic-bezier(.2,.7,.2,1) both}
+@keyframes ausink{0%,50%{opacity:0;filter:blur(10px);transform:translateY(-40px) scale(1.02)}100%{opacity:1;filter:none;transform:none}}
+html.abyssui:not(.ura):not(.ushi) .hd::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,#ff2a4d,transparent);animation:auhb 2.4s ease-in-out infinite}
+@keyframes auhb{0%,100%{opacity:.15}12%{opacity:.9}24%{opacity:.25}34%{opacity:.7}}
+html.abyssui:not(.ura):not(.ushi) .logo b{animation:aulg 7s steps(1) infinite}
+@keyframes aulg{0%,93%,100%{text-shadow:0 0 14px rgba(255,42,77,.6);translate:0}94%{text-shadow:3px 0 rgba(0,255,255,.5),-3px 0 #ff2a4d;translate:2px 0}96%{text-shadow:-2px 0 rgba(0,255,255,.5),2px 0 #ff2a4d;translate:-1px 0}}
+html.abyssui:not(.ura):not(.ushi) .sh .j{position:relative;overflow:hidden}
+html.abyssui:not(.ura):not(.ushi) .sh .j::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);animation:aushine 5s ease-in-out infinite}
+@keyframes aushine{0%,70%{left:-60%}100%{left:130%}}
+html.abyssui:not(.ura):not(.ushi) .cc .fg{filter:grayscale(.55) brightness(.85);transition:filter .4s}
+html.abyssui:not(.ura):not(.ushi) .cc:hover .fg{filter:none drop-shadow(0 0 14px rgba(255,42,77,.5))}
+html.abyssui:not(.ura):not(.ushi) .cc:hover{animation:aucc .25s steps(2) 1}
+@keyframes aucc{50%{translate:2px -1px}}
+html.abyssui:not(.ura):not(.ushi) .toast{background:#1a0610;color:#ffd6dd;border:1px solid #5a1020}
+html.abyssui:not(.ura):not(.ushi) .achp{background:rgba(16,6,12,.96);border-color:#5a1020}
+.ft .ausign{margin:14px 0 0;text-align:center;font-size:12px;letter-spacing:.4em;color:#ff6b84}
+html.abyssui{scrollbar-color:#7a0f24 #07040a}
+html.lite #aubg .fog{animation:none;filter:none;opacity:.35}
+html.lite.abyssui .hd::after,html.lite.abyssui .logo b,html.lite.abyssui .sh .j::after{animation:none!important}
+@media(prefers-reduced-motion:reduce){#aubg .fog,#aubg s,.autr,#app.ausink{animation:none!important}}
+</style>
+<style>/* ===== しののキャラページ ===== */
+.shcs .csbg{background:radial-gradient(circle at 28% 62%,rgba(179,36,63,.45),transparent 48%),radial-gradient(ellipse at 50% 120%,rgba(120,8,32,.6),transparent 60%),linear-gradient(112deg,transparent 0 30%,rgba(179,36,63,.12) 30% 56%,transparent 56%)!important}
+.shcs .shsig{position:absolute;left:28%;top:55%;width:min(110vw,760px);height:min(110vw,760px);translate:-50% -50%;color:rgba(208,36,74,.35);animation:auspin 90s linear infinite;pointer-events:none;z-index:0}
+@media(max-width:860px){.shcs .shsig{left:50%;top:40%}}
+.shcs .tabs .tab.on{background:#b3243f;color:#fff}
+.shcs .thumbs .th img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+.shvis .fg{animation:slin2 .8s cubic-bezier(.2,.8,.2,1) both,shbr 6s 1s ease-in-out infinite!important;filter:drop-shadow(0 0 26px rgba(208,36,74,.45)) drop-shadow(0 24px 40px rgba(0,0,0,.6))!important}
+@keyframes shbr{50%{translate:0 -6px}}
+.shvis::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:var(--shimg) no-repeat bottom/contain;opacity:0}
+.shvis.tw .fg{animation:shtw .35s steps(3) 1!important}
+@keyframes shtw{33%{translate:-6px 0;filter:drop-shadow(6px 0 0 rgba(0,255,255,.45)) drop-shadow(-6px 0 0 rgba(255,42,77,.7))}66%{translate:4px 0}}
+.shvis .bign{color:rgba(208,36,74,.18)!important;font-family:"Cinzel Decorative",serif!important;animation:shbn 8s steps(1) infinite}
+@keyframes shbn{0%,90%,100%{opacity:1;translate:0}91%{opacity:.4;translate:4px 0}93%{opacity:1;translate:-3px 0}}
+.shvis .wm{font:700 12px "Cinzel Decorative",serif!important;color:#ff6b84!important;letter-spacing:.3em}
+.sheyes{position:absolute;left:50%;top:14%;z-index:0;display:flex;gap:46px;translate:-50% 0;pointer-events:none;opacity:0;animation:sheye 11s 3s infinite}
+.sheyes i{width:9px;height:4px;border-radius:50%;background:#ff2a4d;box-shadow:0 0 12px #ff2a4d,0 0 30px #ff2a4d}
+@keyframes sheye{0%,82%,100%{opacity:0}85%,92%{opacity:.8}88%{opacity:.1}}
+.shbub{position:absolute;left:50%;top:8%;z-index:5;margin:0;translate:-50% 0;max-width:80%;padding:10px 16px;background:rgba(10,4,8,.88);border:1px solid #b3243f;color:#ffd6dd;font-size:14px;letter-spacing:.1em;white-space:nowrap;opacity:0;pointer-events:none}
+.shbub.on{animation:shbub 3.2s both}
+@keyframes shbub{0%{opacity:0;transform:translateY(8px);filter:blur(4px)}12%,80%{opacity:1;transform:none;filter:none}100%{opacity:0;filter:blur(4px)}}
+.shh1{text-shadow:0 0 24px rgba(208,36,74,.7),3px 3px 0 #3a0614!important;animation:shh1 6s steps(1) infinite}
+@keyframes shh1{0%,94%,100%{translate:0}95%{translate:3px 0;text-shadow:3px 0 rgba(0,255,255,.5),-3px 0 #ff2a4d}97%{translate:-2px 0}}
+.shcs .prof dd .shlk,.shlk{color:#6d5a61;letter-spacing:.3em;cursor:help}
+.shlk.big{letter-spacing:.2em}
+.shcs .shyou{display:grid;place-items:center;background:radial-gradient(circle,#3a0614,#0a0306);border:1px solid #b3243f;font:700 11px "Cinzel Decorative",serif;color:#ff6b84;letter-spacing:.1em}
+.shcs .role{background:#3a0614;color:#ffd6dd;border-color:#b3243f}
+.shen{position:fixed;inset:0;z-index:150;background:#000;display:grid;place-items:center;pointer-events:none;animation:shen 2.1s ease-in both}
+@keyframes shen{0%,70%{opacity:1}100%{opacity:0}}
+.shen i{position:absolute;top:44%;width:22px;height:10px;border-radius:50%;background:#ff2a4d;box-shadow:0 0 18px #ff2a4d,0 0 50px #ff2a4d;transform:scaleY(0);animation:sheo 1.6s .2s both}
+.shen i:first-child{left:calc(50% - 50px)}.shen i:nth-child(2){left:calc(50% + 28px)}
+@keyframes sheo{0%{transform:scaleY(0)}25%{transform:scaleY(1)}35%{transform:scaleY(.1)}45%,80%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+.shen b{position:absolute;top:56%;font:500 15px "Shippori Mincho",serif;letter-spacing:.5em;color:#ff6b84;opacity:0;animation:fin 1s .8s both}
+html.lite .shcs .shsig,html.lite .sheyes{animation:none}html.lite .sheyes{display:none}
+@media(prefers-reduced-motion:reduce){.shen,.shcs .shsig,.shvis .fg,.sheyes,.shh1{animation:none!important}}
+</style>
 <main id="app"></main>
 <div class="lb" id="lb" role="dialog" aria-modal="true"></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -4448,7 +4534,7 @@ $('#app').addEventListener('click', e => {
 });
 
 /* しののプロフィール */
-function shinoPage() {
+let shinoPage = function () {
   const D = DP(), S = D.shino, st = deepStage(); if (!st) return notFound();
   const fg = S.image ? `<img src="${esc(S.image)}" alt="${esc(S.name)}">` : `<span class="dpsf big"></span>`;
   return `<section class="sec shp" style="padding-top:140px;--cc:${esc(S.color)}"><div class="shpin">
@@ -4916,7 +5002,7 @@ setTimeout(() => { myBdShow(); voicemail(); }, 600);
    トップの立ち絵は、しのひとりになる
    ============================================================ */
 const AUon = () => document.documentElement.classList.contains('abyssui');
-function auApply() { const R = document.documentElement, on = !!AS.got.abyss && LS.get('oc-abyssui', true) !== false; R.classList.toggle('abyssui', on); auFx(on); }
+let auApply = function () { const R = document.documentElement, on = !!AS.got.abyss && LS.get('oc-abyssui', true) !== false; R.classList.toggle('abyssui', on); auFx(on); }
 function auFx(on) {
   let f = document.getElementById('aufx'); if (!on || document.documentElement.classList.contains('lite')) { if (f) f.remove(); return; } if (f) return;
   f = document.createElement('div'); f.id = 'aufx'; f.setAttribute('aria-hidden', 'true');
@@ -4941,6 +5027,91 @@ const auBtn = () => AS.got.abyss ? `<button class="more" data-abyssui>${AUon() ?
 { const _sp = shinoPage; shinoPage = () => { const h = _sp(); return h.replace('<p class="shst">', `<p style="margin:0 0 10px">${auBtn()}</p><p class="shst">`); }; }
 { const _a2 = ach; ach = k => { const first = k === 'abyss' && !AS.got.abyss; _a2(k); if (first) { auApply(); setTimeout(() => toast('深淵のしるしが、刻まれました'), 3000); } }; }
 auApply();
+
+/* ===== 深淵のしるし：演出の追加 ===== */
+const AUL = () => document.documentElement.classList.contains('lite') || calm;
+/* 背景の層（霧・吊るされた赤い糸・透かし） */
+function auBg(on) {
+  let g = document.getElementById('aubg'); if (!on) { if (g) g.remove(); return; } if (g) return;
+  g = document.createElement('div'); g.id = 'aubg'; g.setAttribute('aria-hidden', 'true');
+  g.innerHTML = `<i class="fog f1"></i><i class="fog f2"></i><b class="wm">B∞</b>${AUL() ? '' : Array.from({length: 9}, (_, i) => `<s style="left:${(6 + i * 11 + Math.random() * 5).toFixed(1)}%;height:${(18 + Math.random() * 46).toFixed(0)}vh;--d:${(Math.random() * 6).toFixed(1)}s;--t:${(5 + Math.random() * 5).toFixed(1)}s"></s>`).join('')}`;
+  document.body.appendChild(g);
+}
+/* 深度メーター */
+function auDepth(on) {
+  let m = document.getElementById('audep'); if (!on) { if (m) m.remove(); return; } if (m) return;
+  m = document.createElement('div'); m.id = 'audep'; m.setAttribute('aria-hidden', 'true'); m.innerHTML = '<span class="ln"><i></i></span><b>0000m</b>'; document.body.appendChild(m);
+  const upd = () => { if (!m.isConnected) return; const max = document.documentElement.scrollHeight - innerHeight, p = max > 0 ? Math.min(1, scrollY / max) : 0; m.querySelector('i').style.height = (p * 100).toFixed(1) + '%'; m.querySelector('b').textContent = p > .985 ? 'B∞' : String(Math.round(p * 6666)).padStart(4, '0') + 'm'; };
+  addEventListener('scroll', upd, {passive: true}); m.upd = upd; upd();
+}
+/* ささやき */
+let auWT = null;
+function auWhisper(on) {
+  clearTimeout(auWT); if (!on || AUL() || H0()) return;
+  const W = ['……みてる', 'おかえり', 'ずっと、ここにいる', 'もっと、下へ', 'ふふ。変なの', 'こっちだよ', '……{name}'];
+  const go = () => { if (!AUon()) return; if (!document.hidden) { const s = document.createElement('span'); s.className = 'auw'; s.textContent = fillT(W[Math.random() * W.length | 0]); s.style.cssText = `left:${8 + Math.random() * 70}%;top:${15 + Math.random() * 65}%`; document.body.appendChild(s); setTimeout(() => s.remove(), 7000); } auWT = setTimeout(go, 18000 + Math.random() * 20000); };
+  auWT = setTimeout(go, 9000);
+}
+/* カーソル（PCだけ） */
+let auCur = null;
+function auCursor(on) {
+  if (!on || AUL() || !matchMedia('(pointer:fine)').matches) { if (auCur) { auCur.remove(); auCur = null; } return; } if (auCur) return;
+  auCur = document.createElement('div'); auCur.id = 'aucur'; auCur.setAttribute('aria-hidden', 'true'); document.body.appendChild(auCur);
+  let x = innerWidth / 2, y = innerHeight / 2, tx = x, ty = y, last = 0;
+  addEventListener('pointermove', e => { tx = e.clientX; ty = e.clientY; if (!auCur) return; const now = Date.now(); if (now - last > 45) { last = now; const d = document.createElement('i'); d.className = 'audot'; d.style.cssText = `left:${tx}px;top:${ty}px`; document.body.appendChild(d); setTimeout(() => d.remove(), 700); } }, {passive: true});
+  const loop = () => { if (!auCur) return; x += (tx - x) * .18; y += (ty - y) * .18; auCur.style.transform = `translate(${x}px,${y}px)`; requestAnimationFrame(loop); }; loop();
+}
+document.addEventListener('pointerdown', e => { if (!AUon() || AUL()) return; const r = document.createElement('i'); r.className = 'aurip'; r.style.cssText = `left:${e.clientX}px;top:${e.clientY}px`; document.body.appendChild(r); setTimeout(() => r.remove(), 800); }, {passive: true});
+/* 画面の切り替え：深みへ沈んでいく */
+function auTransition() {
+  const o = document.createElement('div'); o.className = 'autr'; o.setAttribute('aria-hidden', 'true');
+  const d = Math.floor(1000 + Math.random() * 8999); o.innerHTML = `<i class="cv"></i><b>B∞ ── ${d}m</b>`; document.body.appendChild(o);
+  const app = $('#app'); app.classList.remove('ausink'); void app.offsetWidth; app.classList.add('ausink'); setTimeout(() => app.classList.remove('ausink'), 1200);
+  try { if (typeof sfx === 'function') sfx([[38, .35]], 'sine'); } catch (e) {}
+  setTimeout(() => o.remove(), 1300);
+}
+{ const _sp = specialFx; specialFx = (h, w, app) => AUon() && !RT() ? (auTransition(), true) : _sp(h, w, app); }
+/* まとめて出し入れ */
+{ const _ap = auApply; auApply = () => { _ap(); const on = AUon(); auBg(on); auDepth(on); auWhisper(on); auCursor(on); const s = document.querySelector('.ft .ausign'); if (on && !s) { const e = document.createElement('p'); e.className = 'ausign'; e.textContent = '── 最深部より。　しの'; const ft = $('.ft'); if (ft) ft.appendChild(e); } else if (!on && s) s.remove(); }; }
+auApply();
+
+/* ===== しののキャラページ（ほかの子と同じ形。演出だけ、しの専用） ===== */
+shinoPage = () => {
+  const D = DP(), S = D.shino, st = deepStage(); if (!st) return notFound();
+  const lock = (v, s) => st >= (s || 1) ? esc(fillT(v)) : '<span class="shlk" data-scr>？？？</span>';
+  const cols = S.colors || [['#1a1418', '髪'], ['#f3f0f2', 'リボン'], [S.color, 'しの']];
+  const fg = S.image ? `<img class="fg" src="${esc(S.image)}" alt="${esc(S.name)}">` : '<span class="dpsf big"></span>';
+  return `<section class="cs shcs" style="--cc:${esc(S.color)}"><div class="csbg"></div><div class="dots"></div>${SIGIL.replace('class="ausig"', 'class="ausig shsig"')}
+  <div class="tabs"><a class="tab on" href="#shino">B∞</a><a class="tab" href="#abyss">最深部</a></div>
+  <div class="thumbs"><a class="th on" href="#shino" style="--tc:${esc(S.color)}" aria-label="${esc(S.name)}">${S.icon || S.image ? `<img class="fg" src="${esc(S.icon || S.image)}" alt="">` : '<span class="dpsf"></span>'}</a></div>
+  <div class="csm"><div class="vis shvis" data-shv><span class="bign">${esc(S.en)}</span><span class="wm">B∞</span><span class="sheyes" aria-hidden="true"><i></i><i></i></span>${fg}<p class="shbub" aria-live="polite"></p></div>
+  <div class="info"><a class="wn" href="#chars">← 一覧</a>　<a class="wn" href="#abyss">最深部</a><h1 class="shh1">${esc(S.name)}</h1><div class="ro">${esc(S.en)}</div>${S.kana && S.kana !== S.name ? `<div class="kn">${esc(S.kana)}</div>` : ''}
+    <span class="role">最深部の住人</span><div><span class="tg">隠しキャラ</span><span class="tg">B∞</span>${st >= 3 ? '<span class="tg">真実</span>' : ''}</div>
+    ${S.catch ? `<p class="catch">${esc(fillT(S.catch))}</p>` : ''}
+    <h2 class="h2">PROFILE</h2><dl class="prof">${S.rows.map(([k, v, s]) => `<dt>${esc(k)}</dt><dd>${lock(v, s)}</dd>`).join('')}</dl>
+    <h2 class="h2">COLOR</h2>${swatches({colors: cols, color: S.color})}
+    ${S.story ? `<h2 class="h2">STORY</h2>${st >= 2 ? fillT(S.story).split(/\n+/).map(p => `<p>${esc(p)}</p>`).join('') : '<p class="shlk big" data-scr>…………まだ、教えてあげない。</p>'}` : ''}
+    ${(S.lines || []).length ? `<h2 class="h2">VOICE</h2><div class="shlines">${S.lines.map(l => `<p class="${st >= 2 ? '' : 'lk'}">「${st >= 2 ? esc(fillT(l)) : '？？？'}」</p>`).join('')}</div>` : ''}
+    <h2 class="h2">RELATION</h2><div class="rel"><a href="#home"><span class="th shyou" style="--tc:${esc(S.color)}"><span>YOU</span></span><span><b>${esc(NM() || 'あなた')}</b><br><span style="color:var(--sub);font-size:14px">${st >= 3 ? 'ずっと、見ていた人' : '見つけてくれた人'}</span></span></a></div>
+    <p class="shst">開示 ${st} / 3 ${st < 3 ? '── まだ、知らないことがある' : '── すべて'}</p>
+    ${DS.end ? `<div class="dprow">${DS.stay ? '<button class="more" data-unstay>上の世界から、しのを帰す</button>' : DS.ends.includes('stay') ? '<button class="more" data-restay>もう一度、いっしょにいる</button>' : ''}<button class="more" data-dpcert>到達証明書</button><a class="more" href="#abyss">最深部へ</a></div>` : ''}
+  </div></div></section>`;
+};
+{ const _sp2 = shinoPage; shinoPage = () => { const h = _sp2(); return h.replace('<p class="shst">', `<p style="margin:0 0 10px">${auBtn()}</p><p class="shst">`); }; }
+/* しのに触れると、しゃべる */
+$('#app').addEventListener('click', e => { const v = e.target.closest('[data-shv]'); if (!v) return; const S = DP().shino, b = v.querySelector('.shbub'); if (!b) return;
+  const L = (S.lines && S.lines.length && deepStage() >= 2) ? S.lines : ['……なに？', 'ふふ。', 'あんまり、見ないで', '……変なの'];
+  b.textContent = fillT(L[Math.random() * L.length | 0]); b.classList.remove('on'); void b.offsetWidth; b.classList.add('on'); v.classList.remove('tw'); void v.offsetWidth; v.classList.add('tw');
+  try { jsWhisper(.8); } catch (x) {} });
+/* 「？？？」に触れると、一瞬だけ文字がにじむ */
+$('#app').addEventListener('pointerover', e => { const el = e.target.closest('[data-scr]'); if (!el || el.dataset.busy) return; el.dataset.busy = 1; const orig = el.textContent, ch = '縺ｦ繧九ｈ豁ｻ蜷譁ｮ∞†'; let n = 0;
+  const iv = setInterval(() => { el.textContent = [...orig].map(c => c === '…' ? c : ch[Math.random() * ch.length | 0]).join(''); if (++n > 6) { clearInterval(iv); el.textContent = orig; delete el.dataset.busy; } }, 60); });
+/* しののページに入るときだけの演出：暗闇で目がひらく */
+function shinoEnter() {
+  const o = document.createElement('div'); o.className = 'shen'; o.setAttribute('aria-hidden', 'true'); o.innerHTML = '<i></i><i></i><b>……みつけた？</b>';
+  document.body.appendChild(o); try { jsWhisper(1.2); } catch (e) {} setTimeout(() => o.remove(), 2100);
+}
+{ const _sp = specialFx; specialFx = (h, w, app) => h === 'shino' && deepStage() ? (shinoEnter(), true) : _sp(h, w, app); }
 
 const pages = {radio: radioPage, shino: shinoPage, diary: diaryPage, countdown: countdownPage, gacha: gachaPage, omikuji: kujiPage, mail: mailPage, debug: debugPage, abyss: abyssPage, favs: favsPage, collection: collectionPage, shindan: shindanPage, home, news: newsPage, talks: talksPage, chars: charsPage, worlds: worldsPage, relations: relPage, gallery: galPage, prompts: promptsPage, about: aboutPage, birthdays: birthdaysPage, compare: comparePage, secret: secretPage};
 let isHome = true, routed = false;
