@@ -1871,7 +1871,8 @@ html.stay #sky{box-shadow:inset 0 0 120px rgba(120,0,30,.25)}
 .dpsf{display:block;width:90px;height:120px;background:radial-gradient(circle at 50% 30%,#000 0 22%,transparent 23%),radial-gradient(ellipse at 50% 100%,#000 0 48%,transparent 49%);filter:drop-shadow(0 0 14px rgba(255,42,77,.6));position:relative}
 .dpsf::after{content:"";position:absolute;left:50%;top:27%;width:22px;height:3px;margin-left:-11px;background:radial-gradient(circle,#ff2a4d 0 2px,transparent 3px) 0 0/11px 3px;animation:dpblink 4s infinite}
 @keyframes dpblink{0%,46%,50%,100%{opacity:1}48%{opacity:0}}
-.dpsf.big{width:160px;height:220px;margin:30px auto 0}.dpsf img,.dpsh img{display:block;max-height:220px}
+.dpsf.big{width:160px;height:220px;margin:30px auto 0}.dpsf img{display:block;max-height:220px}
+.dpsh img{display:block;width:96px;height:96px;object-fit:cover;object-position:50% 12%;border-radius:50%;border:2px solid #b3243f;box-shadow:0 0 18px rgba(255,42,77,.45)}
 .dplog{text-align:left;min-height:200px}
 .dplog p{margin:0 0 14px;line-height:1.9}.dplog .sh{color:#f3e6ea}.dplog .sh::before{content:"しの　";color:#ff4d6d;font-size:12px;letter-spacing:.2em}
 .dplog .me{color:#a77c86;text-align:right}.dplog .me::before{content:"あなた　";font-size:12px}
@@ -2024,6 +2025,47 @@ html.pad #rhud{right:auto;left:50%;translate:-50% 0;bottom:178px;z-index:97}html
 .dplo p{position:absolute;left:0;right:0;bottom:8vh;text-align:center;font-size:18px;letter-spacing:.15em;color:#eee}.stayw{position:fixed;inset:0;z-index:140;display:grid;place-content:center;gap:10px;text-align:center;background:rgba(0,0,0,.88);pointer-events:none;animation:mmin .4s both}.stayw.out{animation:mmout .9s both}
 .stayw p{margin:0;color:#e9d6dc;font-size:18px;letter-spacing:.25em;animation:sdin 1s both}.stayw p+p{color:#ff6b7d;animation-delay:1.2s}
 .dplo p b{display:block;font-size:12px;color:#ff4d6d;margin-bottom:6px}
+</style>
+<style>/* ===== 深淵のしるし ===== */
+html.abyssui:not(.ura):not(.ushi){color-scheme:dark!important;--bg:#07040a!important;--ink:#ece2e7!important;--sub:#94808a!important;--card:#100810!important;--line:#33161f!important;--accent:#d0244a!important;--acc2:#7a0f24!important;--acc3:#d9c7cf!important}
+html.abyssui:not(.ura):not(.ushi) body{background-color:#07040a;background-image:radial-gradient(ellipse at 50% 120%,rgba(150,10,40,.45),transparent 60%),radial-gradient(ellipse at 50% -20%,rgba(60,20,50,.5),transparent 55%),repeating-linear-gradient(90deg,rgba(255,255,255,.012) 0 1px,transparent 1px 90px);background-attachment:fixed}
+html.abyssui:not(.ura):not(.ushi) .kv{background:radial-gradient(ellipse at 50% 75%,rgba(140,10,35,.55),transparent 60%),#07040a!important}
+html.abyssui:not(.ura):not(.ushi) .kv .ring,html.abyssui:not(.ura):not(.ushi) .kv .blob,html.abyssui:not(.ura):not(.ushi) .kv .lace,html.abyssui:not(.ura):not(.ushi) .kv .moon{display:none}
+html.abyssui:not(.ura):not(.ushi) .kv .spk{filter:hue-rotate(-40deg) saturate(3) brightness(.7)}
+html.abyssui:not(.ura):not(.ushi) .kv .fade{background:linear-gradient(transparent,#07040a)!important}
+.aukv{justify-content:center!important;padding:0!important}
+.kv>.ausig{position:absolute;z-index:0;left:50%;top:46%;width:min(120vw,820px);height:min(120vw,820px);translate:-50% -50%;color:rgba(208,36,74,.45);animation:auspin 120s linear infinite;pointer-events:none}
+@keyframes auspin{to{rotate:360deg}}
+.aukv .aufig{height:96%;margin:0;position:relative;z-index:1;animation:rise 1.6s cubic-bezier(.2,.8,.2,1) both}
+.aukv .aufg{height:100%;width:auto;display:block;filter:drop-shadow(0 0 30px rgba(208,36,74,.45)) drop-shadow(0 30px 40px rgba(0,0,0,.8));animation:aubr 6s ease-in-out infinite,auglt 9s steps(1) infinite}
+.aukv .dpsf.aufg{width:240px;height:340px;margin:0 auto}
+@keyframes aubr{50%{transform:translateY(-6px)}}
+@keyframes auglt{0%,96%,100%{opacity:1;translate:0}96.5%{opacity:.4;translate:4px 0}97.5%{opacity:1;translate:-3px 0}}
+@media(max-width:860px){html.abyssui:not(.ura):not(.ushi) .kvt{text-align:center;left:20px;right:20px}}
+@media(min-width:861px){.aukv{justify-content:flex-end!important;padding-right:12vw!important}.kv>.ausig{left:auto;right:calc(12vw - 160px);translate:0 -50%}}
+html.abyssui:not(.ura):not(.ushi) .kvt h1{color:#f3e6ea!important;text-shadow:0 0 30px rgba(208,36,74,.6),3px 3px 0 #3a0614!important;letter-spacing:.04em}
+html.abyssui:not(.ura):not(.ushi) .kvt .j{color:#ff6b84;letter-spacing:.4em;font-weight:500}
+.aum{margin:10px 0 0;font-size:15px;color:#c9a3ae;letter-spacing:.15em;animation:fin 3s 1s both}
+html.abyssui .logo b::after{content:"B∞";margin-left:.45em;font:700 .42em "Cinzel Decorative",serif;color:#ff2a4d;vertical-align:super;text-shadow:0 0 10px #ff2a4d}
+html.abyssui.deep .logo b::after{content:"✝ B∞"}
+html.abyssui:not(.ura):not(.ushi) .hd.solid{background:rgba(7,4,10,.88)!important;border-bottom:1px solid #33161f}
+html.abyssui:not(.ura):not(.ushi) .sh .e{color:#f3e6ea;text-shadow:0 0 20px rgba(208,36,74,.7),2px 2px 0 #3a0614}
+html.abyssui:not(.ura):not(.ushi) .sh .j{background:linear-gradient(100deg,#5a0a1c,#b3243f 50%,#5a0a1c);color:#fff}
+html.abyssui:not(.ura):not(.ushi) .card,html.abyssui:not(.ura):not(.ushi) .cc,html.abyssui:not(.ura):not(.ushi) .sdc,html.abyssui:not(.ura):not(.ushi) .ac,html.abyssui:not(.ura):not(.ushi) .news li,html.abyssui:not(.ura):not(.ushi) .today{background:linear-gradient(180deg,#120911,#0a050a)!important;border-color:#33161f!important}
+html.abyssui:not(.ura):not(.ushi) .cc:hover,html.abyssui:not(.ura):not(.ushi) .card:hover{box-shadow:0 0 0 1px #d0244a,0 0 24px rgba(208,36,74,.35)!important}
+html.abyssui:not(.ura):not(.ushi) .more{color:#ff6b84;border-color:#d0244a}
+html.abyssui:not(.ura):not(.ushi) .more:hover{background:#d0244a;color:#fff}
+html.abyssui:not(.ura):not(.ushi) .ft{background:linear-gradient(180deg,#0c0509,#1a0610)!important;color:#c9a3ae}
+html.abyssui:not(.ura):not(.ushi) .ft::before{background:#0c0509!important}
+html.abyssui:not(.ura):not(.ushi) .menu{background:radial-gradient(ellipse at 50% 110%,rgba(140,10,35,.6),transparent 60%),#07040a!important}
+html.abyssui:not(.ura):not(.ushi) #sky{opacity:0!important}
+html.abyssui:not(.ura):not(.ushi) ::selection{background:#d0244a;color:#fff}
+#aufx{position:fixed;inset:0;z-index:14;pointer-events:none;overflow:hidden}
+#aufx i{position:absolute;bottom:-10px;width:var(--s);height:var(--s);border-radius:50%;background:#ff3b5c;box-shadow:0 0 6px #ff2a4d;opacity:0;animation:aufl var(--t) var(--d) linear infinite}
+@keyframes aufl{0%{opacity:0;transform:translate(0,0)}10%{opacity:.8}90%{opacity:.5}100%{opacity:0;transform:translate(var(--x),-105vh)}}
+.aubox{display:grid;justify-items:center;gap:4px;text-align:center;margin:10px 0 30px;padding:22px;border:1px solid #5a1020;background:radial-gradient(ellipse at 50% 120%,rgba(140,10,35,.4),transparent 70%),#0a050a;color:#ece2e7}
+.aubox small{font:700 22px "Cinzel Decorative",serif;color:#ff2a4d;text-shadow:0 0 12px #ff2a4d}.aubox b{letter-spacing:.4em}.aubox span{font-size:13px;color:#c9a3ae}.aubox .more{margin-top:10px}
+@media(prefers-reduced-motion:reduce){.aukv .ausig,.aukv .aufg{animation:none}#aufx{display:none}}
 </style>
 <main id="app"></main>
 <div class="lb" id="lb" role="dialog" aria-modal="true"></div>
@@ -2726,7 +2768,7 @@ const BGM = {on: false, ctx: null, el: null, timer: null, step: 0, next: 0, out:
 function bgmWant() {
   if (BGM.force && TRACKS[BGM.force]) return BGM.force;
   const R = document.documentElement.classList, h = location.hash.slice(1) || 'home';
-  if (h === 'abyss' || h === 'shino') return 'abyss'; if (h === 'radio' && radioOpen()) return 'radio'; if (R.contains('ura')) return 'ura'; if (R.contains('ushi')) return 'ushi'; if (R.contains('retro')) return 'retro'; if (R.contains('gold')) return 'gold';
+  if (h === 'abyss' || h === 'shino') return 'abyss'; if (h === 'radio' && radioOpen()) return 'radio'; if (R.contains('ura')) return 'ura'; if (R.contains('ushi')) return 'ushi'; if (R.contains('abyssui') && h === 'home') return 'abyss'; if (R.contains('retro')) return 'retro'; if (R.contains('gold')) return 'gold';
   let w = null; if (h.startsWith('c-')) w = W((C(h.slice(2)) || {}).world); else if (h.startsWith('w-')) w = W(h.slice(2));
   const k = w && (w.bgm || w.id); return TRACKS[k] ? k : 'main';
 }
@@ -3076,7 +3118,7 @@ function debugPage() {
   <p class="note">自分用の確認ページです。公開するときは data.js の <code>DEBUG</code> を <code>false</code> にしてください。ここで出した演出でも実績は解除されるので、最後に「記録を全部リセット」を押すと元に戻せます。</p>
   ${G('OPENING ／ オープニング（ページを読み込み直します）', [B('op-normal', 'ふつうのオープニング', 'カーテンが開く'), B('op-ushi', '丑三つ時のオープニング', '時計と月＋丑三つ時モード'), B('op-rare', 'レアなオープニング', '100回に1回のもの')])}
   ${G('HIDDEN ／ 隠し要素', [B('ura', '裏モード 切り替え', 'ロゴ7回タップと同じ'), B('meme', 'ずっと、見てるよ', 'めめの演出'), B('hearts', 'ハートの雨', 'めめの演出の最後'), B('ushi', '丑三つ時モード 切り替え', '色だけ切り替え'), B('egg', '404ページ（アプリ内）', '「404」を3回タップ'), B('egg2', '404ページ（単体）', 'GitHubでだけ動きます'), B('secret', '合言葉のページ', '#secret')])}
-  ${G('ABYSS ／ 最深部', [B('frag-show', '欠片を表示', '裏モードにして、欠片の場所を濃く表示'), B('frag-all', '欠片を全部持った状態にする', 'そのあとキャラ一覧で検索'), B('abyss', '最深部へ', '欠片を全部持って移動'), B('dp-1', 'B1 くらやみ', '最深部から'), B('dp-2', 'B2 きおく', ''), B('dp-3', 'B3 とびら', ''), B('dp-4', 'B4 なまえ', ''), B('dp-5', 'B5 しのと話す', ''), B('dp-truth', '真の最深部', '結末を選んだことにして開く'), B('dp-cert', '到達証明書', '今の記録で作る'), B('dp-shino', 'しののページ', ''), B('dp-reset', '最下層の記録をリセット', 'B1からやり直す')])}
+  ${G('ABYSS ／ 最深部', [B('frag-show', '欠片を表示', '裏モードにして、欠片の場所を濃く表示'), B('frag-all', '欠片を全部持った状態にする', 'そのあとキャラ一覧で検索'), B('abyss', '最深部へ', '欠片を全部持って移動'), B('dp-1', 'B1 くらやみ', '最深部から'), B('dp-2', 'B2 きおく', ''), B('dp-3', 'B3 とびら', ''), B('dp-4', 'B4 なまえ', ''), B('dp-5', 'B5 しのと話す', ''), B('dp-truth', '真の最深部', '結末を選んだことにして開く'), B('dp-cert', '到達証明書', '今の記録で作る'), B('dp-shino', 'しののページ', ''), B('dp-reset', '最下層の記録をリセット', 'B1からやり直す'), B('au-on', '深淵のしるし 切り替え', '最深部到達の特別な見た目')])}
   ${G('EFFECT ／ 演出その3', [B('cut', 'カットイン', 'キャラページへ'), ...Object.entries(WFX).map(([id, k]) => B('wfx-' + id, (W(id) || {}).name || id, '世界観の切り替え：' + k)), B('idle', '放置したときの演出', '何か操作すると消えます'), B('day-fri13', '13日の金曜日', '読み込み直します'), B('day-april', 'エイプリルフール', '読み込み直します'), B('day-off', '特別な日を元に戻す', '読み込み直します')])}
   ${G('HIDDEN 2 ／ 隠し要素その2', [B('h-thief', '盗らないで', '画像の長押し・右クリック'), B('h-regular', '同じ子を10回', '莉子のページで再生'), B('h-retro', 'レトロモード 切り替え', '↑↑↓↓←→←→BA'), B('rt-pal', 'レトロ：いろ切り替え', 'レトロモード中'), B('rt-jm', 'レトロ：ふっかつのじゅもん', ''), B('rt-stg', 'レトロ：シューティング', ''), B('rt-msg', 'レトロ：メッセージ', ''), B('rt-items', 'レトロ：宝箱をリセット', ''), B('rt-pad', 'レトロ：コントローラー', 'PCでも出す'), B('h-word', '秘密の検索ワード', '「たすけて」で検索'), B('h-shadow', '診断の隠し結果', '全部4番目を選ぶ'), B('h-pair', '特別な組み合わせ', '莉子と陽太を比べる'), B('h-door', '関係図の扉', '見出しを下から順に'), B('h-zoro', 'ゾロ目（4:44）', '読み込み直します')])}
   ${G('PLAY ／ 遊べるもの', [B('p-gacha', 'ガチャをもう一回', '今日の分をリセット'), B('p-ssr', 'SSRを引く', 'かならずSSR'), B('p-kuji', 'おみくじをもう一回', '今日の分をリセット'), B('p-novel', 'ノベル風に読む', '最初の掛け合い'), B('p-mail', '手紙を全部届ける', '条件を無視して届く'), B('p-mailx', '手紙をリセット', '届いた記録を消す')])}
@@ -3106,6 +3148,7 @@ $('#app').addEventListener('click', e => {
   else if (k === 'secret') location.hash = 'secret';
   else if (k === 'frag-show') { if (!document.documentElement.classList.contains('ura')) { setMode('ura', true); try { sessionStorage.setItem('oc-ura', '1'); } catch (x) {} } document.documentElement.classList.add('dbgfrag'); toast('欠片：ABOUT・関係図・誕生日・世界観・トップ'); location.hash = 'about'; }
   else if (k === 'frag-all') { AS.frag = abWord().map((_, i) => i); saveA(); toast(`欠片がそろった：「${abWord().join('')}」`); }
+  else if (k === 'au-on') { if (!AS.got.abyss) { AS.got.abyss = todayKey(); saveA(); } LS.set('oc-abyssui', !AUon()); auApply(); toast(AUon() ? '深淵のしるし ON' : '深淵のしるし OFF'); location.hash = 'home'; route(true); }
   else if (k.startsWith('dp-')) { const t = k.slice(3); AS.frag = abWord().map((_, i) => i); saveA();
     if (t === 'reset') { LS.set('oc-deep', {}); DS = Object.assign({floor: 0, met: false, end: '', ends: [], stay: false, truth: false, at: 0}); applyDeep(); toast('最下層の記録をリセットしました'); }
     else if (t === 'cert') { if (!DS.at) DS.at = Date.now(); deepCert(); }
@@ -4363,7 +4406,7 @@ function fName(b) {
 /* B5 しのとの会話 */
 function fTalk(b) {
   const D = DP(), steps = D.talk.filter(s => condOK(s.if)); let i = 0;
-  b.innerHTML = `<div class="dpsh"><span class="dpsf">${D.shino.image && DS.truth ? `<img src="${esc(D.shino.image)}" alt="">` : ''}</span><b>${esc(D.shino.name)}</b></div><div class="dplog" aria-live="polite"></div><div class="dpch"></div>`;
+  b.innerHTML = `<div class="dpsh">${D.shino.icon || D.shino.image ? `<img src="${esc(D.shino.icon || D.shino.image)}" alt="">` : '<span class="dpsf"></span>'}<b>${esc(D.shino.name)}</b></div><div class="dplog" aria-live="polite"></div><div class="dpch"></div>`;
   const log = b.querySelector('.dplog'), ch = b.querySelector('.dpch');
   const say = (t, who) => { const p = document.createElement('p'); p.className = who || 'sh'; log.appendChild(p); const s = fillT(t); let k = 0; return new Promise(r => { const st = () => { p.textContent = s.slice(0, ++k); if (k < s.length) setTimeout(st, calm ? 0 : 38); else r(); }; st(); }); };
   const wait = ms => new Promise(r => setTimeout(r, ms));
@@ -4407,7 +4450,7 @@ $('#app').addEventListener('click', e => {
 /* しののプロフィール */
 function shinoPage() {
   const D = DP(), S = D.shino, st = deepStage(); if (!st) return notFound();
-  const fg = S.image ? `<img src="${esc(S.image)}" alt="" class="${st < 3 ? 'sil' : ''}">` : `<span class="dpsf big"></span>`;
+  const fg = S.image ? `<img src="${esc(S.image)}" alt="${esc(S.name)}">` : `<span class="dpsf big"></span>`;
   return `<section class="sec shp" style="padding-top:140px;--cc:${esc(S.color)}"><div class="shpin">
     <div class="shfig">${fg}</div><div class="shtx"><small>${esc(S.en)}</small><h1>${esc(S.name)}</h1><p class="kana">${esc(S.kana)}</p><p class="catch">${esc(fillT(S.catch))}</p>
     <dl>${S.rows.map(([l, v, s]) => `<div class="${st >= (s || 1) ? '' : 'lk'}"><dt>${esc(l)}</dt><dd>${st >= (s || 1) ? esc(fillT(v)) : '？？？'}</dd></div>`).join('')}</dl>
@@ -4420,7 +4463,7 @@ function shinoPage() {
 const _resHTMLdp = resultsHTML;
 resultsHTML = () => { const h = _resHTMLdp(); if (!deepStage() || L.view === 'list') return h; const S = DP().shino;
   if (L.q && !norm(S.name + S.kana + S.en).includes(norm(L.q))) return h; if (L.w.length || L.a.length || L.h.length) return h;
-  const card = `<a class="cc shc" href="#shino" style="--cc:${esc(S.color)}"><span class="dots"></span><span class="fg shfg">${S.image && deepStage() >= 3 ? `<img src="${esc(S.image)}" alt="">` : '<span class="dpsf"></span>'}</span><span class="wl">── B∞ ──</span><span class="nm"><small>${esc(S.en)}</small><b>${esc(S.name)}</b></span></a>`;
+  const card = `<a class="cc shc" href="#shino" style="--cc:${esc(S.color)}"><span class="dots"></span><span class="fg shfg">${S.image ? `<img class="fg" src="${esc(S.image)}" alt="${esc(S.name)}" loading="lazy">` : '<span class="dpsf"></span>'}</span><span class="wl">── B∞ ──</span><span class="nm"><small>${esc(S.en)}</small><b>${esc(S.name)}</b></span></a>`;
   return h.replace(/(<div class="cgrid">[\s\S]*)<\/div>$/, `$1${card}</div>`); };
 
 /* 到達証明書（画像で保存できる） */
@@ -4867,6 +4910,37 @@ $('#app').addEventListener('click', e => { const d = e.target.closest('[data-dpl
 { const _bb = bdayBanner; bdayBanner = () => myBdBanner() + xmasBanner() + radioChip() + _bb(); }
 { const _bp = birthdaysPage; birthdaysPage = () => _bp() + myBdForm(); }
 setTimeout(() => { myBdShow(); voicemail(); }, 600);
+
+/* ============================================================
+   深淵のしるし：最深部にたどり着いた人だけの特別な見た目
+   トップの立ち絵は、しのひとりになる
+   ============================================================ */
+const AUon = () => document.documentElement.classList.contains('abyssui');
+function auApply() { const R = document.documentElement, on = !!AS.got.abyss && LS.get('oc-abyssui', true) !== false; R.classList.toggle('abyssui', on); auFx(on); }
+function auFx(on) {
+  let f = document.getElementById('aufx'); if (!on || document.documentElement.classList.contains('lite')) { if (f) f.remove(); return; } if (f) return;
+  f = document.createElement('div'); f.id = 'aufx'; f.setAttribute('aria-hidden', 'true');
+  f.innerHTML = Array.from({length: 18}, () => `<i style="left:${(Math.random() * 100).toFixed(1)}%;--d:${(Math.random() * 14).toFixed(1)}s;--t:${(10 + Math.random() * 12).toFixed(1)}s;--s:${(1 + Math.random() * 2.5).toFixed(1)}px;--x:${((Math.random() - .5) * 60).toFixed(0)}px"></i>`).join('');
+  document.body.appendChild(f);
+}
+const SIGIL = `<svg class="ausig" viewBox="-100 -100 200 200" aria-hidden="true"><g fill="none" stroke="currentColor">
+  <circle r="96" stroke-width=".6"/><circle r="88" stroke-width=".3" stroke-dasharray="2 4"/><circle r="62" stroke-width=".5"/>
+  ${Array.from({length: 12}, (_, i) => { const a = i * 30 * Math.PI / 180; return `<text x="${(Math.sin(a) * 75).toFixed(1)}" y="${(-Math.cos(a) * 75 + 3).toFixed(1)}" fill="currentColor" stroke="none" font-size="8" text-anchor="middle" font-family="Cinzel Decorative,serif">${['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', '∞'][i]}</text>`; }).join('')}
+  <path d="M0-62L54 31H-54Z" stroke-width=".4"/><path d="M0 62L54-31H-54Z" stroke-width=".4"/><path d="M0-96V96M-96 0H96" stroke-width=".25"/></g></svg>`;
+{ const _home = home; home = () => { let h = _home(); if (!AUon()) return h; const S = DP().shino;
+  const fg = S.image ? `<img class="fg aufg" src="${esc(S.image)}" alt="${esc(S.name)}">` : '<span class="dpsf big aufg"></span>';
+  h = h.replace(/<div class="kvf">[\s\S]*?<\/div><div class="fade">/, `${SIGIL}<div class="kvf aukv"><a href="#shino" class="aufig">${fg}</a></div><div class="fade">`);
+  h = h.replace(/(<div class="kvt"><h1>[\s\S]*?<\/h1>)<p class="j">[\s\S]*?<\/p>/, `$1<p class="j">── 最深部より ──</p><p class="aum">……おかえり、${esc(NM() || 'あなた')}。ずっと、見てたよ。</p>`).replace(/<p class="todm">[\s\S]*?<\/p>/, '');
+  return h; }; }
+/* しのの画像がまだない・読めないときは、シルエットにする */
+addEventListener('error', e => { const t = e.target; if (!t || t.tagName !== 'IMG') return; const S = DP().shino, a = t.getAttribute('src'); if (!a || (a !== S.image && a !== S.icon)) return;
+  if (a === S.icon && S.image && S.icon !== S.image) { t.src = S.image; return; } const s = document.createElement('span'); s.className = 'dpsf' + (t.closest('.shfig,.aufig,.abr') ? ' big' : '') + (t.classList.contains('aufg') ? ' aufg' : ''); t.replaceWith(s); }, true);
+$('#app').addEventListener('click', e => { if (!e.target.closest('[data-abyssui]')) return; const on = !AUon(); LS.set('oc-abyssui', on); auApply(); toast(on ? '深淵のしるし ON' : '深淵のしるし OFF'); route(true); });
+const auBtn = () => AS.got.abyss ? `<button class="more" data-abyssui>${AUon() ? '深淵のしるし：ON' : '深淵のしるし：OFF'}</button>` : '';
+{ const _cl = collectionPage; collectionPage = () => { const h = _cl(); if (!AS.got.abyss) return h; return h.replace('<h3 class="h2">ACHIEVEMENTS', `<div class="aubox"><small>B∞</small><b>最深部到達者</b><span>${DS.truth ? '真の最深部まで、たどり着いた' : '最深部まで、たどり着いた'}</span>${auBtn()}</div><h3 class="h2">ACHIEVEMENTS`); }; }
+{ const _sp = shinoPage; shinoPage = () => { const h = _sp(); return h.replace('<p class="shst">', `<p style="margin:0 0 10px">${auBtn()}</p><p class="shst">`); }; }
+{ const _a2 = ach; ach = k => { const first = k === 'abyss' && !AS.got.abyss; _a2(k); if (first) { auApply(); setTimeout(() => toast('深淵のしるしが、刻まれました'), 3000); } }; }
+auApply();
 
 const pages = {radio: radioPage, shino: shinoPage, diary: diaryPage, countdown: countdownPage, gacha: gachaPage, omikuji: kujiPage, mail: mailPage, debug: debugPage, abyss: abyssPage, favs: favsPage, collection: collectionPage, shindan: shindanPage, home, news: newsPage, talks: talksPage, chars: charsPage, worlds: worldsPage, relations: relPage, gallery: galPage, prompts: promptsPage, about: aboutPage, birthdays: birthdaysPage, compare: comparePage, secret: secretPage};
 let isHome = true, routed = false;
