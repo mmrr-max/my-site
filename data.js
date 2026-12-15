@@ -604,7 +604,7 @@ const PROMPTS = [
   {
     title: "サンプル：プロンプト",
     url: "https://note.com/mr_001_mm/n/nfc935e92f5e6",
-    cat: "キャラ", : "2026.10.14",
+    cat: "キャラ", date: "2026.10.14",
     desc: "プロンプト",
     tags: ["構図"],
     image: ""
