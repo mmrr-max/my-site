@@ -9,7 +9,7 @@ window.CY_INSTALL = function () {
   const calmC = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const LITE = !!window.OC_LITE;
   /* 元のデザインのまま開くページ（ゲームや隠しページは「互換モード」で表示） */
-  const X = new Set(['abyss', 'shino', 'secret', 'debug', 'radio', 'diary', 'countdown', 'gacha', 'omikuji', 'mail', 'shindan', 'collection']);
+  const X = new Set(['abyss', 'shino', 'secret', 'debug']);
   const cur = () => location.hash.slice(1) || 'home';
   const isX = h => X.has(h);
   const E = s => String(s == null ? '' : s).replace(/[&<>"']/g, ch => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[ch]));
@@ -139,7 +139,7 @@ window.CY_INSTALL = function () {
 
   /* ---------- 背景 ---------- */
   const bg = document.createElement('div'); bg.id = 'cybg'; bg.setAttribute('aria-hidden', 'true');
-  bg.innerHTML = '<i class="g"></i><i class="cr"></i><i class="v"></i>' + (calmC ? '' : Array.from({length: LITE ? 6 : 16}, () => `<b style="left:${(Math.random() * 100).toFixed(1)}%;--s:${(4 + Math.random() * 14).toFixed(0)}px;--t:${(14 + Math.random() * 22).toFixed(1)}s;--d:-${(Math.random() * 30).toFixed(1)}s;--o:${(.15 + Math.random() * .45).toFixed(2)}"></b>`).join(''));
+  bg.innerHTML = '<i class="g"></i><i class="sh"></i><i class="cr"></i><i class="rb"></i><i class="v"></i>' + (calmC ? '' : Array.from({length: LITE ? 6 : 16}, () => `<b style="left:${(Math.random() * 100).toFixed(1)}%;--s:${(4 + Math.random() * 14).toFixed(0)}px;--t:${(14 + Math.random() * 22).toFixed(1)}s;--d:-${(Math.random() * 30).toFixed(1)}s;--o:${(.15 + Math.random() * .45).toFixed(2)}"></b>`).join(''));
   document.body.prepend(bg);
   const gl = document.createElement('div'); gl.id = 'cygl'; gl.setAttribute('aria-hidden', 'true'); document.body.appendChild(gl);
   function tear(ms) {
@@ -147,7 +147,7 @@ window.CY_INSTALL = function () {
     gl.innerHTML = Array.from({length: LITE ? 4 : 8}, () => `<i style="top:${(Math.random() * 96).toFixed(1)}%;height:${(2 + Math.random() * 30).toFixed(0)}px;--x:${(Math.random() * 40 - 20).toFixed(0)}px"></i>`).join('');
     gl.classList.add('on'); clearTimeout(tear.t); tear.t = setTimeout(() => gl.classList.remove('on'), ms || 220);
   }
-  if (!calmC) { const loop = () => { if (!document.hidden && !window.OC_PAUSE && !isX(cur())) tear(160 + Math.random() * 160); setTimeout(loop, (LITE ? 14000 : 7000) + Math.random() * 9000); }; setTimeout(loop, 5000); }
+  if (!calmC) { const loop = () => { if (!document.hidden && !window.OC_PAUSE && !isX(cur())) tear(160 + Math.random() * 160); setTimeout(loop, (LITE ? 12000 : 4500) + Math.random() * 7000); }; setTimeout(loop, 4000); }
 
   /* ---------- タスクバーとスタートメニュー ---------- */
   const tb = document.createElement('div'); tb.id = 'cytb';
@@ -192,6 +192,64 @@ window.CY_INSTALL = function () {
     setTimeout(() => el.isConnected && el.remove(), 8000);
   }
   if (!calmC) { const loop = () => { popErr(); setTimeout(loop, 45000 + Math.random() * 60000); }; setTimeout(loop, 25000 + Math.random() * 20000); }
+
+
+  /* ---------- 崩壊感：ウインドウのゆがみ・欠け・ちらつき・文字化け ---------- */
+  const rnd = (seed => () => (seed = (seed * 9301 + 49297) % 233280) / 233280);
+  function decorate() {
+    document.querySelectorAll('#app .cw:not([data-cyd])').forEach((w, i) => {
+      w.setAttribute('data-cyd', '');
+      const t = (w.querySelector('.cwn') || {}).textContent || String(i), r = rnd(hash(t + cur()) % 233280);
+      const big = Math.min(1, 420 / Math.max(1, w.offsetWidth)); w.style.setProperty('--rot', ((r() - .5) * 1.6 * big).toFixed(2) + 'deg');
+      w.style.setProperty('--dx', Math.round((r() - .5) * 14) + 'px');
+      w.style.setProperty('--n', i);
+      if (r() < .45) { /* 下のふちが割れている */
+        const pts = ['0 0', 'calc(100% - 16px) 0', '100% 16px'], n = 5 + Math.floor(r() * 5);
+        for (let k = 0; k <= n; k++) pts.push(`${(100 - k * 100 / n).toFixed(1)}% calc(100% - ${Math.round(r() * 14)}px)`);
+        w.style.setProperty('--clip', `polygon(${pts.join(',')})`); w.classList.add('torn');
+      }
+      if (r() < .5) { /* 欠けたピクセル */
+        w.classList.add('dead');
+        w.style.setProperty('--px', Math.round(62 + r() * 26) + '%'); w.style.setProperty('--py', Math.round(36 + r() * 10) + 'px');
+        w.style.setProperty('--pw', Math.round(16 + r() * 40) + 'px'); w.style.setProperty('--ph', Math.round(3 + r() * 6) + 'px');
+      }
+    });
+    document.querySelectorAll('#app .sh .e:not([data-t]), #app .w-head h1:not([data-t]), #app .wk h1:not([data-t])').forEach(e => e.setAttribute('data-t', e.textContent));
+    document.querySelectorAll('#app .cc:not([data-cyd])').forEach(c => { c.setAttribute('data-cyd', ''); const h = hash(c.getAttribute('href') || ''); if (h % 4 === 0) { c.classList.add('cbad'); c.style.setProperty('--bd', (h % 7) * -.6 + 's'); const f = c.querySelector('.cyfn'); if (f && f.textContent.length > 4) { const s = f.textContent, k = 1 + h % (s.length - 4); f.textContent = s.slice(0, k) + '▓' + s.slice(k + 1); } } });
+  }
+  let decT = 0; new MutationObserver(() => { cancelAnimationFrame(decT); decT = requestAnimationFrame(decorate); }).observe($('#app'), {childList: true, subtree: true});
+  const vis = el => { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight && r.width > 0; };
+  const pick = sel => { const L = [...document.querySelectorAll(sel)].filter(vis); return L[Math.floor(Math.random() * L.length)]; };
+  const GL = '▓▒░█#%@$&?!01ｱｸｼﾀﾈﾔ';
+  function scramble(el) {
+    if (!el || el.dataset.scr || el.children.length) return; const s = el.textContent; if (!s.trim() || s.length > 60) return;
+    el.dataset.scr = '1'; let k = 0;
+    const T = setInterval(() => { k++; el.textContent = [...s].map((ch, i) => ch.trim() && Math.random() < (k < 4 ? .35 : .15) ? GL[Math.floor(Math.random() * GL.length)] : ch).join(''); if (k > 6) { clearInterval(T); el.textContent = s; delete el.dataset.scr; } }, 70);
+  }
+  if (!calmC) {
+    const busy = () => document.hidden || window.OC_PAUSE || isX(cur());
+    /* 文字化け */
+    const sLoop = () => { if (!busy()) scramble(pick('#app .sh .e, #app .cwn, #app .cykn, #app .cc .nm b, #app .cyfn, #app .prof dt, #app .w-head .ro, #app .news .tt, #cytabs a.on span')); setTimeout(sLoop, (LITE ? 4200 : 1800) + Math.random() * 2600); };
+    setTimeout(sLoop, 2000);
+    /* ウインドウがちらつく */
+    const wLoop = () => { if (!busy()) { const w = pick('#app .cw'); if (w) { w.classList.remove('cyglt'); void w.offsetWidth; w.classList.add('cyglt'); setTimeout(() => w.classList.remove('cyglt'), 420); } } setTimeout(wLoop, (LITE ? 6000 : 2600) + Math.random() * 3400); };
+    setTimeout(wLoop, 3000);
+    /* ときどき「応答なし」 */
+    const nLoop = () => { if (!busy()) { const w = pick('#app .cw:not(.w-view)'); const n = w && w.querySelector('.cwn'); if (n && !w.classList.contains('nr')) { const s = n.textContent; n.textContent = s + '（応答なし）'; w.classList.add('nr'); setTimeout(() => { n.textContent = s; w.classList.remove('nr'); }, 2600); } } setTimeout(nLoop, 30000 + Math.random() * 40000); };
+    setTimeout(nLoop, 15000 + Math.random() * 15000);
+    /* マウスの跡にデータのかけら */
+    if (!LITE && matchMedia('(pointer:fine)').matches) {
+      let last = 0, live = 0;
+      addEventListener('pointermove', e => { const t = performance.now(); if (t - last < 45 || live > 24 || isX(cur())) return; last = t; live++;
+        const d = document.createElement('i'); d.className = 'cytr'; const s = 3 + Math.random() * 6; d.style.cssText = `left:${e.clientX + (Math.random() - .5) * 16}px;top:${e.clientY + (Math.random() - .5) * 16}px;width:${s}px;height:${s}px`;
+        if (Math.random() < .2) d.classList.add('r'); document.body.appendChild(d); setTimeout(() => { d.remove(); live--; }, 650); }, {passive: true});
+    }
+    /* たまに画面全体がずれる */
+    const bLoop = () => { if (!busy() && Math.random() < .5) { R.classList.add('cyshk'); setTimeout(() => R.classList.remove('cyshk'), 260); } setTimeout(bLoop, (LITE ? 30000 : 14000) + Math.random() * 16000); };
+    setTimeout(bLoop, 9000);
+  }
+  /* 破損率がときどき跳ねる */
+  setInterval(() => { if (Math.random() < .08) { const c = $('#cycor'); c.classList.add('spk'); c.textContent = 'CORRUPT ' + (90 + Math.random() * 9.9).toFixed(1) + '%'; setTimeout(() => c.classList.remove('spk'), 900); } }, 2500);
 
   /* ---------- 毎回のページ表示のあと ---------- */
   const after = () => { const h = cur(); R.classList.toggle('cyx', isX(h)); tabsDraw(); if (R.classList.contains('abyssui')) R.classList.remove('abyssui'); };

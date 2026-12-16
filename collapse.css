@@ -55,7 +55,7 @@ html.cy .cwc{padding:20px 22px}
 html.cy .cw.min .cwc{display:none}
 html.cy .cw.deny{animation:cydeny .45s steps(3)}
 @keyframes cydeny{0%,100%{transform:none}25%{transform:translateX(-6px);border-color:var(--cyr)}50%{transform:translateX(5px);filter:hue-rotate(150deg)}75%{transform:translateX(-3px)}}
-html.cy:not(.cyx) .cw{animation:cywin .5s cubic-bezier(.2,.8,.2,1) both}
+html.cy:not(.cyx) .cw{animation:cywin .5s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--n,0) * .05s)}
 @keyframes cywin{0%{opacity:0;clip-path:polygon(0 48%,100% 48%,100% 52%,0 52%)}40%{opacity:1;clip-path:polygon(0 48%,100% 48%,100% 52%,0 52%)}100%{clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,16px 100%,0 calc(100% - 16px))}}
 
 /* セクションと見出し */
@@ -245,7 +245,7 @@ html.cy:not(.cyx) .cyst{display:grid;grid-template-columns:86px 1fr 40px;align-i
 html.cy:not(.cyx) .cyst b{color:var(--cy);font-weight:400;text-align:right}
 html.cy:not(.cyx) .cyhx{margin:10px 0 0;font:10px/1.7 var(--cym);color:var(--cyd);letter-spacing:.12em}
 /* 情報ウインドウ */
-html.cy:not(.cyx) .cyc .cw.info{padding:0!important;margin:0 0 18px!important;max-width:none!important;animation:cywin .5s cubic-bezier(.2,.8,.2,1) both!important}
+html.cy:not(.cyx) .cyc .cw.info{padding:0!important;margin:0 0 18px!important;max-width:none!important;animation:cywin .5s cubic-bezier(.2,.8,.2,1) backwards!important}
 html.cy:not(.cyx) .cyr .cw{animation-delay:calc(var(--n,0) * .06s)}
 html.cy:not(.cyx) .w-head .wn{font:12px var(--cym);color:var(--sub);text-decoration:none;border:1px solid var(--line);padding:2px 8px}
 html.cy:not(.cyx) .w-head .wn:hover{color:#001;background:var(--cy)}
@@ -434,3 +434,52 @@ html.cy:not(.cyx) .lvup{border-radius:0!important;border:1px solid var(--cy)!imp
 html.cy:not(.cyx) .lvup *{font-family:var(--cym)!important}
 html.cy:not(.cyx) .lvup b{font-family:var(--cyo)!important;color:var(--cy)!important;background:none!important;-webkit-text-fill-color:var(--cy)!important;text-shadow:0 0 18px rgba(0,234,255,.6)!important}
 html.cy:not(.cyx) .lvup strong,html.cy:not(.cyx) .lvup em,html.cy:not(.cyx) .lvup i{color:var(--cy)!important}
+
+/* ===== 崩壊感 ===== */
+html.cy:not(.cyx) .ft nav::before,html.cy:not(.cyx) .ft b::before,html.cy:not(.cyx) .ft b::after{display:none!important}
+/* ゆがんだウインドウ（PCだけ。乗せるとまっすぐになる） */
+@media (min-width:861px){
+  html.cy:not(.cyx) #app .cw{transform:rotate(var(--rot,0deg)) translateX(var(--dx,0px));transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .2s,box-shadow .2s}
+  html.cy:not(.cyx) #app .cw:hover,html.cy:not(.cyx) #app .cw:focus-within{transform:none;z-index:2}
+}
+html.cy:not(.cyx) #app .cw.torn{clip-path:var(--clip)}
+html.cy:not(.cyx) #app .cw.torn::after{content:"";position:absolute;left:0;right:0;bottom:0;height:14px;background:linear-gradient(transparent,rgba(0,234,255,.18));pointer-events:none}
+/* 欠けたピクセル */
+html.cy:not(.cyx) #app .cw.dead::before{content:"";position:absolute;z-index:5;left:var(--px);top:var(--py);width:var(--pw);height:var(--ph);background:linear-gradient(90deg,#000 0 30%,rgba(0,234,255,.75) 30% 34%,#000 34% 70%,rgba(255,46,91,.6) 70% 72%,#000 72%);pointer-events:none;box-shadow:calc(var(--pw) * .6) calc(var(--ph) * 1.4) 0 -1px #000,calc(var(--pw) * -.3) calc(var(--ph) * 2.6) 0 -2px rgba(0,234,255,.35);animation:cydead 5s steps(1) infinite}
+@keyframes cydead{0%,100%{opacity:1}41%{opacity:.2;translate:6px 0}43%{opacity:1;translate:0 0}77%{opacity:0}79%{opacity:1}}
+/* ちらつき */
+html.cy:not(.cyx) #app .cw.cyglt{animation:cyglt .42s steps(4)!important}
+@keyframes cyglt{0%{translate:0 0;filter:none}20%{translate:-7px 1px;filter:hue-rotate(160deg) saturate(2);box-shadow:6px 0 0 rgba(255,46,91,.5),-6px 0 0 rgba(0,234,255,.5)}45%{translate:5px -1px;filter:brightness(1.8)}70%{translate:-2px 0;filter:invert(.15)}100%{translate:0 0;filter:none}}
+/* 応答なし */
+html.cy:not(.cyx) #app .cw.nr .cwc{filter:grayscale(1) brightness(.55) blur(.6px);transition:filter .3s}
+html.cy:not(.cyx) #app .cw.nr .cwt{background:linear-gradient(90deg,rgba(255,46,91,.35),transparent)!important;color:#ffd0da}
+html.cy:not(.cyx) #app .cw.nr{cursor:wait!important}
+/* 見出しの割れ */
+html.cy:not(.cyx) .sh .e[data-t],html.cy:not(.cyx) .w-head h1[data-t],html.cy:not(.cyx) .wk h1[data-t]{position:relative}
+html.cy:not(.cyx) .sh .e[data-t]::before,html.cy:not(.cyx) .w-head h1[data-t]::after,html.cy:not(.cyx) .wk h1[data-t]::after{content:attr(data-t)!important;display:block!important;position:absolute;left:0;top:0;width:100%;color:var(--cyr)!important;-webkit-text-fill-color:var(--cyr);text-shadow:none!important;pointer-events:none;clip-path:inset(0 0 100% 0);animation:cyg1 4.2s steps(1) infinite;animation-delay:calc(var(--n,0) * -.9s)}
+html.cy:not(.cyx) .w-head h1[data-t]::after{animation-duration:3.1s}
+/* こわれたカード */
+html.cy:not(.cyx) .cc.cbad .fg{animation:cybad 5.5s steps(1) infinite!important;animation-delay:var(--bd,0s)!important}
+@keyframes cybad{0%,100%{clip-path:none;translate:0 0}62%{clip-path:inset(0 0 58% 0);translate:-6px 0}63%{clip-path:inset(40% 0 0 0);translate:5px 0}65%{clip-path:none;translate:0 0}86%{clip-path:inset(20% 0 66% 0);translate:9px 0;opacity:.7}87%{clip-path:none;translate:0 0;opacity:1}}
+html.cy:not(.cyx) .cc.cbad::before{content:"";position:absolute;z-index:3;left:0;right:0;top:44%;height:3px;background:rgba(0,234,255,.55);box-shadow:0 9px 0 rgba(255,46,91,.35),0 -14px 0 rgba(0,0,0,.8);opacity:0;animation:cybadl 5.5s steps(1) infinite;animation-delay:var(--bd,0s);pointer-events:none}
+@keyframes cybadl{0%,100%{opacity:0}62%{opacity:1}65%{opacity:0}86%{opacity:1;top:28%}87%{opacity:0}}
+/* 背景：割れたガラス・明るい帯 */
+#cybg .sh{position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%201000%20700%27%20preserveAspectRatio%3D%27none%27%3E%3Cg%20fill%3D%27rgba(0,234,255,.035)%27%20stroke%3D%27rgba(0,234,255,.22)%27%20stroke-width%3D%27.8%27%3E%3Cpath%20d%3D%27M742%20130L880%20140L840%2040z%27/%3E%3Cpath%20d%3D%27M690%20220L742%20130L820%20160L790%20260z%27/%3E%3Cpath%20d%3D%27M610%20250L690%20220L715%20300L640%20330z%27/%3E%3Cpath%20d%3D%27M80%20500L210%20520L150%20420z%27/%3E%3Cpath%20d%3D%27M120%20540L260%20560L200%20650z%27/%3E%3Cpath%20d%3D%27M900%20520L980%20470L1000%20600L930%20640z%27/%3E%3C/g%3E%3C/svg%3E") center/100% 100% no-repeat}
+#cybg .cr{animation:cycr 9s steps(1) infinite}
+@keyframes cycr{0%,100%{opacity:.5}47%{opacity:1;filter:brightness(2)}48%{opacity:.35}49%{opacity:.9}50%{opacity:.5}}
+#cybg .rb{position:absolute;left:0;right:0;top:-20%;height:18%;background:linear-gradient(transparent,rgba(0,234,255,.05) 40%,rgba(160,255,255,.09) 50%,rgba(0,234,255,.05) 60%,transparent);animation:cyrb 11s linear infinite}
+@keyframes cyrb{to{top:110%}}
+#cybg b:nth-child(4n){animation-name:cyfall;bottom:auto;top:-30px}
+@keyframes cyfall{0%{transform:translateY(0) rotate(0)}60%{opacity:var(--o)}100%{transform:translateY(110vh) rotate(-200deg);opacity:0}}
+/* 画面全体のずれ */
+html.cy.cyshk #app{animation:cyshk .26s steps(3)}
+@keyframes cyshk{0%{translate:0 0;filter:none}33%{translate:-10px 2px;filter:drop-shadow(8px 0 0 rgba(255,46,91,.45)) drop-shadow(-8px 0 0 rgba(0,234,255,.45))}66%{translate:8px -2px}100%{translate:0 0;filter:none}}
+/* マウスの跡 */
+.cytr{position:fixed;z-index:94;pointer-events:none;background:#00eaff;box-shadow:0 0 6px #00eaff;animation:cytr .65s steps(4) forwards}
+.cytr.r{background:#ff2e5b;box-shadow:0 0 6px #ff2e5b}
+@keyframes cytr{0%{opacity:.9}100%{opacity:0;transform:translateY(14px)}}
+html.cyx .cytr{display:none}
+#cycor.spk{color:#fff;background:var(--cyr);padding:2px 4px}
+/* タスクバーのふちもすこし割れる */
+#cytb::before{content:"";position:absolute;left:18%;top:-1px;width:120px;height:1px;background:linear-gradient(90deg,transparent,var(--cyb) 20% 80%,transparent)}
+html.lite #cybg .cr,html.lite #cybg .rb,html.lite #app .cw.dead::before,html.lite .cc.cbad .fg,html.lite .cc.cbad::before,html.lite .sh .e[data-t]::before,html.lite .w-head h1[data-t]::after{animation:none!important}
