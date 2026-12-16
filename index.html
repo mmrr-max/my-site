@@ -1193,6 +1193,49 @@ html.gold:not(.ura):not(.ushi) .ft{--ink:#3b2c18;--sub:#8c7652}
 @keyframes inv1{0%{transform:translate(-100%,-100%)}35%,60%{transform:translate(0,0)}100%{transform:translate(-100%,-100%)}}
 @keyframes inv2{0%{transform:translate(100%,100%)}35%,60%{transform:translate(0,0)}100%{transform:translate(100%,100%)}}
 .wfx-invert .nm{mix-blend-mode:difference;color:#fff;text-shadow:none}
+/* 硝子標本室：ガラスケースが降りて、光が走る */
+.wfx-glasscase .pane{position:absolute;inset:8vh 10vw;border:1px solid rgba(200,240,235,.7);background:linear-gradient(115deg,rgba(220,245,240,.06),rgba(220,245,240,.22) 48%,rgba(255,255,255,.5) 50%,rgba(220,245,240,.22) 52%,rgba(220,245,240,.06));box-shadow:inset 0 0 60px rgba(180,230,225,.25),0 0 0 100vmax rgba(10,16,18,.0);animation:gcp 1.5s cubic-bezier(.6,0,.3,1) both}
+.wfx-glasscase .pane i{position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.7) 50%,transparent 60%);background-size:300% 100%;animation:gcs 1.5s ease-in-out both}
+@keyframes gcp{0%{transform:translateY(-110vh);box-shadow:inset 0 0 60px rgba(180,230,225,.25),0 0 0 100vmax rgba(10,16,18,0)}35%,65%{transform:none;box-shadow:inset 0 0 60px rgba(180,230,225,.25),0 0 0 100vmax rgba(10,16,18,.78)}100%{transform:none;opacity:0;box-shadow:inset 0 0 60px rgba(180,230,225,.25),0 0 0 100vmax rgba(10,16,18,0)}}
+@keyframes gcs{0%,30%{background-position:100% 0}70%,100%{background-position:0 0}}
+.wfx-glasscase .lbl{position:absolute;right:13vw;bottom:12vh;padding:6px 14px;background:#efe6d2;color:#3a2e22;font:700 14px "Cormorant Garamond",serif;letter-spacing:.2em;transform:rotate(-4deg);animation:wfn 1.5s both}
+.wfx-glasscase .nm{color:#e6faf6;text-shadow:0 0 16px rgba(160,230,220,.8)}
+/* LULLABY：まぶたが閉じて、開く */
+.wfx-eyelid .up,.wfx-eyelid .dn{position:absolute;left:0;right:0;height:51vh;background:#120e1a}
+.wfx-eyelid .up{top:0;border-radius:0 0 50% 50%/0 0 30% 30%;animation:eyu 1.6s cubic-bezier(.6,0,.3,1) both}
+.wfx-eyelid .dn{bottom:0;border-radius:50% 50% 0 0/30% 30% 0 0;animation:eyd 1.6s cubic-bezier(.6,0,.3,1) both}
+@keyframes eyu{0%{transform:translateY(-100%)}20%{transform:translateY(-70%)}26%{transform:translateY(-82%)}45%,70%{transform:none}100%{transform:translateY(-100%)}}
+@keyframes eyd{0%{transform:translateY(100%)}20%{transform:translateY(70%)}26%{transform:translateY(82%)}45%,70%{transform:none}100%{transform:translateY(100%)}}
+.wfx-eyelid .z{position:absolute;left:60%;top:34%;display:flex;gap:6px;color:#c9b3e6;font:700 26px "Cormorant Garamond",serif}
+.wfx-eyelid .z b{opacity:0;animation:zz 1.6s both}.wfx-eyelid .z b:nth-child(2){animation-delay:.12s;font-size:.8em}.wfx-eyelid .z b:nth-child(3){animation-delay:.24s;font-size:.6em}
+@keyframes zz{0%,35%{opacity:0;transform:translateY(10px)}50%,70%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-14px)}}
+.wfx-eyelid .nm{color:#efe8f7;text-shadow:0 0 14px rgba(201,179,230,.8)}
+/* 白にほどける：白くなって、羽根が散る */
+.wfx-whiteout{animation:wob 1.6s both}
+@keyframes wob{0%{background:rgba(250,250,248,0)}30%,60%{background:rgba(250,250,248,.96)}100%{background:rgba(250,250,248,0)}}
+.wfx-whiteout b{position:absolute;left:var(--x);top:-5vh;width:var(--s);height:calc(var(--s) * 2.2);border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:linear-gradient(#fff,#e9e6f2);box-shadow:0 0 6px rgba(180,170,210,.5);animation:wof 1.6s var(--d) ease-in both}
+@keyframes wof{from{transform:translateY(0) rotate(var(--r));opacity:0}20%{opacity:1}to{transform:translateY(110vh) rotate(calc(var(--r) + 220deg));opacity:0}}
+.wfx-whiteout .nm{color:#8a7fb0;text-shadow:0 0 12px #fff}
+/* ファイアウォール：六角形の壁に穴が開く */
+.wfx-hexwall .hx{position:absolute;inset:0;background:#0a0d1a url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2752%27%20height%3D%2790%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%233f7ff0%27%20stroke-width%3D%271.5%27%3E%3Cpath%20d%3D%27M26%201L51%2015v30L26%2059L1%2045V15z%27/%3E%3Cpath%20d%3D%27M26%2059v31M1%2045L-25%2060M51%2045l26%2015%27/%3E%3C/g%3E%3C/svg%3E") 0 0/52px 90px;animation:hxw 1.5s both}
+.wfx-hexwall .hole{position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px;border-radius:50%;box-shadow:0 0 0 0 #0a0d1a,0 0 40px 10px #ff8a2a;animation:hxh 1.5s cubic-bezier(.6,0,.3,1) both}
+@keyframes hxw{0%{opacity:0;filter:brightness(3)}20%,45%{opacity:1;filter:none}100%{opacity:0;transform:scale(1.4)}}
+@keyframes hxh{0%,30%{transform:scale(0);opacity:1}100%{transform:scale(260);opacity:0}}
+.wfx-hexwall .nm{color:#ffb070;text-shadow:0 0 14px #ff8a2a}
+/* 薄明の二人：空が紫から藍に変わって、星が灯る */
+.wfx-dawn .sky{position:absolute;inset:0;background:linear-gradient(#1a1d4a,#5a3d7a 55%,#e8a87a);animation:dwn 1.6s both}
+@keyframes dwn{0%{opacity:0;filter:hue-rotate(40deg)}30%,65%{opacity:.96;filter:none}100%{opacity:0;filter:brightness(.6)}}
+.wfx-dawn b{position:absolute;left:var(--x);top:var(--y);width:3px;height:3px;border-radius:50%;background:#fff6d8;box-shadow:0 0 8px 2px rgba(255,240,200,.8);opacity:0;animation:dws 1.6s calc(.3s + var(--d)) both}
+@keyframes dws{0%{opacity:0;transform:scale(0)}25%,55%{opacity:1;transform:scale(1)}100%{opacity:0}}
+.wfx-dawn .nm{color:#fff3d8;text-shadow:0 0 16px rgba(230,207,143,.9)}
+/* エラー区：エラーの小窓が開きまくる */
+.wfx-errors .chk{position:absolute;inset:0;background:repeating-conic-gradient(#cfcfcf 0 25%,#f2f2f2 0 50%) 0 0/28px 28px;animation:erc 1.5s steps(4) both}
+@keyframes erc{0%{opacity:0}15%,60%{opacity:.92}100%{opacity:0}}
+.wfx-errors .er{position:absolute;left:var(--x);top:var(--y);width:min(300px,60vw);padding:30px 14px 14px;background:#f4f4f4;border:2px solid #1f5fff;box-shadow:4px 4px 0 #0b1020;font:12px "DotGothic16",monospace;color:#0b1020;opacity:0;animation:erw 1.5s var(--d) steps(2) both}
+.wfx-errors .er::before{content:"";position:absolute;left:0;right:0;top:0;height:20px;background:#1f5fff}
+.wfx-errors .er b{position:absolute;right:12px;bottom:10px;width:22px;height:20px;display:grid;place-items:center;background:#ffd23a;clip-path:polygon(50% 0,100% 100%,0 100%);font-size:12px}
+@keyframes erw{0%{opacity:0}10%,65%{opacity:1}100%{opacity:0}}
+.wfx-errors .nm{color:#1f5fff;text-shadow:2px 2px 0 #ffd23a;font-family:"DotGothic16",monospace}
 /* 霧灯市：霧が晴れる */
 .wfx-fog i{position:absolute;left:var(--x);top:var(--y);width:70vw;height:70vh;border-radius:50%;background:radial-gradient(closest-side,rgba(225,228,235,.95),rgba(200,205,215,.6) 55%,transparent);animation:fog 1.5s cubic-bezier(.5,0,.3,1) both}
 @keyframes fog{0%{opacity:0;transform:scale(1.3)}25%,45%{opacity:1;transform:scale(1.5)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.8)}}
@@ -3024,6 +3067,21 @@ const TRACKS = {
     mel: [76, 0, 0, 0, 74, 0, 72, 0, 0, 0, 0, 0, 72, 0, 74, 0, 76, 0, 0, 0, 79, 0, 76, 0, 74, 0, 0, 0, 0, 0, 0, 0], melInst: 'box', melVol: .06},
   abyss: {name: '最深部', spb: .8, chords: [[48, 55, 63], [47, 54, 62], [48, 55, 63], [49, 56, 64]], hit: {steps: [0], inst: 'organ', vol: .03, len: 6},
     mel: [72, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 71, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], melInst: 'bell', melVol: .05},
+  /* 新しい世界 */
+  glass: {name: '標本室のオルゴール', spb: .34, chords: [[52, 59, 64, 67], [48, 55, 60, 64], [45, 52, 57, 60], [47, 54, 59, 63]], arp: [0, 2, 1, 3, 2, 1, -1, 3], arpInst: 'box', arpVol: .085, detune: true,
+    mel: [76, 0, 0, 74, 72, 0, 71, 0, 72, 0, 0, 0, 69, 0, 0, 0, 71, 0, 72, 0, 74, 0, 0, 72, 71, 0, 0, 0, 0, 0, 0, 0], melInst: 'bell', melVol: .06},
+  lullaby: {name: '03ロットの子守唄', spb: .38, chords: [[48, 55, 60, 64], [45, 52, 57, 60], [41, 48, 53, 57], [43, 50, 55, 59]], arp: [0, 1, 2, 1, 3, 1, 2, 1], arpInst: 'box', arpVol: .075,
+    mel: [79, 0, 76, 0, 77, 0, 74, 0, 76, 0, 72, 0, 74, 0, 0, 0, 72, 0, 74, 0, 76, 0, 79, 0, 77, 0, 76, 0, 74, 0, 0, 0], melInst: 'bell', melVol: .06},
+  hakuka: {name: '白の聖歌', spb: .55, chords: [[50, 57, 62, 66], [47, 54, 59, 62], [43, 50, 55, 59], [45, 52, 57, 61]], hit: {steps: [0], inst: 'organ', vol: .028, len: 3.8},
+    mel: [78, 0, 0, 0, 76, 0, 74, 0, 74, 0, 0, 0, 71, 0, 0, 0, 74, 0, 0, 0, 76, 0, 78, 0, 76, 0, 0, 0, 0, 0, 0, 0], melInst: 'bell', melVol: .055},
+  hexa: {name: '六角の宵', spb: .19, chords: [[53, 57, 60, 64], [55, 59, 62, 65], [52, 55, 59, 64], [57, 60, 64, 67]], arp: [0, 2, 1, 3, 0, 2, 1, 3], arpInst: 'synth', arpVol: .07,
+    bass: {steps: [0, 3, 4, 6], notes: [[29, 41, 29, 41], [31, 43, 31, 43], [28, 40, 28, 40], [33, 45, 33, 45]]}, drum: [2, 6],
+    mel: [76, 0, 77, 0, 79, 0, 0, 77, 76, 0, 74, 0, 72, 0, 0, 0, 74, 0, 76, 0, 77, 0, 79, 0, 81, 0, 0, 0, 79, 0, 0, 0], melInst: 'pluck', melVol: .1},
+  hakumei: {name: '薄明の引き継ぎ', spb: .4, chords: [[44, 51, 56, 60], [41, 48, 53, 56], [49, 56, 61, 65], [51, 58, 63, 67]], hit: {steps: [0, 4], inst: 'epiano', vol: .04, len: 1.6}, arp: [-1, 2, -1, 3, -1, 2, -1, 1], arpInst: 'bell', arpVol: .04,
+    mel: [80, 0, 0, 79, 77, 0, 75, 0, 77, 0, 0, 0, 72, 0, 0, 0, 75, 0, 77, 0, 79, 0, 80, 0, 79, 0, 0, 0, 0, 0, 0, 0], melInst: 'epiano', melVol: .08},
+  errorku: {name: 'エラー区のかくれんぼ', spb: .17, glitch: true, chords: [[48, 52, 55, 60], [50, 53, 57, 62], [52, 55, 59, 64], [43, 47, 50, 55]], arp: [0, 1, 2, 3, 2, 1, 2, 3], arpInst: 'chip', arpVol: .028,
+    bass: {steps: [0, 2, 4, 6], notes: [[36, 48, 36, 48], [38, 50, 38, 50], [40, 52, 40, 52], [31, 43, 31, 43]]}, drum: [2, 6],
+    mel: [72, 0, 76, 0, 79, 0, 76, 74, 0, 0, 74, 77, 81, 0, 0, 0, 79, 0, 76, 0, 72, 0, 74, 76, 0, 0, 0, 0, 67, 0, 0, 0], melInst: 'chip', melVol: .04},
   /* 崩壊モード：ノコギリ波のシンセ。ときどき音が抜けたり、つっかえたりする */
   collapse: {name: 'シアンの残響', spb: .17, detune: true, glitch: true, chords: [[45, 52, 57, 60], [41, 48, 53, 57], [38, 45, 50, 53], [40, 47, 52, 56]], arp: [0, 2, 1, 3, 0, 2, 1, 3], arpInst: 'synth', arpVol: .085,
     bass: {steps: [0, 2, 3, 4, 6, 7], notes: [[33, 45, 33, 33, 45, 33], [29, 41, 29, 29, 41, 29], [26, 38, 26, 26, 38, 26], [28, 40, 28, 28, 40, 28]]}, drum: [2, 6],
@@ -3224,6 +3282,13 @@ const FXMAP = {
   chizuru: ['snow', '#ffffff'], yata: ['feather', '#14101a'], shion: ['star', '#a9c8ff'], renard: ['petal', '#ffffff'],
   reiji: ['rain', '#c9b6ff'], crow: ['feather', '#120e14'], karen: ['petal', '#ffd0e2'], tiara: ['card', '#ff6fa3'],
   aoi: ['star', '#9fe3ff'], akane: ['shard', '#ffb0c0'], meme: ['heart', '#b3243f'],
+  minamo: ['fish', '#ef5a42'], shiori: ['petal', '#c9b6e6'], ruri: ['petal', '#4f7df0'], hari: ['shard', '#dfeef3'], kohaku: ['ember', '#e0a040'],
+  yura: ['bubble', '#a8e6cf'], kuroha: ['feather', '#141418'], rikka: ['snow', '#e8f4ff'], kogane: ['shard', '#e2c060'], shou: ['shard', '#9b6fe0'],
+  kanata: ['star', '#9aa6c8'], mitsu: ['bubble', '#e6a83a'], touka: ['petal', '#f0b8c8'],
+  tsukine: ['star', '#c8bde0'], kokone: ['heart', '#9fe0c4'], uzune: ['star', '#f4a08a'], hamine: ['smoke', '#d8d8d8'], asane: ['ember', '#f59a4a'],
+  utane: ['note', '#c04060'], nanane: ['star', '#8aa3b8'], tomene: ['snow', '#c3c8d6'], tomone: ['ember', '#e0a23a'], soine: ['smoke', '#f7c6d6'],
+  alba: ['feather', '#ffffff'], iris: ['feather', '#d9c8f2'], kira: ['pixel', '#ff8a2a'], rin: ['hex', '#3f7ff0'],
+  aster: ['star', '#f4e6b8'], noct: ['star', '#9fb0ff'], night: ['pixel', '#3f7bff'], alert: ['pixel', '#ffd23a'],
 };
 const fxOf = c => { const f = c.fx || {}, d = FXMAP[c.id] || ['star', c.color || '#ff8fbc']; return [f.type || d[0], f.color || d[1]]; };
 const CFX = {on: false, kind: '', col: '#fff', P: []};
@@ -3232,7 +3297,7 @@ if (!calm) {
   const g = cv.getContext('2d'), mob = matchMedia('(max-width:600px)').matches || window.OC_LITE; let Wd = 0, Ht = 0, fr3 = 0;
   const size = () => { const r = window.OC_LITE ? 1 : Math.min(devicePixelRatio || 1, 2); Wd = innerWidth; Ht = innerHeight; cv.width = Wd * r; cv.height = Ht * r; g.setTransform(r, 0, 0, r, 0, 0); };
   size(); addEventListener('resize', size);
-  const UP = {ember: 1, bubble: 1, smoke: 1};
+  const UP = {ember: 1, bubble: 1, smoke: 1, fish: 1, hex: 1};
   const mk = (first) => { const up = UP[CFX.kind]; return {x: Math.random() * Wd, y: first ? Math.random() * Ht : (up ? Ht + 30 : -30), s: .6 + Math.random() * .8, r: Math.random() * 6.28, vr: (Math.random() - .5) * .05, ph: Math.random() * 6.28, k: Math.floor(Math.random() * 4)}; };
   CFX.reset = () => { const n = {rain: 40, snow: 46, smoke: 14, ember: 34}[CFX.kind] || 22; CFX.P = Array.from({length: mob ? Math.ceil(n * .6) : n}, () => mk(true)); };
   const heart = s => { g.beginPath(); g.moveTo(0, s * .9); g.bezierCurveTo(-s * 1.6, -s * .2, -s * .6, -s * 1.2, 0, -s * .3); g.bezierCurveTo(s * .6, -s * 1.2, s * 1.6, -s * .2, 0, s * .9); g.fill(); };
@@ -3266,6 +3331,9 @@ if (!calm) {
         else if (K === 'smoke') { g.globalAlpha = .08 + .05 * Math.sin(p.ph); g.beginPath(); g.arc(0, 0, s * 4, 0, 6.28); g.fill(); }
         else if (K === 'rain') { g.globalAlpha = .35; g.lineWidth = 1; g.beginPath(); g.moveTo(0, 0); g.lineTo(-3, 16 * p.s); g.stroke(); }
         else if (K === 'snow') { g.globalAlpha = .7; g.beginPath(); g.arc(0, 0, s * .4, 0, 6.28); g.fill(); }
+        else if (K === 'fish') { g.globalAlpha = .8; g.rotate(-Math.PI / 2 + Math.sin(p.ph * 2) * .35); g.beginPath(); g.ellipse(0, 0, s * 1.3, s * .6, 0, 0, 6.28); g.fill(); g.beginPath(); g.moveTo(-s * 1.1, 0); g.lineTo(-s * 2.2, -s * .8 + Math.sin(p.ph * 6) * s * .3); g.lineTo(-s * 2.2, s * .8 + Math.sin(p.ph * 6) * s * .3); g.closePath(); g.globalAlpha = .6; g.fill(); g.globalAlpha = .9; g.fillStyle = '#fff'; g.beginPath(); g.arc(s * .7, -s * .15, s * .16, 0, 6.28); g.fill(); }
+        else if (K === 'pixel') { g.globalAlpha = Math.sin(p.ph * 5) > -.3 ? .75 : .15; const q = Math.round(s * 1.1); g.fillRect(-q / 2, -q / 2, q, q); if (p.k === 0) { g.globalAlpha = .4; g.fillRect(q, -q / 2, q / 2, q / 2); } }
+        else if (K === 'hex') { g.globalAlpha = .35 + .35 * Math.abs(Math.sin(p.ph)); g.lineWidth = 1.4; g.rotate(p.r * .2); g.beginPath(); for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3; g[i ? 'lineTo' : 'moveTo'](Math.cos(a) * s * 1.4, Math.sin(a) * s * 1.4); } g.closePath(); g.stroke(); }
         else if (K === 'shard') { g.globalAlpha = .3 + .5 * Math.abs(Math.sin(p.ph * 2)); g.rotate(p.r); g.beginPath(); g.moveTo(0, -s * 1.6); g.lineTo(s * .8, s); g.lineTo(-s * .6, s * .5); g.closePath(); g.fill(); g.globalAlpha = .8; g.strokeStyle = '#fff'; g.lineWidth = .6; g.stroke(); }
         g.restore();
       }
@@ -3572,7 +3640,7 @@ $('#app').addEventListener('click', e => {
 });
 
 /* ---- 4. 世界観ごとの専用切り替え（WORLDS の各世界に fx: "train" などを書けば変えられる） ---- */
-const WFX = {kaisatsu: 'train', lumiere: 'doors', reversi: 'invert', muto: 'fog', other: 'magic'};
+const WFX = {kaisatsu: 'train', lumiere: 'doors', reversi: 'invert', muto: 'fog', other: 'magic', glass: 'glasscase', lullaby: 'eyelid', hakuka: 'whiteout', hexa: 'hexwall', hakumei: 'dawn', errorku: 'errors'};
 function worldFx(w, app) {
   const kind = w.fx || WFX[w.id]; if (!kind) return false;
   const o = document.createElement('div'); o.className = 'wfx wfx-' + kind; o.setAttribute('aria-hidden', 'true');
@@ -3581,6 +3649,12 @@ function worldFx(w, app) {
   if (kind === 'train') o.innerHTML = `<div class="tr"><i></i><i></i><i></i><i></i><i></i></div><div class="sp">${'<b></b>'.repeat(10)}</div><span class="nm">${esc(w.name)}</span>`;
   else if (kind === 'stained') o.innerHTML = `<div class="rose"></div><div class="ray"></div><span class="nm">${esc(w.name)}</span>`;
   else if (kind === 'doors') o.innerHTML = `<div class="lt"></div><div class="dl"><i></i></div><div class="dr"><i></i></div><div class="dc"></div>${Array.from({length: 12}, (_, i) => `<b style="--x:${(8 + Math.random() * 84).toFixed(0)}vw;--d:${(.55 + Math.random() * .5).toFixed(2)}s;--r:${(Math.random() * 360).toFixed(0)}deg;--dx:${(Math.random() * 30 - 15).toFixed(0)}vw"></b>`).join('')}<span class="nm">${esc(w.name)}</span>`;
+  else if (kind === 'glasscase') o.innerHTML = `<div class="pane"><i></i></div><span class="lbl">S-${String(1 + Math.floor(Math.random() * 13)).padStart(2, '0')}</span><span class="nm">${esc(w.name)}</span>`;
+  else if (kind === 'eyelid') o.innerHTML = `<div class="up"></div><div class="dn"></div><span class="z">${'<b>z</b>'.repeat(3)}</span><span class="nm">${esc(w.name)}</span>`;
+  else if (kind === 'whiteout') o.innerHTML = Array.from({length: 18}, () => `<b style="--x:${(Math.random() * 100).toFixed(0)}vw;--d:${(Math.random() * .5).toFixed(2)}s;--r:${(Math.random() * 360).toFixed(0)}deg;--s:${(10 + Math.random() * 16).toFixed(0)}px"></b>`).join('') + `<span class="nm">${esc(w.name)}</span>`;
+  else if (kind === 'hexwall') o.innerHTML = `<div class="hx"></div><div class="hole"></div><span class="nm">${esc(w.name)}</span>`;
+  else if (kind === 'dawn') o.innerHTML = `<div class="sky"></div>${Array.from({length: 26}, () => `<b style="--x:${(Math.random() * 100).toFixed(0)}vw;--y:${(Math.random() * 70).toFixed(0)}vh;--d:${(Math.random() * .5).toFixed(2)}s"></b>`).join('')}<span class="nm">${esc(w.name)}</span>`;
+  else if (kind === 'errors') o.innerHTML = `<div class="chk"></div>${Array.from({length: 9}, (_, i) => `<div class="er" style="--x:${(5 + Math.random() * 60).toFixed(0)}vw;--y:${(8 + Math.random() * 62).toFixed(0)}vh;--d:${(i * .07).toFixed(2)}s"><i>${['404 Not Found', 'Warning', 'Error', 'Timeout', '500'][i % 5]}</i><b>!</b></div>`).join('')}<span class="nm">${esc(w.name)}</span>`;
   else if (kind === 'invert') o.innerHTML = `<div class="h1"></div><div class="h2"></div><span class="nm">${esc(w.name)}</span>`;
   else if (kind === 'fog') o.innerHTML = Array.from({length: 8}, (_, i) => `<i style="--x:${(i % 4) * 30 - 10}%;--y:${Math.floor(i / 4) * 50 - 5}%;--dx:${(i % 4 < 2 ? -1 : 1) * (40 + Math.random() * 30)}vw;--dy:${(Math.random() * 30 - 15).toFixed(0)}vh"></i>`).join('') + `<span class="nm">${esc(w.name)}</span>`;
   else if (kind === 'magic') o.innerHTML = `<svg viewBox="-100 -100 200 200"><circle r="90"/><circle r="80"/><circle r="52"/><path d="M0-80L47 65-76-25H76L-47 65Z"/><path d="M0-52 45 26-45 26Z M0 52-45-26 45-26Z"/>${Array.from({length: 24}, (_, i) => `<text transform="rotate(${i * 15}) translate(0 -84)" text-anchor="middle" font-size="7">${'ᚠᚢᚦᚨᚱᚲᚷᚹᚺᚾᛁᛃ'[i % 12]}</text>`).join('')}</svg><span class="nm">${esc(w.name)}</span>`;
