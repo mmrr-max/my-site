@@ -382,6 +382,9 @@ mark{background:color-mix(in srgb,var(--accent) 28%,transparent);color:inherit;b
 .ptx{margin:0;font:14px/1.75 ui-monospace,"Cascadia Code",Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);border-radius:14px;padding:14px 16px;max-height:260px;overflow:auto}
 .ptx.none{font-family:inherit;color:var(--sub)}
 .pp small{display:block;margin-top:8px;font-size:13px;color:var(--sub)}
+.pms{display:flex;gap:0;margin:0 0 10px;border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);border-radius:999px;overflow:hidden;width:max-content;max-width:100%}
+.pms button{font:inherit;font-size:13px;font-weight:700;letter-spacing:.06em;min-height:40px;padding:0 22px;border:0;background:none;color:var(--sub);cursor:pointer}
+.pms button[aria-selected=true]{background:var(--accent);color:var(--card)}
 .pact{display:flex;flex-wrap:wrap;gap:8px;padding:10px 14px 12px}
 .cp{font:inherit;font-size:14px;font-weight:700;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer}
 .cp.sub{background:transparent;color:var(--accent)}
@@ -2292,12 +2295,16 @@ function talkHTML(t) {
 }
 const talksPage = () => `<section class="sec" style="padding-top:140px">${sh('TALK', '掛け合い')}${chips()}<div class="tlist">${TL().filter(t => wf === 'all' || t.world === wf).map(talkHTML).join('') || '<p class="empty">まだ掛け合いがありません</p>'}</div></section>`;
 function promptBox(c) {
-  if (!c.prompt) return ''; const P = c.prompt;
-  const neg = P.negative || SITE.negative || '';
-  const tabs = [['look', '容姿', P.look], ['outfit', '服装', P.outfit], ...(P.icon !== undefined ? [['icon', 'アイコン', P.icon]] : []), ['negative', 'ネガティブ', neg]];
-  return `<h2 class="h2">PROMPT</h2><div class="pt"><div class="ptabs" role="tablist">${tabs.map(([k, l], i) => `<button role="tab" data-pt="${k}" aria-selected="${i === 0}">${l}</button>`).join('')}</div>
+  if (!c.prompt) return ''; const P0 = c.prompt, PX = P0.pixai || {};
+  const one = (P, neg, m, show) => {
+    const tabs = [['look', '容姿', P.look], ['outfit', '服装', P.outfit], ...(P.icon !== undefined ? [['icon', 'アイコン', P.icon]] : []), ['negative', 'ネガティブ', neg]];
+    return `<div class="pt" data-pmb="${m}"${show ? '' : ' hidden'}><div class="ptabs" role="tablist">${tabs.map(([k, l], i) => `<button role="tab" data-pt="${k}" aria-selected="${i === 0}">${l}</button>`).join('')}</div>
   ${tabs.map(([k, , t], i) => `<div class="pp" data-pp="${k}"${i ? ' hidden' : ''}><p class="ptx${t ? '' : ' none'}">${t ? esc(t) : 'まだ書かれていません'}</p>${k === 'negative' && !P.negative && neg ? '<small>共通のネガティブプロンプトを表示しています</small>' : ''}${k === 'icon' && SITE.iconNegative ? `<small>アイコン用には、ネガティブにこれも足すと顔のアップが安定します</small><p class="ptx ptx2">${esc(SITE.iconNegative)}</p><button class="cp sub mini" data-copyneg2>足すネガティブをコピー</button>` : ''}</div>`).join('')}
   <div class="pact"><button class="cp" data-copy>このタブをコピー</button><button class="cp sub" data-copyall${P.look && P.outfit ? '' : ' disabled'}>容姿＋服装をまとめてコピー</button></div></div>`;
+  };
+  let m = LS.get('oc-pmodel', 'nai'); if (m !== 'pixai') m = 'nai';
+  return `<h2 class="h2">PROMPT</h2><div class="pmw"><div class="pms" role="tablist" aria-label="生成サービス"><button role="tab" data-pm="nai" aria-selected="${m === 'nai'}">NovelAI</button><button role="tab" data-pm="pixai" aria-selected="${m === 'pixai'}">PixAI</button></div>
+  ${one(P0, P0.negative || SITE.negative || '', 'nai', m === 'nai')}${one(PX, PX.negative || SITE.pixaiNegative || '', 'pixai', m === 'pixai')}</div>`;
 }
 let tt;
 const toast = m => { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 1600); };
@@ -5163,7 +5170,8 @@ $('#app').addEventListener('click', e => {
   const ptb = e.target.closest('[data-pt]'); if (ptb) { const box = ptb.closest('.pt'); box.querySelectorAll('[data-pt]').forEach(b => b.setAttribute('aria-selected', b === ptb)); box.querySelectorAll('[data-pp]').forEach(p => p.hidden = p.dataset.pp !== ptb.dataset.pt); return; }
   if (e.target.closest('[data-copy]')) { const p = e.target.closest('.pt').querySelector('.pp:not([hidden]) .ptx'); if (p.classList.contains('none')) toast('まだ書かれていません'); else copyText(p.textContent); return; }
   if (e.target.closest('[data-copyneg2]')) { copyText(SITE.iconNegative || ''); return; }
-  if (e.target.closest('[data-copyall]')) { const c = C(location.hash.slice(3)), P = (c && c.prompt) || {}; const lk = (P.look || '').trim(); copyText(lk && P.outfit ? lk + (lk.endsWith(',') ? '\n' : ',\n') + P.outfit : lk || P.outfit || ''); return; }
+  const pmb = e.target.closest('[data-pm]'); if (pmb) { const w = pmb.closest('.pmw'), m = pmb.dataset.pm; LS.set('oc-pmodel', m); w.querySelectorAll('[data-pm]').forEach(b => b.setAttribute('aria-selected', b === pmb)); w.querySelectorAll('[data-pmb]').forEach(x => x.hidden = x.dataset.pmb !== m); return; }
+  if (e.target.closest('[data-copyall]')) { const bx = e.target.closest('.pt'), tx = k => { const q = bx.querySelector(`[data-pp="${k}"] .ptx`); return q && !q.classList.contains('none') ? q.textContent : ''; }, P = {look: tx('look'), outfit: tx('outfit')}; const lk = (P.look || '').trim(); copyText(lk && P.outfit ? lk + (lk.endsWith(',') ? '\n' : ',\n') + P.outfit : lk || P.outfit || ''); return; }
   const egg = e.target.closest('[data-egg]'); if (egg) { const n = (+egg.dataset.n || 0) + 1; egg.dataset.n = n; if (n >= 3) { const g = $('.egg'); if (g) g.hidden = false; ach('egg'); } return; }
   if (e.target.closest('[data-relock]')) { try { sessionStorage.removeItem('oc-sec'); } catch (x) {} route(true); return; }
   if (e.target.closest('[data-rand]')) { const cur = $('#today .tv'), n = CHARS.length; let i = Math.floor(Math.random() * n); if (n > 1 && cur && cur.getAttribute('href') === '#c-' + CHARS[i].id) i = (i + 1) % n; $('#today').innerHTML = todayHTML(CHARS[i], false); return; }
