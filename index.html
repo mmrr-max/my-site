@@ -1503,11 +1503,11 @@ html.zoro .logo b,html.zoro .sh .e{animation:flick 1.6s infinite}
 .nbg{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,color-mix(in srgb,var(--wa) 45%,#1a1018),#0b070b 75%)}
 .nbg::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.025) 0 2px,transparent 2px 40px)}
 .nfs{position:absolute;left:0;right:0;bottom:0;top:8vh;z-index:1}
-.nf{position:absolute;bottom:0;height:88%;width:min(46vw,420px);display:flex;justify-content:center;align-items:flex-end;filter:brightness(.45) saturate(.7);transition:filter .3s,translate .3s}
-.nf .fg{height:100%;width:auto;max-width:100%;object-fit:contain;object-position:bottom}
-.nf.p0{left:4%}.nf.p1{right:4%}.nf.p2{left:50%;translate:-50% 0;z-index:0}
-.nf.on{filter:none;translate:0 -6px;z-index:1}
-.nf.p2.on{translate:-50% -6px}
+.nvf{position:absolute;bottom:0;height:88%;width:min(46vw,420px);display:flex;justify-content:center;align-items:flex-end;filter:brightness(.45) saturate(.7);transition:filter .3s,translate .3s}
+.nvf .fg{height:100%;width:auto;max-width:100%;object-fit:contain;object-position:bottom}
+.nvf.p0{left:4%}.nvf.p1{right:4%}.nvf.p2{left:50%;translate:-50% 0;z-index:0}
+.nvf.on{filter:none;translate:0 -6px;z-index:1}
+.nvf.p2.on{translate:-50% -6px}
 .nttl{position:absolute;z-index:3;top:16px;left:18px;text-shadow:0 2px 8px rgba(0,0,0,.6)}
 .nttl small{display:block;font-size:11px;letter-spacing:.2em;opacity:.75}
 .nttl b{font-size:18px;letter-spacing:.1em}
@@ -1524,7 +1524,7 @@ html.zoro .logo b,html.zoro .sh .e{animation:flick 1.6s infinite}
 .nlogp{position:absolute;z-index:4;inset:60px max(3vw,10px) calc(max(3vh,12px) + clamp(120px,22vh,170px) + 14px);overflow:auto;padding:16px 20px;background:rgba(8,4,8,.9);border:1px solid rgba(255,255,255,.2);border-radius:8px}
 .nlogp p{margin:0 0 10px;font-size:14px;line-height:1.7}
 .nlogp b{display:block;font-size:12px;color:var(--wa)}
-@media(max-width:600px){.nf{width:58vw}.nf.p0{left:-6%}.nf.p1{right:-6%}}
+@media(max-width:600px){.nvf{width:58vw}.nvf.p0{left:-6%}.nvf.p1{right:-6%}}
 /* ===== 手紙 ===== */
 .env{display:inline-block;width:22px;height:16px;position:relative;background:#fff3f7;border-radius:2px;flex:none}
 .env::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;background:linear-gradient(to bottom right,transparent 49%,#e8b8c8 50%) left/50% 100% no-repeat,linear-gradient(to bottom left,transparent 49%,#e8b8c8 50%) right/50% 100% no-repeat}
@@ -4020,7 +4020,7 @@ function novel(t) {
   const o = document.createElement('div'); o.className = 'novel'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-label', t.title);
   const acc = (w.theme && w.theme.accent) || '#ff8fbc';
   o.style.setProperty('--wa', acc);
-  const figs = ids.slice(0, 3).map((id, i) => { const c = C(id); return c ? `<div class="nf p${i}" data-id="${esc(id)}">${fig(c)}</div>` : ''; }).join('');
+  const figs = ids.slice(0, 3).map((id, i) => { const c = C(id); return c ? `<div class="nvf p${i}" data-id="${esc(id)}">${fig(c)}</div>` : ''; }).join('');
   o.innerHTML = `<div class="nbg"></div><div class="nfs">${figs}</div><div class="nttl"><small>${esc(w.name || '')}</small><b>${esc(t.title)}</b></div>
     <div class="nbox"><span class="nname"></span><p class="ntxt"></p><i class="nnext">▼</i></div>
     <div class="nctl"><button data-nauto>AUTO</button><button data-nlog>LOG</button><button data-nx>✕</button></div><div class="nlogp" hidden></div>`;
@@ -4030,10 +4030,10 @@ function novel(t) {
   const close = () => { clearTimeout(tm); clearTimeout(autoT); o.classList.add('out'); document.documentElement.style.overflow = ''; setTimeout(() => o.remove(), 400); };
   const show = () => {
     i++; clearTimeout(autoT);
-    if (i >= t.lines.length) { if (o.classList.contains('end')) return close(); o.classList.add('end'); nm.textContent = ''; txt.textContent = '— END —'; o.querySelectorAll('.nf').forEach(f => f.classList.remove('on')); return; }
+    if (i >= t.lines.length) { if (o.classList.contains('end')) return close(); o.classList.add('end'); nm.textContent = ''; txt.textContent = '— END —'; o.querySelectorAll('.nvf').forEach(f => f.classList.remove('on')); return; }
     const [id, s, nmo] = t.lines[i], c = C(id) || {name: nmo || id, color: '#999'};
     nm.textContent = nmo || c.short || c.name; nm.style.setProperty('--cc', c.color);
-    o.querySelectorAll('.nf').forEach(f => f.classList.toggle('on', f.dataset.id === id));
+    o.querySelectorAll('.nvf').forEach(f => f.classList.toggle('on', f.dataset.id === id));
     const lg = o.querySelector('.nlogp'); lg.insertAdjacentHTML('beforeend', `<p><b>${esc(nmo || c.short || c.name)}</b>${esc(s)}</p>`);
     if (calm) { txt.textContent = s; afterLine(); return; }
     typing = true; let k = 0; txt.textContent = '';
