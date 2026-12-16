@@ -6,6 +6,8 @@
 <script>/* 軽量モード：スマホ（タッチ操作）は自動でON。oc-lite に "1"/"0" を保存すると手動で切り替え */
 (function () { var v = null; try { v = localStorage.getItem('oc-lite'); } catch (e) {}
   window.OC_LITE = v === '1' ? true : v === '0' ? false : (matchMedia('(pointer: coarse)').matches || innerWidth <= 760);
+  var sp = null; try { sp = localStorage.getItem('oc-simple'); } catch (e) {}
+  window.OC_SIMPLE = sp === '1'; if (window.OC_SIMPLE) { window.OC_LITE = true; window.OC_PAUSE = true; document.documentElement.classList.add('simple'); try { sessionStorage.removeItem('oc-retro'); sessionStorage.removeItem('oc-mirror'); sessionStorage.removeItem('oc-ura'); } catch (e) {} }
   if (window.OC_LITE) document.documentElement.classList.add('lite'); })();</script>
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="googlebot" content="noindex, nofollow, noimageindex">
@@ -1987,7 +1989,7 @@ html.pad #rhud{right:auto;left:50%;translate:-50% 0;bottom:178px;z-index:97}html
 #stg .stx{position:absolute;right:10px;top:10px;width:40px;height:40px;background:#000;color:#fff;border:2px solid #fff;font:16px "DotGothic16",monospace}
 @media(prefers-reduced-motion:reduce){.rwipe{display:none}#rcrt{animation:none}}
 </style>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="pal-gb" color-interpolation-filters="sRGB"><feColorMatrix values=".3 .59 .11 0 0  .3 .59 .11 0 0  .3 .59 .11 0 0  0 0 0 1 0"/><feComponentTransfer><feFuncR type="discrete" tableValues=".06 .19 .55 .61"/><feFuncG type="discrete" tableValues=".22 .38 .67 .74"/><feFuncB type="discrete" tableValues=".06 .19 .06 .06"/></feComponentTransfer></filter><filter id="pal-fc" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="1.6"/><feComponentTransfer><feFuncR type="discrete" tableValues="0 .5 .85 1"/><feFuncG type="discrete" tableValues="0 .45 .8 1"/><feFuncB type="discrete" tableValues="0 .55 1"/></feComponentTransfer></filter><filter id="pal-mono" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="discrete" tableValues=".04 .35 .7 .96"/><feFuncG type="discrete" tableValues=".04 .35 .7 .96"/><feFuncB type="discrete" tableValues=".04 .35 .7 .96"/></feComponentTransfer></filter></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="pal-gold" color-interpolation-filters="sRGB"><feColorMatrix values=".3 .59 .11 0 0  .3 .59 .11 0 0  .3 .59 .11 0 0  0 0 0 1 0"/><feComponentTransfer><feFuncR type="discrete" tableValues=".16 .48 .85 1"/><feFuncG type="discrete" tableValues=".09 .3 .66 .93"/><feFuncB type="discrete" tableValues=".01 .04 .16 .6"/></feComponentTransfer></filter><filter id="pal-gb" color-interpolation-filters="sRGB"><feColorMatrix values=".3 .59 .11 0 0  .3 .59 .11 0 0  .3 .59 .11 0 0  0 0 0 1 0"/><feComponentTransfer><feFuncR type="discrete" tableValues=".06 .19 .55 .61"/><feFuncG type="discrete" tableValues=".22 .38 .67 .74"/><feFuncB type="discrete" tableValues=".06 .19 .06 .06"/></feComponentTransfer></filter><filter id="pal-fc" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="1.6"/><feComponentTransfer><feFuncR type="discrete" tableValues="0 .5 .85 1"/><feFuncG type="discrete" tableValues="0 .45 .8 1"/><feFuncB type="discrete" tableValues="0 .55 1"/></feComponentTransfer></filter><filter id="pal-mono" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="discrete" tableValues=".04 .35 .7 .96"/><feFuncG type="discrete" tableValues=".04 .35 .7 .96"/><feFuncB type="discrete" tableValues=".04 .35 .7 .96"/></feComponentTransfer></filter></svg>
 <style>/* ===== 追加演出 ===== */
 .ubdin,.xmsin{text-align:center;padding:26px 18px;border:1px solid var(--line);background:color-mix(in srgb,var(--card) 80%,transparent);position:relative;overflow:hidden}
 .ubdin small,.xmsin small{font:700 12px "Cinzel Decorative",serif;letter-spacing:.3em;color:var(--accent)}.ubdin h2,.xmsin h2{margin:6px 0 18px;font-size:clamp(20px,5.5vw,28px)}
@@ -2129,7 +2131,6 @@ html.lite.abyssui .hd::after,html.lite.abyssui .logo b,html.lite.abyssui .sh .j:
 .shcs .thumbs .th img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}
 .shvis .fg{animation:slin2 .8s cubic-bezier(.2,.8,.2,1) both,shbr 6s 1s ease-in-out infinite!important;filter:drop-shadow(0 0 26px rgba(208,36,74,.45)) drop-shadow(0 24px 40px rgba(0,0,0,.6))!important}
 @keyframes shbr{50%{translate:0 -6px}}
-.shvis::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:var(--shimg) no-repeat bottom/contain;opacity:0}
 .shvis.tw .fg{animation:shtw .35s steps(3) 1!important}
 @keyframes shtw{33%{translate:-6px 0;filter:drop-shadow(6px 0 0 rgba(0,255,255,.45)) drop-shadow(-6px 0 0 rgba(255,42,77,.7))}66%{translate:4px 0}}
 .shvis .bign{color:rgba(208,36,74,.18)!important;font-family:"Cinzel Decorative",serif!important;animation:shbn 8s steps(1) infinite}
@@ -2196,9 +2197,9 @@ html.newmoon:not(.ura):not(.retro) .vis.mlit .fg.fg,html.newmoon:not(.ura):not(.
 @media print{
   @page{margin:0}
   html,body{background:#fff!important}
-  body>*:not(#printmsg){display:none!important}
-  html::before,html::after,body::before,body::after{display:none!important}
-  #printmsg{display:flex!important;flex-direction:column;justify-content:center;align-items:center;height:100vh;color:#8a0f22!important;font:16px/2 serif;letter-spacing:.3em;text-align:center}
+  html:not(.simple) body>*:not(#printmsg){display:none!important}
+  html:not(.simple)::before,html:not(.simple)::after,html:not(.simple) body::before,html:not(.simple) body::after{display:none!important}
+  html:not(.simple) #printmsg{display:flex!important;flex-direction:column;justify-content:center;align-items:center;height:100vh;color:#8a0f22!important;font:16px/2 serif;letter-spacing:.3em;text-align:center}
   #printmsg p{margin:0;opacity:.8}#printmsg small{margin-top:14px;letter-spacing:.5em;font-size:11px;opacity:.6}
 }
 /* ===== ホーム画面から ===== */
@@ -2215,7 +2216,50 @@ html.app .ft::after{content:"── HOME APP ──";display:block;margin-top:6p
 .mashb i{background:radial-gradient(circle at 40% 40%,#fff,#ffd6e6 60%,#f7a8c4)!important;border-radius:50%}
 .acts2 [data-mash]{white-space:nowrap}
 </style>
+<style>/* ===== 実績：対象外 ===== */
+.ac.na{opacity:.45;border-style:dashed}
+.ac.na b::after,.ac.opt b::after{content:attr(data-tag);display:inline-block;margin-left:6px;padding:0 6px;font-size:10px;border:1px solid currentColor;border-radius:3px;vertical-align:2px;color:var(--sub)}
+/* ===== 鏡の世界でも、真の最深部の言葉は読める ===== */
+html.mirror .dptruth .dpin{transform:scaleX(-1)}
+/* ===== たからばこ全部のごほうび ===== */
+html.pal-gold #app,html.pal-gold .hd,html.pal-gold .ft{filter:url(#pal-gold)}
+html.pal-gold body{background:#2a1a02}
+html.rcrown #rhero::before{content:"";position:absolute;left:9px;top:-6px;width:12px;height:7px;z-index:1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 7' shape-rendering='crispEdges'%3E%3Cpath d='M0 1h2v1h1V0h2v2h2V0h2v2h1V1h2v6H0z' fill='%23ffd34d'/%3E%3Cpath d='M0 6h12v1H0z' fill='%23b07a10'/%3E%3Cpath d='M5 3h2v2H5z' fill='%23ff4d6d'/%3E%3C/svg%3E") no-repeat center/contain;image-rendering:pixelated}
+.rend{position:fixed;inset:0;z-index:160;background:#000;color:#fff;overflow:hidden;font:15px/2 "DotGothic16",monospace;text-align:center;cursor:pointer}
+.rend .rr{position:absolute;left:0;right:0;top:100%;padding:0 20px;animation:rroll 38s linear forwards}
+.rend.fast .rr{animation-duration:12s}
+.rend.fin .rr{animation:none;top:auto;bottom:6vh}
+.rend.fin .rr>*:not(.end):not(.sm){display:none}
+@keyframes rroll{to{transform:translateY(calc(-100% - 60vh))}}
+.rend .rt{font-size:26px;color:#ffd34d;letter-spacing:.1em;margin:0 0 18px;text-shadow:3px 3px 0 #7a4a00}
+.rend .rt.end{margin-top:60vh;font-size:30px;line-height:1.5}
+.rend .sp{margin:60px 0 18px;color:#7fffd4;letter-spacing:.2em}
+.rend .big{font-size:22px;margin:0}
+.rend .sm{color:#888;font-size:12px;margin-top:30px}
+.rend ul{list-style:none;padding:0;margin:0 auto;max-width:320px}
+.rend li{display:flex;align-items:center;gap:14px;margin:10px 0;text-align:left}
+.rend li .th{width:40px;height:40px;flex:none;border:2px solid #fff;overflow:hidden;display:grid;place-items:center;background:var(--tc,#222)}
+.rend li .th .fg,.rend li .th img{width:100%;height:100%;object-fit:cover;filter:url(#pixelate)}
+.rend .rex{position:absolute;right:12px;top:12px;width:40px;height:40px;background:#000;color:#fff;border:2px solid #fff;font:16px "DotGothic16",monospace;z-index:2}
+</style>
+<style>/* ===== シンプル表示 ===== */
+html.simple *,html.simple *::before,html.simple *::after{animation-duration:.001ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:0s!important;transition-delay:0s!important}
+html.simple #embers,html.simple #sky,html.simple #season,html.simple #cfx,html.simple #bgfx,html.simple #grain,html.simple #scan,html.simple #eyes,html.simple #aubg,html.simple #audep,html.simple #aucur,html.simple .auw,html.simple .aurip,html.simple #moonl,html.simple #ftmoon,html.simple .achp,html.simple #trail,html.simple #drain,html.simple #drainb,html.simple #idle,html.simple #dark,html.simple #cdn,html.simple .mailn,html.simple .lvup,html.simple .sheyes,html.simple .shsig,html.simple .ausig{display:none!important}
+html.simple .fg{filter:none!important}
+.simq{margin:0 0 22px;padding:12px 16px;border:1px dashed var(--line);border-radius:10px;font-size:13px;color:var(--sub);text-align:center}
+.simq button{font:inherit;font-weight:700;color:var(--accent);background:none;border:0;border-bottom:1px solid currentColor;padding:2px 0;margin-left:4px;cursor:pointer}
+.simt{display:block;margin:10px auto 0}
+/* ===== スマホの境目対策 ===== */
+.csbg{-webkit-mask-image:linear-gradient(#000 calc(100% - 220px),transparent);mask-image:linear-gradient(#000 calc(100% - 220px),transparent)}
+.abyss{background:radial-gradient(ellipse at 50% 30%,rgba(120,0,30,.35),transparent 60%),linear-gradient(#000 calc(100% - 200px),transparent)!important}
+.abyss.dptruth{background:radial-gradient(ellipse at 50% 70%,rgba(40,60,90,.35),transparent 60%),linear-gradient(#000 calc(100% - 200px),transparent)!important}
+html.abyssui:not(.ura):not(.ushi) body{background-image:none!important;background-color:#07040a!important}
+html.abyssui:not(.ura):not(.ushi) #aubase{display:block}
+#aubase{display:none;position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 50% 120%,rgba(150,10,40,.45),transparent 60%),radial-gradient(ellipse at 50% -20%,rgba(60,20,50,.5),transparent 55%)}
+</style>
+<div id="aubase" aria-hidden="true"></div>
 <main id="app"></main>
+
 
 <div class="lb" id="lb" role="dialog" aria-modal="true"></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -2264,7 +2308,7 @@ function autoNews() {
 }
 const NEWSL = () => [...(typeof NEWS === 'undefined' ? [] : NEWS).map(n => ({...n, date: ymd(n.date) || n.date, pr: 3})), ...autoNews()]
   .sort((a, b) => String(b.date).localeCompare(String(a.date)) || a.pr - b.pr);
-const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches || !!window.OC_SIMPLE;
 
 /* 仮の立ち絵シルエット（画像を入れると自動で置き換わる） */
 function body(c) {
@@ -2382,7 +2426,7 @@ function charPage(c) {
   <div class="csm"><div class="vis" data-vc="${esc(c.id)}">${bdRibbon(c)}<span class="bign">${esc(EN(c))}</span><span class="wm">© ${esc(SITE.author || SITE.en || '')}</span>${fig(c.variants && c.variants[vi(c)] ? {...c, image: c.variants[vi(c)].image} : c)}${(c.variants || []).length > 1 ? `<div class="vsw" role="group" aria-label="差分">${c.variants.map((v, i) => `<button data-var="${i}" aria-pressed="${i === vi(c)}">${esc(v.label)}</button>`).join('')}</div>` : ''}${same.length > 1 ? `<a class="arw l" href="#c-${esc(prev.id)}" aria-label="前のキャラ">←</a><a class="arw r" href="#c-${esc(next.id)}" aria-label="次のキャラ">→</a>` : ''}</div>
   <div class="info"><a class="wn" href="#chars">← 一覧</a>　<a class="wn" href="#w-${esc(w.id)}">${esc(w.name)}</a><h1>${esc(c.name)}</h1><div class="ro">${esc(EN(c))}</div>${c.kana && c.kana !== c.name ? `<div class="kn">${esc(c.kana)}</div>` : ''}
     ${c.role ? `<span class="role">${esc(c.role)}</span>` : ''}<div>${(c.tags || []).map(t => `<span class="tg">${esc(t)}</span>`).join('')}</div>
-    <div class="acts2">${favBtn(c)}<button data-share="${esc(c.id)}">リンクを共有</button><button data-card="${esc(c.id)}">カードを保存</button><a href="#compare" data-cmp="${esc(c.id)}">この子と比べる</a>${MASH() ? `<button data-mash="${esc(c.id)}">この子にひとこと</button>` : ''}</div>
+    <div class="acts2">${favBtn(c)}<button data-share="${esc(c.id)}">リンクを共有</button><button data-card="${esc(c.id)}">カードを保存</button><a href="#compare" data-cmp="${esc(c.id)}">この子と比べる</a></div>
     ${c.catch ? `<p class="catch">${esc(c.catch)}</p>` : ''}${c.id === 'meme' ? `<p class="whisper">${esc(memeLine())}</p>` : ''}
     ${(c.profile || []).length ? `<h2 class="h2">PROFILE</h2><dl class="prof">${c.profile.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>` : ''}
     <h2 class="h2">COLOR</h2>${swatches(c)}
@@ -2594,7 +2638,7 @@ function dpList() {
   const r = PL().map((p, i) => [p, i]).filter(([p]) => (pf2 === 'all' || p.cat === pf2) && (!q || [p.title, p.desc, p.cat, p.prompt, p.url, ...(p.tags || [])].join(' ').toLowerCase().includes(q)));
   return r.length ? r.map(([p, i]) => dpCard(p, i)).join('') : '<p class="empty">見つかりませんでした</p>';
 }
-const promptsPage = () => { const cats = [...new Set(PL().map(p => p.cat).filter(Boolean))];
+let promptsPage = () => { const cats = [...new Set(PL().map(p => p.cat).filter(Boolean))];
   return `<section class="sec" style="padding-top:140px">${sh('PROMPT', '配布プロンプト')}
   <div class="chips">${[['all', 'すべて'], ...cats.map(c => [c, c])].map(([id, n]) => `<button class="tab${pf2 === id ? ' on' : ''}" data-pf="${esc(id)}">${esc(n)}</button>`).join('')}</div>
   <label class="srch" style="display:block;max-width:420px;margin-bottom:22px"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><input id="pq" type="search" placeholder="タイトル・タグで検索" aria-label="配布プロンプトを検索" value="${esc(pq)}" autocomplete="off"></label>
@@ -2738,7 +2782,7 @@ function ach(k) {
   if (AS.got[k] || !ACHS.some(a => a[0] === k)) return;
   AS.got[k] = todayKey(); saveA(); achQ.push(k); achPop();
   if (k === 'complete') setTimeout(() => endingShow(), 4200);
-  if (k !== 'complete' && ACHS.every(a => a[0] === 'complete' || AS.got[a[0]])) ach('complete');
+  if (k !== 'complete' && achDone()) ach('complete');
 }
 function achPop() {
   if (achBusy || !achQ.length) return;
@@ -2757,13 +2801,14 @@ function seeChar(id) {
 }
 function seeWorld(id) { if (!AS.worlds.includes(id)) { AS.worlds.push(id); saveA(); } if (WORLDS.every(w => AS.worlds.includes(w.id))) ach('worlds'); }
 let collectionPage = () => {
-  const got = ACHS.filter(a => AS.got[a[0]]).length, seen = CHARS.filter(c => AS.seen.includes(c.id)).length;
+  const na = achNA(), need = ACHS.filter(a => !(na.has(a[0]) && !AS.got[a[0]]) && !(ACH_OPT.includes(a[0]) && !AS.got[a[0]])), got = need.filter(a => AS.got[a[0]]).length, seen = CHARS.filter(c => AS.seen.includes(c.id)).length;
   return `<section class="sec" style="padding-top:140px">${sh('COLLECTION', 'コレクション')}
   <p class="note">この端末で見たキャラと、解除した実績の記録です。（来た回数：${VISITS}回）</p>
   <h3 class="h2">CHARACTERS <small>${seen} / ${CHARS.length}</small></h3><div class="pbar"><i style="width:${(seen / Math.max(1, CHARS.length) * 100).toFixed(1)}%"></i></div>
   <div class="colg">${CHARS.map(c => AS.seen.includes(c.id) ? `<a href="#c-${esc(c.id)}" class="th" style="--tc:${esc(c.color)}" title="${esc(c.name)}">${fig(c, 1)}</a>` : `<span class="th unk" aria-label="まだ会っていない">?</span>`).join('')}</div>
-  <h3 class="h2">ACHIEVEMENTS <small>${got} / ${ACHS.length}</small></h3><div class="pbar"><i style="width:${(got / ACHS.length * 100).toFixed(1)}%"></i></div>
-  <div class="achg">${ACHS.map(([k, n, d, hint]) => AS.got[k] ? `<div class="ac got g-${gradeOf(k)}"><i></i><b>${esc(n)}</b><span>${esc(d)}</span><time>${esc(AS.got[k])}</time></div>` : `<div class="ac"><i></i><b>${hint ? '？？？' : esc(n)}</b><span>${esc(hint || d)}</span></div>`).join('')}</div>
+  <h3 class="h2">ACHIEVEMENTS <small>${got} / ${need.length}</small></h3><div class="pbar"><i style="width:${(got / Math.max(1, need.length) * 100).toFixed(1)}%"></i></div>
+  ${na.size ? `<p class="note">今の設定（${H0() ? 'ホラーOFF' : calm ? '動きをへらす設定' : 'おどかしOFF'}）では解除できない実績が ${[...na].filter(k => !AS.got[k] && ACHS.some(a => a[0] === k)).length} 個あります。これらは数に入れず、なくても「すべてを見た者」を解除できます。</p>` : ''}
+  <div class="achg">${ACHS.map(([k, n, d, hint]) => AS.got[k] ? `<div class="ac got g-${gradeOf(k)}"><i></i><b>${esc(n)}</b><span>${esc(d)}</span><time>${esc(AS.got[k])}</time></div>` : na.has(k) ? `<div class="ac na"><i></i><b data-tag="対象外">${hint ? '？？？' : esc(n)}</b><span>${esc(achWhy(k))}のため、今は解除できません</span></div>` : ACH_OPT.includes(k) ? `<div class="ac opt"><i></i><b data-tag="おまけ">${hint ? '？？？' : esc(n)}</b><span>${esc(hint || d)}（なくてもコンプリートできます）</span></div>` : `<div class="ac"><i></i><b>${hint ? '？？？' : esc(n)}</b><span>${esc(hint || d)}</span></div>`).join('')}</div>
   <p style="margin-top:30px"><button class="more" data-achreset>記録をリセット</button></p></section>`;
 };
 
@@ -3289,7 +3334,7 @@ function debugPage() {
   ${G('TRANSITION ／ ページ切り替え', ['glitch', 'ribbon', 'curtain', 'fade'].map(k => B('tr-' + k, k, 'この演出でトップへ')))}
   ${G('BGM ／ 曲（押すとその曲を流します）', Object.entries(TRACKS).map(([k, t]) => B('trk-' + k, t.name, k)).concat(B('trk-auto', '自動に戻す', '場所に合わせて切り替え')))}
   ${G('OTHER ／ その他', [B('bgm', 'BGM 切り替え', '左下の♪と同じ'), B('voice', 'ひとこと', 'トップのVOICEへ'), B('reset', '記録を全部リセット', '実績・お気に入り・回数など')])}
-  <h3 class="h2">EXTRA ／ 月・印刷・コピー・ホーム画面・振動</h3><div class="dbg"><button class="dbb" data-dbx="moon-full"><b>満月の夜</b><span>このタブのあいだだけ</span></button><button class="dbb" data-dbx="moon-new"><b>新月の夜</b><span>立ち絵が影になる</span></button><button class="dbb" data-dbx="moon-off"><b>月をもどす</b><span>本当の月齢にする</span></button><button class="dbb" data-dbx="print"><b>印刷してみる</b><span>プレビューの下に一文</span></button><button class="dbb" data-dbx="copy"><b>コピーの一文</b><span>説明だけ</span></button><button class="dbb" data-dbx="app"><b>ホーム画面のあいさつ</b><span>ホーム画面から開いたときの表示</span></button><button class="dbb" data-dbx="vib"><b>振動テスト</b><span>Androidのみ</span></button></div>
+  <h3 class="h2">EXTRA ／ 月・印刷・コピー・ホーム画面・振動</h3><div class="dbg"><button class="dbb" data-dbx="moon-full"><b>満月の夜</b><span>このタブのあいだだけ</span></button><button class="dbb" data-dbx="moon-new"><b>新月の夜</b><span>立ち絵が影になる</span></button><button class="dbb" data-dbx="moon-off"><b>月をもどす</b><span>本当の月齢にする</span></button><button class="dbb" data-dbx="print"><b>印刷してみる</b><span>プレビューの下に一文</span></button><button class="dbb" data-dbx="copy"><b>コピーの一文</b><span>説明だけ</span></button><button class="dbb" data-dbx="app"><b>ホーム画面のあいさつ</b><span>ホーム画面から開いたときの表示</span></button><button class="dbb" data-dbx="vib"><b>振動テスト</b><span>Androidのみ</span></button><button class="dbb" data-dbx="chests"><b>たからばこ全部</b><span>ごほうびが出る</span></button><button class="dbb" data-dbx="rend"><b>レトロのエンディング</b><span>スタッフロール</span></button><button class="dbb" data-dbx="boss"><b>めめのボス演出</b><span>WARNINGの帯</span></button></div>
   <h3 class="h2">CHARACTER FX ／ キャラごとの演出</h3><div class="dbcs">${cs}</div></section>`;
 }
 $('#app').addEventListener('click', e => {
@@ -3515,7 +3560,7 @@ function idleReset() {
   clearTimeout(idleT); const ms = idleWait(); if (ms) idleT = setTimeout(idleShow, ms);
 }
 /* ホラー要素をすべて止める設定 */
-function H0() { try { return JSON.parse(localStorage.getItem('oc-nohorror') || 'false') === true; } catch (e) { return false; } }
+function H0() { if (window.OC_SIMPLE) return true; try { return JSON.parse(localStorage.getItem('oc-nohorror') || 'false') === true; } catch (e) { return false; } }
 function idleShow(force) {
   if (idleOn || calm && !force || H0() && !force) return;
   if (document.hidden || document.querySelector('#op, #memeop, #bdop, #endop, .cardov, .menu.on')) { idleReset(); return; }
@@ -3634,7 +3679,7 @@ function sfx(notes, type) {
 }
 let retroBusy = false;
 function retro() {
-  if (retroBusy) return;
+  if (retroBusy) return; if (window.OC_SIMPLE) { toast('シンプル表示のあいだは使えません'); return; }
   const on = !document.documentElement.classList.contains('retro');
   if (on && !document.getElementById('dotfont')) { const l = document.createElement('link'); l.id = 'dotfont'; l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=DotGothic16&display=swap'; document.head.appendChild(l); }
   const apply = () => { setMode('retro', on); try { sessionStorage.setItem('oc-retro', on ? '1' : '0'); } catch (e) {} if (on) ach('retro'); };
@@ -4119,7 +4164,8 @@ function saveScreen() {
 /* ---- 1. ボス登場（めめのページ） ---- */
 function bossFx(c, app) {
   const o = document.createElement('div'); o.className = 'boss'; o.setAttribute('aria-hidden', 'true');
-  o.innerHTML = `<div class="bst t">${'<span>WARNING</span>'.repeat(8)}</div><div class="bst b">${'<span>WARNING</span>'.repeat(8)}</div><div class="bw"><i>!</i><b>WARNING</b><small>強大な気配が近づいてくる……</small></div><div class="bn"><small>BOSS</small><b>${esc(c.name)}</b><em>${esc(c.role || '')}</em><div class="hp"><span>HP</span><i></i></div></div>`;
+  const wn = Math.max(8, Math.ceil(innerWidth / 200) * 2 + 2);
+  o.innerHTML = `<div class="bst t">${'<span>WARNING</span>'.repeat(wn)}</div><div class="bst b">${'<span>WARNING</span>'.repeat(wn)}</div><div class="bw"><i>!</i><b>WARNING</b><small>強大な気配が近づいてくる……</small></div><div class="bn"><small>BOSS</small><b>${esc(c.name)}</b><em>${esc(c.role || '')}</em><div class="hp"><span>HP</span><i></i></div></div>`;
   document.body.appendChild(o); app.animate([{opacity: 0}, {opacity: 0, offset: .8}, {opacity: 1}], {duration: 3000});
   playSfx([[69, .25], [62, .25], [69, .25], [62, .25], [69, .25], [62, .25]], 'sawtooth');
   setTimeout(() => o.classList.add('two'), 1500); setTimeout(() => o.classList.add('out'), 2800); setTimeout(() => o.remove(), 3300);
@@ -4442,10 +4488,11 @@ function scareAsk(force) {
   o.innerHTML = `<div class="swc"><i class="swi" aria-hidden="true">!</i><h2 id="swt">ご注意</h2>
     <p>このサイトには、<b>急に大きな音と怖い絵が出る演出</b>（ジャンプスケア）や、<b>不気味な演出</b>がふくまれています。</p>
     <p class="sws">苦手な方は、下から選んでください。</p>
-    <div class="swb"><button data-sw="on">すべて見る<small>ホラー演出もジャンプスケアも、そのまま楽しむ</small></button><button data-sw="noscare">ジャンプスケアだけ止める<small>不気味な演出は残して、急に驚かすものだけ出さない</small></button><button data-sw="nohorror">ホラー要素をすべて止める<small>怖い演出・不気味な演出を、いっさい出さない</small></button></div>
+    <div class="swb"><button data-sw="on">すべて見る<small>ホラー演出もジャンプスケアも、そのまま楽しむ</small></button><button data-sw="noscare">ジャンプスケアだけ止める<small>不気味な演出は残して、急に驚かすものだけ出さない</small></button><button data-sw="nohorror">ホラー要素をすべて止める<small>怖い演出・不気味な演出を、いっさい出さない</small></button><button data-sw="simple">演出をすべて止める<small>プロンプトや設定を見るだけの方に。動き・音・隠し要素なしの、ふつうのサイトになります</small></button></div>
     <p class="swn">あとから、ページの一番下のボタンで変えられます。</p></div>`;
   document.body.appendChild(o); document.documentElement.style.overflow = 'hidden'; o.querySelector('[data-sw="noscare"]').focus({preventScroll: true});
   o.addEventListener('click', e => { const b = e.target.closest('[data-sw]'); if (!b) return;
+    if (b.dataset.sw === 'simple') { LS.set('oc-scare-asked', true); simpleSet(true); return; }
     setHorror(b.dataset.sw); LS.set('oc-scare-asked', true);
     o.classList.add('out'); document.documentElement.style.overflow = ''; setTimeout(() => o.remove(), 400);
     toast({on: 'すべての演出を見る設定にしました', noscare: 'ジャンプスケアだけ止めました', nohorror: 'ホラー要素をすべて止めました'}[b.dataset.sw]); });
@@ -5204,7 +5251,7 @@ function moonSVG(age) {
   return `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" class="mb"/><path d="${lit}" class="ml"/></svg>`;
 }
 function moonApply() {
-  const R = document.documentElement, k = moonKind();
+  const R = document.documentElement, k = window.OC_SIMPLE ? '' : moonKind();
   R.classList.toggle('fullmoon', k === 'full'); R.classList.toggle('newmoon', k === 'new');
   let g = document.getElementById('moonl'); if (k === 'full' && !g) { g = document.createElement('div'); g.id = 'moonl'; g.setAttribute('aria-hidden', 'true'); document.body.appendChild(g); } else if (k !== 'full' && g) g.remove();
   let f = document.getElementById('ftmoon'); const ft = document.querySelector('.ft');
@@ -5284,6 +5331,48 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-dbx]
   else if (k === 'vib') { if (!navigator.vibrate) toast('この端末は振動に対応していません（iPhoneなど）'); else if (H0() || horrorMode() !== 'on') toast('こわい演出がオフなので、振動しません'); else { VIB([60, 40, 120]); toast('ぶるっ'); } }
   else if (k === 'copy') toast('文章を選んでコピーすると、ときどき一文が足されます（3回目は必ず）'); });
 
+/* ===== 実績：今の設定では解除できないもの／おまけ ===== */
+const ACH_HORROR = ['idle', 'fri13', 'tabaway', 'thief', 'zorome', 'redact', 'drain', 'cursed', 'deep', 'noback', 'blackout', 'knock', 'scare', 'voicemail', 'doppel', 'stay', 'copy'];
+const ACH_CALM = ['rare', 'idle', 'blackout', 'knock', 'voicemail', 'stay', 'copy', 'noback'];
+const ACH_OPT = ['homeapp'];
+function achNA() { const s = new Set(); let ns = false; try { ns = JSON.parse(localStorage.getItem('oc-noscare') || 'false') === true; } catch (e) {}
+  if (H0()) ACH_HORROR.forEach(k => s.add(k)); else if (ns) s.add('scare'); if (calm) ACH_CALM.forEach(k => s.add(k)); return s; }
+const achWhy = k => H0() && ACH_HORROR.includes(k) ? 'ホラーOFF' : !H0() && k === 'scare' ? 'おどかしOFF' : '動きをへらす設定';
+function achDone() { const na = achNA(); return ACHS.every(a => a[0] === 'complete' || AS.got[a[0]] || na.has(a[0]) || ACH_OPT.includes(a[0])); }
+setTimeout(() => { if (!AS.got.complete && achDone()) ach('complete'); }, 6000);
+
+/* ===== レトロ：たからばこ全部のごほうび ===== */
+const CHEST_ALL = () => ITEMS.every(x => ITEMS_GOT.includes(x[0]));
+function chestReward() { if (!CHEST_ALL()) return; if (!PALS.includes('gold')) PALS.push('gold'); PALN.gold = 'おうごん'; document.documentElement.classList.add('rcrown'); }
+chestReward();
+function retroEnding() {
+  if (document.querySelector('.rend')) return; chestReward();
+  const ab = !!AS.got.abyss, cast = CHARS.map(c => `<li><span class="th" style="--tc:${esc(c.color)}">${fig(c, 1)}</span><b>${esc(c.name)}</b></li>`).join('') + `<li><span class="th unk">${ab ? '' : '?'}</span><b>${ab ? esc(DP().shino.name) : '？？？'}</b></li>`;
+  const o = document.createElement('div'); o.className = 'rend'; o.setAttribute('role', 'dialog');
+  o.innerHTML = `<div class="rr"><p class="rt">CONGRATULATIONS!</p><p>たからばこを ぜんぶ あけた！</p><p class="sp">〜 キャスト 〜</p><ul>${cast}</ul>
+    <p class="sp">〜 つくったひと 〜</p><p class="big">${esc(SITE.author || SITE.en || '')}</p><p class="sp">〜 あそんだひと 〜</p><p class="big">${esc(NM() || 'あなた')}</p>
+    <p class="sp">〜 ごほうび 〜</p><p>♔ ゆうしゃに おうかんが ついた</p><p>◆ いろ に「おうごん」が ふえた</p><p class="rt end">THANK YOU<br>FOR PLAYING</p><p class="sm">タップで おわる</p></div><button class="rex" aria-label="とじる">✕</button>`;
+  document.body.appendChild(o); document.documentElement.style.overflow = 'hidden';
+  try { sfx([[72, .12], [76, .12], [79, .12], [84, .3], [79, .12], [84, .5]], 'square'); } catch (e) {}
+  const close = () => { o.remove(); document.documentElement.style.overflow = ''; };
+  o.querySelector('.rr').addEventListener('animationend', () => o.classList.add('fin'));
+  o.addEventListener('click', e => { if (e.target.closest('.rex') || o.classList.contains('fin') || e.detail >= 2) close(); else o.classList.add('fast'); });
+}
+$('#app').addEventListener('click', e => { if (e.target.closest('[data-rend]')) retroEnding(); });
+{ const _a = ach; ach = k => { const had = AS.got[k]; _a(k); if (k === 'chests' && !had && AS.got.chests) setTimeout(retroEnding, 4500); }; }
+{ const _cl2 = collectionPage; collectionPage = () => { const h = _cl2(); return CHEST_ALL() ? h.replace('<h3 class="h2">なかま', '<p style="text-align:center;margin:6px 0 26px"><button class="more" data-rend>エンディングを もういちど みる</button></p><h3 class="h2">なかま') : h; }; }
+document.addEventListener('click', e => { const b = e.target.closest('[data-dbx]'); if (!b) return; const k = b.dataset.dbx;
+  if (k === 'rend') retroEnding();
+  else if (k === 'chests') { ITEMS_GOT = ITEMS.map(x => x[0]); LS.set('oc-items', ITEMS_GOT); chestReward(); ach('chests'); toast('たからばこを ぜんぶ あけたことにしました'); }
+  else if (k === 'boss') { const c = C('meme'); if (c) bossFx(c, $('#app')); } });
+
+/* ===== シンプル表示（演出をすべて止める） ===== */
+function simpleSet(on) { try { localStorage.setItem('oc-simple', on ? '1' : '0'); if (on) { sessionStorage.removeItem('oc-retro'); sessionStorage.removeItem('oc-mirror'); sessionStorage.removeItem('oc-ura'); } } catch (e) {} location.reload(); }
+{ const _sp3 = specialFx; specialFx = (h, w, app) => window.OC_SIMPLE ? false : _sp3(h, w, app); }
+if (window.OC_SIMPLE) { const R = document.documentElement; ['retro', 'mirror', 'ura', 'ushi', 'fri13', 'zoro', 'april'].forEach(c => R.classList.remove(c)); }
+{ const _pp = promptsPage; promptsPage = () => { const h = _pp(); return window.OC_SIMPLE ? h : h.replace(/(<section[^>]*>)/, `$1<p class="simq">プロンプトだけ見たい方へ：<button data-simple>演出をすべて止める（シンプル表示）</button></p>`); }; }
+document.addEventListener('click', e => { if (e.target.closest('[data-simple]')) simpleSet(true); });
+
 const pages = {radio: radioPage, shino: shinoPage, diary: diaryPage, countdown: countdownPage, gacha: gachaPage, omikuji: kujiPage, mail: mailPage, debug: debugPage, abyss: abyssPage, favs: favsPage, collection: collectionPage, shindan: shindanPage, home, news: newsPage, talks: talksPage, chars: charsPage, worlds: worldsPage, relations: relPage, gallery: galPage, prompts: promptsPage, about: aboutPage, birthdays: birthdaysPage, compare: comparePage, secret: secretPage};
 let isHome = true, routed = false;
 function route(keep) {
@@ -5315,6 +5404,8 @@ $('#ftC').textContent = `© ${SITE.author}　${SITE.footer || ''}`;
 { const N = (SITE.notice || []).filter(Boolean); if (N.length) $('#ftC').insertAdjacentHTML('afterend', `<p class="ftn">${N.map(esc).join('<br>')}</p>`); }
 { const b = document.createElement('button'); b.className = 'litet'; b.textContent = window.OC_LITE ? '軽量モード：ON' : '軽量モード：OFF'; b.title = '演出をへらして動きを軽くします';
   b.addEventListener('click', () => { try { localStorage.setItem('oc-lite', window.OC_LITE ? '0' : '1'); } catch (e) {} location.reload(); }); $('.ft').appendChild(b);
+  const sb = document.createElement('button'); sb.className = 'litet simt'; sb.textContent = window.OC_SIMPLE ? 'シンプル表示：ON' : 'シンプル表示：OFF'; sb.title = '演出・効果音・隠し要素をすべて止めて、ふつうのサイトとして表示します';
+  sb.addEventListener('click', () => simpleSet(!window.OC_SIMPLE)); $('.ft').appendChild(sb);
   const s2 = document.createElement('button'); s2.className = 'scaret'; s2.title = '押すたびに、すべて見る → ジャンプスケアだけ止める → すべて止める、と切り替わります'; $('.ft').appendChild(s2);
   setTimeout(() => { s2.textContent = HLABEL[horrorMode()]; s2.addEventListener('click', () => { const order = ['on', 'noscare', 'nohorror'], nx = order[(order.indexOf(horrorMode()) + 1) % 3]; setHorror(nx); toast(HLABEL[nx]); }); }, 0); }
 
@@ -5507,7 +5598,7 @@ route();
 </script>
 <script>
 {
-  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches || !!window.OC_SIMPLE;
   if (!calm) {
     /* 漂う光の粒（火の粉のようにゆらゆら上る） */
     const cv = document.createElement('canvas'); cv.id = 'embers'; cv.setAttribute('aria-hidden', 'true'); document.body.appendChild(cv);
