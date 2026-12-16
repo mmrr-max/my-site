@@ -9,6 +9,11 @@
   var sp = null; try { sp = localStorage.getItem('oc-simple'); } catch (e) {}
   window.OC_SIMPLE = sp === '1'; if (window.OC_SIMPLE) { window.OC_LITE = true; window.OC_PAUSE = true; document.documentElement.classList.add('simple'); try { sessionStorage.removeItem('oc-retro'); sessionStorage.removeItem('oc-mirror'); sessionStorage.removeItem('oc-ura'); } catch (e) {} }
   if (window.OC_LITE) document.documentElement.classList.add('lite'); })();</script>
+<script>/* 崩壊モード：隠しコマンドで入る別の見た目（このタブを閉じるまで続く）。見た目は collapse.css / collapse.js */
+(function () { var on = false; try { on = sessionStorage.getItem('oc-cy') === '1'; } catch (e) {}
+  if (!on || window.OC_SIMPLE) return; document.documentElement.classList.add('cy'); try { sessionStorage.removeItem('oc-retro'); } catch (e) {}
+  document.write('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1+Code:wght@400;700&family=Orbitron:wght@700;900&family=Share+Tech+Mono&display=swap"><link rel="stylesheet" href="collapse.css"><script src="collapse.js"><\/script>');
+  setTimeout(function () { document.documentElement.classList.add('cyok'); }, 3000); })();</script>
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="googlebot" content="noindex, nofollow, noimageindex">
 <title>OC ARCHIVE</title>
@@ -2257,6 +2262,30 @@ html.abyssui:not(.ura):not(.ushi) body{background-image:none!important;backgroun
 html.abyssui:not(.ura):not(.ushi) #aubase{display:block}
 #aubase{display:none;position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 50% 120%,rgba(150,10,40,.45),transparent 60%),radial-gradient(ellipse at 50% -20%,rgba(60,20,50,.5),transparent 55%)}
 </style>
+<style>
+/* 崩壊モードに入る／出るときの画面 */
+.cyov{position:fixed;inset:0;z-index:300;background:#010a0d;color:#7ff4ff;font:clamp(12px,1.6vw,15px)/1.95 "Share Tech Mono",ui-monospace,Consolas,Menlo,monospace;display:flex;flex-direction:column;justify-content:center;padding:0 max(8vw,20px);overflow:hidden;letter-spacing:.04em}
+.cyov::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.32) 0 1px,transparent 1px 3px);pointer-events:none}
+.cyov pre{position:relative;margin:0;white-space:pre-wrap;font:inherit;text-shadow:0 0 8px rgba(0,234,255,.6)}
+.cyov pre span{opacity:0;animation:cyovl .01s forwards;animation-delay:calc(var(--i) * .27s + .15s)}
+.cyov em{font-style:normal;color:#ff2e5b;text-shadow:0 0 8px rgba(255,46,91,.75)}
+@keyframes cyovl{to{opacity:1}}
+.cyovb{position:relative;margin-top:22px;width:min(420px,80vw);height:10px;border:1px solid #0b6c79}
+.cyovb i{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,#00eaff 0 6px,transparent 6px 8px);box-shadow:0 0 10px #00eaff;animation:cyovb 1.6s .3s steps(12) forwards}
+@keyframes cyovb{to{width:100%}}
+.cyovk{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#e9feff;stroke-width:2;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 6px #00eaff)}
+.cyov.k .cyovk{animation:cyovk .35s ease-out forwards}
+.cyov.k{animation:cyovs .4s steps(4)}
+.cyov.k pre,.cyov.k .cyovb{filter:hue-rotate(150deg);translate:6px 0}
+@keyframes cyovk{to{stroke-dashoffset:0}}
+@keyframes cyovs{25%{transform:translate(-8px,3px)}50%{transform:translate(7px,-4px)}75%{transform:translate(-3px,2px)}}
+.cyov.w{background:#e9feff}
+.cyov.w>*{opacity:0}
+.cyov.off::before{content:"";position:absolute;inset:0;background:#e9feff;opacity:0;z-index:2}
+.cyov.off.crt::before{animation:cyovc .6s cubic-bezier(.7,0,.3,1) forwards}
+.cyov.off.crt pre{opacity:0}
+@keyframes cyovc{0%{opacity:1;transform:none}45%{opacity:1;transform:scale(1,.004)}80%{opacity:1;transform:scale(.002,.004)}100%{opacity:0;transform:scale(0)}}
+</style>
 <div id="aubase" aria-hidden="true"></div>
 <main id="app"></main>
 
@@ -2720,6 +2749,7 @@ const ACHS = [
   ['thief', '盗らないで', '画像を持って帰ろうとした', '持って帰ろうとすると'],
   ['regular', '顔なじみ', '同じ子のページを10回見た', '同じ子に、何度も会いに行く'],
   ['retro', 'ドット絵の世界', '秘密のコマンドを入力した', '↑↑↓↓……'],
+  ['collapse', '崩壊観測者', '壊れかけた世界を観測した', '検索欄に、こわれる言葉を……'],
   ['word', 'ひみつの言葉', '秘密の言葉で検索した', '検索窓に、気持ちを打ち込む'],
   ['shadow', 'こっち側', '診断で、いないはずの子が出た', 'いちばん最後の答えだけを'],
   ['pair', 'ふたりだけの', '特別な組み合わせを比べた', 'あのふたりを、並べてみる'],
@@ -5373,6 +5403,33 @@ if (window.OC_SIMPLE) { const R = document.documentElement; ['retro', 'mirror', 
 { const _pp = promptsPage; promptsPage = () => { const h = _pp(); return window.OC_SIMPLE ? h : h.replace(/(<section[^>]*>)/, `$1<p class="simq">プロンプトだけ見たい方へ：<button data-simple>演出をすべて止める（シンプル表示）</button></p>`); }; }
 document.addEventListener('click', e => { if (e.target.closest('[data-simple]')) simpleSet(true); });
 
+/* ---- 崩壊モードへの出入り（検索欄に collapse／ほうかい／崩壊、またはPCでそのまま collapse と打つ） ---- */
+let cyBusy = false;
+function cyGo(on) {
+  if (cyBusy) return; if (window.OC_SIMPLE) { toast('シンプル表示のあいだは使えません'); return; }
+  const go = () => { try { if (on) { sessionStorage.setItem('oc-cy', '1'); sessionStorage.removeItem('oc-retro'); sessionStorage.removeItem('oc-cytabs'); } else sessionStorage.removeItem('oc-cy'); } catch (e) {} location.reload(); };
+  if (calm) { go(); return; }
+  cyBusy = true; const o = document.createElement('div'); o.className = 'cyov' + (on ? '' : ' off'); o.setAttribute('aria-hidden', 'true');
+  if (on) {
+    const L = ['COLLAPSE.SYS ............ LOADED', 'MOUNT /ARCHIVE .......... OK', 'CHECK WORLD LAYER ....... <em>FAILED</em>', 'REALITY INTEGRITY ....... <em>37%</em>', '<em>WARNING : THE WORLD IS BREAKING</em>', 'REBOOT → COLLAPSE MODE'];
+    o.innerHTML = `<pre>${L.map((l, i) => `<span style="--i:${i}">&gt; ${l}</span>`).join('\n')}</pre><div class="cyovb"><i></i></div><svg class="cyovk" viewBox="0 0 100 100" preserveAspectRatio="none"><path pathLength="1" d="M58 -2L55 22L62 30L52 46L57 58L46 70L50 102M62 30L80 34L102 28M52 46L30 50L-2 44M57 58L74 70L78 102"/></svg>`;
+    document.body.appendChild(o); document.documentElement.style.overflow = 'hidden';
+    sfx([[40, .07], [0, .06], [40, .07], [0, .1], [52, .06], [47, .06], [52, .06], [59, .3]]);
+    setTimeout(() => { o.classList.add('k'); sfx([[30, .25], [25, .4]], 'sawtooth'); }, 2050);
+    setTimeout(() => o.classList.add('w'), 2600);
+    setTimeout(go, 2850);
+  } else {
+    o.innerHTML = `<pre><span style="--i:0">&gt; SHUTTING DOWN COLLAPSE//OS ...</span>\n<span style="--i:1">&gt; RESTORING THE ORIGINAL ARCHIVE</span></pre>`;
+    document.body.appendChild(o); sfx([[64, .1], [57, .1], [52, .1], [45, .35]], 'triangle');
+    setTimeout(() => o.classList.add('crt'), 900);
+    setTimeout(go, 1550);
+  }
+}
+document.addEventListener('input', e => { if (!e.target.matches || !e.target.matches('#q,#pq')) return; const v = e.target.value.replace(/[\s　]/g, '').toLowerCase().normalize('NFKC');
+  if (/^(collapse|ほうかい|崩壊)$/.test(v)) { e.target.value = ''; e.target.dispatchEvent(new Event('input', {bubbles: true})); e.target.blur(); cyGo(!ROOT.classList.contains('cy')); } });
+{ let kb = ''; addEventListener('keydown', e => { if (e.ctrlKey || e.metaKey || e.altKey || !e.key || e.key.length !== 1 || /^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName || '')) return;
+  kb = (kb + e.key.toLowerCase()).slice(-8); if (kb === 'collapse') { kb = ''; cyGo(!ROOT.classList.contains('cy')); } }); }
+
 const pages = {radio: radioPage, shino: shinoPage, diary: diaryPage, countdown: countdownPage, gacha: gachaPage, omikuji: kujiPage, mail: mailPage, debug: debugPage, abyss: abyssPage, favs: favsPage, collection: collectionPage, shindan: shindanPage, home, news: newsPage, talks: talksPage, chars: charsPage, worlds: worldsPage, relations: relPage, gallery: galPage, prompts: promptsPage, about: aboutPage, birthdays: birthdaysPage, compare: comparePage, secret: secretPage};
 let isHome = true, routed = false;
 function route(keep) {
@@ -5593,6 +5650,8 @@ $('#app').addEventListener('submit', e => {
   const open = () => { if (o.classList.contains('open')) return; o.classList.add('open'); document.documentElement.style.overflow = ''; setTimeout(() => o.remove(), 1100); };
   o.addEventListener('click', open); setTimeout(open, 1900);
 })();
+/* 崩壊モード：collapse.js の中身を、このブロックの中で動かす（ページの関数を差し替えられるように） */
+if (ROOT.classList.contains('cy') && window.CY_INSTALL) { try { eval('(' + window.CY_INSTALL + ')()'); } catch (e) { console.error(e); ROOT.classList.add('cyok'); } }
 route();
 }
 </script>
