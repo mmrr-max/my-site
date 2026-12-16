@@ -2160,6 +2160,23 @@ html.lite .shcs .shsig,html.lite .sheyes{animation:none}html.lite .sheyes{displa
 .vis .bign{-webkit-text-stroke:1px color-mix(in srgb,var(--accent) 38%,transparent)!important;color:color-mix(in srgb,var(--cc) 22%,transparent)}
 html{font-variant-emoji:text}
 </style>
+<style>/* ===== スマホのレトロ：ボタンをコントローラーの中へ ===== */
+#rpad{grid-template-columns:1fr auto 1fr}
+#rpad .mid{display:flex;flex-direction:column;align-items:center}
+#rpad > #rhud{position:absolute;left:50%;top:10px;right:auto;bottom:auto;translate:-50% 0;z-index:1;gap:5px}
+#rpad > #rhud button{font-size:11px;padding:3px 7px;border-width:2px;background:#0c0a0e;color:#ddd;border-color:#6a6070}
+html.pad #rhero{z-index:90}
+body:has(.rmsg) #rhero,body:has(.rdlg) #rhero{display:none}
+/* シューティング中は、うしろの画面と演出を止める */
+html.stgon #app,html.stgon #embers,html.stgon #sky,html.stgon #season,html.stgon #cfx,html.stgon #bgfx,html.stgon #grain,html.stgon #scan,html.stgon #rcrt,html.stgon #rhero,html.stgon #rpad,html.stgon #aubg,html.stgon #eyes,html.stgon .hd,html.stgon .ft{display:none!important}
+html.stgon::after,html.stgon::before,html.stgon body::before,html.stgon body::after{display:none!important}
+html.stgon *:not(#stg):not(#stg *){animation-play-state:paused!important}
+/* ===== 軽量モード：くり返しの演出は1回だけ／すりガラスなし ===== */
+html.lite *:not(.rmsg *):not(.rdlg *):not(#stg *):not(.toast):not(.achp),html.lite *::before,html.lite *::after{animation-iteration-count:1!important}
+html.lite *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html.lite #embers,html.lite #sky,html.lite #season,html.lite #cfx{mix-blend-mode:normal!important}
+html.lite .cc,html.lite .card{transition-duration:.15s!important}
+</style>
 <main id="app"></main>
 <div class="lb" id="lb" role="dialog" aria-modal="true"></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -2779,7 +2796,7 @@ if (SSN) {
   if (!calm) {
     const cv = document.createElement('canvas'); cv.id = 'season'; cv.setAttribute('aria-hidden', 'true'); document.body.appendChild(cv);
     const g = cv.getContext('2d'), kind = SSN[0], mob = matchMedia('(max-width:600px)').matches || window.OC_LITE; let Wd = 0, Ht = 0, fr2 = 0;
-    const N = {xmas: mob ? 50 : 90, halloween: mob ? 9 : 14, sakura: mob ? 22 : 36, valentine: mob ? 18 : 30, newyear: mob ? 26 : 44}[kind];
+    const N = Math.ceil({xmas: mob ? 50 : 90, halloween: mob ? 9 : 14, sakura: mob ? 22 : 36, valentine: mob ? 18 : 30, newyear: mob ? 26 : 44}[kind] * (window.OC_LITE ? .45 : 1));
     const size = () => { const r = window.OC_LITE ? 1 : Math.min(devicePixelRatio || 1, 2); Wd = innerWidth; Ht = innerHeight; cv.width = Wd * r; cv.height = Ht * r; g.setTransform(r, 0, 0, r, 0, 0); };
     size(); addEventListener('resize', size);
     const mk = top => ({x: Math.random() * Wd, y: top ? -20 : Math.random() * Ht, s: .5 + Math.random(), r: Math.random() * 6.28, vr: (Math.random() - .5) * .04, ph: Math.random() * 6.28});
@@ -2787,8 +2804,8 @@ if (SSN) {
     const heart = (x, y, s) => { g.beginPath(); g.moveTo(x, y + s * .9); g.bezierCurveTo(x - s * 1.6, y - s * .2, x - s * .6, y - s * 1.2, x, y - s * .3); g.bezierCurveTo(x + s * .6, y - s * 1.2, x + s * 1.6, y - s * .2, x, y + s * .9); g.fill(); };
     const bat = (s, f) => { const w = Math.sin(f) * .5 + .5; g.beginPath(); g.moveTo(0, 0); g.quadraticCurveTo(-s * .8, -s * (.2 + w * .8), -s * 2, -s * w * .6); g.quadraticCurveTo(-s * 1.5, s * .1, -s * 1.3, s * .4); g.quadraticCurveTo(-s * .8, s * .1, -s * .5, s * .5); g.quadraticCurveTo(-s * .2, s * .2, 0, s * .5); g.quadraticCurveTo(s * .2, s * .2, s * .5, s * .5); g.quadraticCurveTo(s * .8, s * .1, s * 1.3, s * .4); g.quadraticCurveTo(s * 1.5, s * .1, s * 2, -s * w * .6); g.quadraticCurveTo(s * .8, -s * (.2 + w * .8), 0, 0); g.fill(); g.beginPath(); g.arc(0, -s * .1, s * .32, 0, 6.28); g.fill(); };
     const tick = () => {
-      if (window.OC_LITE && (fr2 ^= 1)) { requestAnimationFrame(tick); return; }
-      if (!document.hidden) {
+      if (window.OC_LITE && (++fr2 % 3)) { requestAnimationFrame(tick); return; }
+      if (!document.hidden && !window.OC_PAUSE) {
         g.clearRect(0, 0, Wd, Ht);
         for (const p of P) {
           p.ph += .02; p.r += p.vr;
@@ -3053,8 +3070,8 @@ if (!calm) {
     [[0, -s * .55], [-s * .55, s * .15], [s * .55, s * .15]].forEach(([x, y]) => { g.beginPath(); g.arc(x, y, s * .5, 0, 6.28); g.fill(); }); g.fillRect(-s * .15, 0, s * .3, s * 1.1);
   };
   const tick = () => {
-    if (window.OC_LITE && (fr3 ^= 1)) { requestAnimationFrame(tick); return; }
-    if (CFX.on && !document.hidden) {
+    if (window.OC_LITE && (++fr3 % 3)) { requestAnimationFrame(tick); return; }
+    if (CFX.on && !document.hidden && !window.OC_PAUSE) {
       g.clearRect(0, 0, Wd, Ht); const K = CFX.kind;
       for (const p of CFX.P) {
         p.ph += .02; p.r += p.vr;
@@ -3091,7 +3108,7 @@ function setCharFx(c) {
 }
 
 /* ---- 立ち絵が動く（パソコン：マウス／スマホ：傾き。傾きが使えないときはゆっくり揺れる） ---- */
-if (!calm) {
+if (!calm && !window.OC_LITE) {
   const R = document.documentElement.style; let tx = 0, ty = 0, cx = 0, cy = 0, tilt = false, last = 0;
   addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; tx = e.clientX / innerWidth * 2 - 1; ty = e.clientY / innerHeight * 2 - 1; last = Date.now(); }, {passive: true});
   const ori = e => { if (e.gamma == null) return; tilt = true; tx = Math.max(-1, Math.min(1, e.gamma / 25)); ty = Math.max(-1, Math.min(1, (e.beta - 45) / 25)); last = Date.now(); };
@@ -3104,7 +3121,7 @@ if (!calm) {
   let lx = 9, ly = 9, fr4 = 0;
   const loop = t => {
     requestAnimationFrame(loop);
-    if (document.hidden || (window.OC_LITE && (fr4 ^= 1))) return;
+    if (document.hidden || window.OC_PAUSE || (window.OC_LITE && (fr4 ^= 1))) return;
     if (!tilt && Date.now() - last > 2500) { if (window.OC_LITE) { tx = 0; ty = 0; } else { tx = Math.sin(t / 2600) * .45; ty = Math.cos(t / 3400) * .3; } }
     cx += (tx - cx) * .06; cy += (ty - cy) * .06;
     if (Math.abs(cx - lx) < .004 && Math.abs(cy - ly) < .004) return; lx = cx; ly = cy;
@@ -4733,14 +4750,19 @@ function stgOpen() {
   document.body.appendChild(o); document.documentElement.style.overflow = 'hidden';
   const cv = o.querySelector('canvas'), x = cv.getContext('2d'); x.imageSmoothingEnabled = false;
   const fit = () => { const s = Math.max(1, Math.min(innerWidth / W, innerHeight / H)); cv.style.width = W * s + 'px'; cv.style.height = H * s + 'px'; }; fit(); addEventListener('resize', fit);
-  const imgs = CHARS.map(c => { const im = new Image(); im.src = c.icon || c.image || ''; return {im, c}; });
+  const imgs = CHARS.map(c => { const k = {im: null, c}, im = new Image(); im.decoding = 'async';
+    im.onload = () => { try { const s = document.createElement('canvas'); s.width = s.height = 16; const g = s.getContext('2d'), w = im.naturalWidth, h = im.naturalHeight, m = Math.min(w, h); g.drawImage(im, (w - m) / 2, 0, m, m, 0, 0, 16, 16); k.im = s; } catch (e) {} };
+    im.src = c.icon || c.image || ''; return k; });
+  window.OC_PAUSE = true; document.documentElement.classList.add('stgon');
   let st = 'title', pl, bul, ens, ebs, fx, score, lives, lvl, t, inv, best = LS.get('oc-stg', 0), keys = {}, tx = null, raf;
   const reset = () => { pl = {x: W / 2, y: H - 30}; bul = []; ens = []; ebs = []; fx = []; score = 0; lives = 3; lvl = 1; t = 0; inv = 60; };
   const heart = (cx, cy, col) => { x.fillStyle = col; ['.##.##.', '#######', '#######', '.#####.', '..###..', '...#...'].forEach((r, j) => [...r].forEach((p, i) => { if (p === '#') x.fillRect(cx - 3 + i, cy - 3 + j, 1, 1); })); };
   const spawn = () => { const k = imgs[Math.random() * imgs.length | 0], hp = 1 + (Math.random() < lvl * .08 ? 2 : 0); ens.push({x: 14 + Math.random() * (W - 28), y: -14, vx: (Math.random() - .5) * .6, vy: .45 + lvl * .07 + Math.random() * .3, ph: Math.random() * 6, hp, k, sh: 90 + Math.random() * 120}); };
   const boom = (bx, by, col) => { for (let i = 0; i < 10; i++) fx.push({x: bx, y: by, vx: (Math.random() - .5) * 3, vy: (Math.random() - .5) * 3, l: 20 + Math.random() * 10, col}); };
   const txt = (s, y, sz, col) => { x.font = `${sz}px "DotGothic16", monospace`; x.fillStyle = col || '#fff'; x.textAlign = 'center'; x.fillText(s, W / 2, y); };
-  const step = () => {
+  let lastT = 0;
+  const step = now => {
+    if (now !== undefined) { if (now - lastT < 15) { raf = requestAnimationFrame(step); return; } lastT = now; }
     x.fillStyle = '#05030a'; x.fillRect(0, 0, W, H);
     for (let i = 0; i < 30; i++) { x.fillStyle = i % 3 ? '#3a2a4a' : '#8a7aa0'; x.fillRect((i * 53) % W, (i * 97 + (t || 0) * (1 + i % 3)) % H, 1, 1); }
     if (st === 'title') { txt('SHOOTING', 110, 20, '#ff8fbc'); txt('うちの子が せめてきた！', 140, 10); txt('ゆび（マウス）で うごかす', 180, 9, '#aaa'); txt('▶ タップで スタート', 220, 11, (Date.now() / 400 | 0) % 2 ? '#fff' : '#555'); txt('BEST ' + best, 300, 9, '#aaa'); raf = requestAnimationFrame(step); return; }
@@ -4757,8 +4779,8 @@ function stgOpen() {
     bul.forEach(b => ens.forEach(e => { if (!b.dead && e.hp > 0 && Math.abs(b.x - e.x) < 8 && Math.abs(b.y - e.y) < 8) { b.dead = 1; if (--e.hp <= 0) { score += 100; boom(e.x, e.y, '#ff8fbc'); sfx([[60, .03], [48, .06]], 'sawtooth'); if (score % 1000 === 0) lvl++; } } }));
     bul = bul.filter(b => !b.dead); ens = ens.filter(e => e.hp > 0 && e.y < H + 16);
     if (!inv && ([...ens, ...ebs].some(e => Math.abs(e.x - pl.x) < (e.k ? 8 : 3) && Math.abs(e.y - pl.y) < (e.k ? 8 : 3)))) { lives--; inv = 90; boom(pl.x, pl.y, '#fff'); sfx([[40, .1], [33, .25]], 'sawtooth'); ebs = []; if (lives <= 0) { st = 'over'; if (score > best) { best = score; LS.set('oc-stg', best); } if (score >= 3000) ach('stg'); } }
-    ens.forEach(e => { if (e.k.im.complete && e.k.im.naturalWidth) x.drawImage(e.k.im, e.x - 8, e.y - 8, 16, 16); else { x.fillStyle = e.k.c.color || '#f8b'; x.fillRect(e.x - 7, e.y - 7, 14, 14); } if (e.hp > 1) { x.strokeStyle = '#ffd34d'; x.strokeRect(e.x - 8.5, e.y - 8.5, 17, 17); } });
-    x.fillStyle = '#7fffd4'; bul.forEach(b => x.fillRect(b.x - .5, b.y - 3, 1, 4));
+    ens.forEach(e => { if (e.k.im) x.drawImage(e.k.im, e.x - 8, e.y - 8); else { x.fillStyle = e.k.c.color || '#f8b'; x.fillRect(e.x - 7, e.y - 7, 14, 14); } if (e.hp > 1) { x.strokeStyle = '#ffd34d'; x.strokeRect(e.x - 8.5, e.y - 8.5, 17, 17); } });
+    x.fillStyle = '#7fffd4'; bul.forEach(b => x.fillRect(b.x | 0, (b.y | 0) - 3, 1, 4));
     x.fillStyle = '#ff4d6d'; ebs.forEach(b => x.fillRect(b.x - 1, b.y - 1, 2, 2));
     fx.forEach(f => { f.x += f.vx; f.y += f.vy; f.l--; x.fillStyle = f.col; x.fillRect(f.x, f.y, 1, 1); }); fx = fx.filter(f => f.l > 0);
     if (!(inv && (t >> 2) % 2)) heart(pl.x, pl.y, '#ff8fbc');
@@ -4771,7 +4793,7 @@ function stgOpen() {
   cv.addEventListener('pointerup', e => { if (e.pointerType !== 'mouse') tx = null; });
   const kd = e => { if (e.key === 'Escape') close(); if (/^Arrow/.test(e.key)) { keys[e.key] = 1; tx = null; e.preventDefault(); } if ((e.key === ' ' || e.key === 'Enter') && st !== 'play') { reset(); st = 'play'; } }, ku = e => { keys[e.key] = 0; };
   addEventListener('keydown', kd); addEventListener('keyup', ku);
-  const close = () => { cancelAnimationFrame(raf); removeEventListener('keydown', kd); removeEventListener('keyup', ku); removeEventListener('resize', fit); o.remove(); document.documentElement.style.overflow = ''; };
+  const close = () => { cancelAnimationFrame(raf); window.OC_PAUSE = false; document.documentElement.classList.remove('stgon'); removeEventListener('keydown', kd); removeEventListener('keyup', ku); removeEventListener('resize', fit); o.remove(); document.documentElement.style.overflow = ''; };
   o.querySelector('.stx').addEventListener('click', close);
   reset(); step();
 }
@@ -4795,7 +4817,7 @@ function heroStart() {
   if (hero) return; const el = document.createElement('div'); el.id = 'rhero'; el.innerHTML = `<span class="f0">${heroSVG(0)}</span><span class="f1">${heroSVG(1)}</span>`; document.body.appendChild(el);
   hero = {el, x: innerWidth * .3, vx: 0, dir: 1, y: 0, vy: 0, auto: 0, key: 0, tm: 0};
   let fr = 0; const tick = () => { if (!hero) return; const h = hero;
-    if (document.hidden || (document.documentElement.classList.contains('lite') && (fr++ & 1))) { requestAnimationFrame(tick); return; }
+    if (document.hidden || window.OC_PAUSE || (document.documentElement.classList.contains('lite') && (fr++ & 1))) { requestAnimationFrame(tick); return; }
     if (h.key) { h.vx = h.key * 2.4; h.auto = 120; } else if (h.auto > 0) { h.auto--; h.vx *= .8; } else { if (Math.random() < .01) h.vx = (Math.random() < .5 ? -1 : 1) * (Math.random() < .5 ? 0 : 1); }
     h.x += h.vx; if (h.x < 0) { h.x = 0; h.vx = Math.abs(h.vx); } if (h.x > innerWidth - 34) { h.x = innerWidth - 34; h.vx = -Math.abs(h.vx); }
     if (h.vx) h.dir = h.vx > 0 ? 1 : -1; h.vy += .6; h.y = Math.min(0, h.y + h.vy); if (h.y === 0) h.vy = 0;
@@ -4833,6 +4855,7 @@ function padStart() {
   p.innerHTML = `<div class="dp"><button data-pd="up" aria-label="うえ">▲</button><button data-pd="left" aria-label="ひだり">◀</button><button data-pd="right" aria-label="みぎ">▶</button><button data-pd="down" aria-label="した">▼</button></div>
     <div class="ss"><button data-pd="select">SELECT</button><button data-pd="start">START</button></div><div class="ab"><button data-pd="b">B</button><button data-pd="a">A</button></div><button class="rph" data-pd="hide" aria-label="コントローラーをしまう">▾</button>`;
   document.body.appendChild(p); document.documentElement.classList.add('pad');
+  const hud = document.getElementById('rhud'); if (hud) p.querySelector('.ss').before(hud);
   let hold = null;
   p.addEventListener('pointerdown', e => { const b = e.target.closest('[data-pd]'); if (!b) return; e.preventDefault(); const k = b.dataset.pd; b.classList.add('on');
     if (k === 'left' || k === 'right') { if (hero) hero.key = k === 'left' ? -1 : 1; }
@@ -4845,7 +4868,7 @@ function padStart() {
   const up = e => { p.querySelectorAll('.on').forEach(x => x.classList.remove('on')); clearInterval(hold); if (hero) hero.key = 0; };
   p.addEventListener('pointerup', up); p.addEventListener('pointercancel', up); p.addEventListener('pointerleave', up);
 }
-const padStop = () => { const p = document.getElementById('rpad'); if (p) p.remove(); document.documentElement.classList.remove('pad'); };
+const padStop = () => { const p = document.getElementById('rpad'); const hud = document.getElementById('rhud'); if (p && hud && p.contains(hud)) document.body.appendChild(hud); if (p) p.remove(); document.documentElement.classList.remove('pad'); };
 
 /* ---- 画面右上のボタン ---- */
 function hudStart() {
@@ -4857,7 +4880,7 @@ function hudStart() {
 /* レトロモードの切り替えに合わせて、まとめて出し入れ */
 function retroSync() {
   const on = RT();
-  if (on) { hudStart(); heroStart(); if (PAD()) padStart(); setPal(palNow()); if (!document.getElementById('rcrt')) { const c = document.createElement('div'); c.id = 'rcrt'; c.setAttribute('aria-hidden', 'true'); document.body.appendChild(c); } placeChest((location.hash.slice(1) || 'home')); }
+  if (on) { hudStart(); heroStart(); if (PAD()) padStart(); else padStop(); setPal(palNow()); if (!document.getElementById('rcrt')) { const c = document.createElement('div'); c.id = 'rcrt'; c.setAttribute('aria-hidden', 'true'); document.body.appendChild(c); } placeChest((location.hash.slice(1) || 'home')); }
   else { ['rhud', 'rcrt'].forEach(id => { const e = document.getElementById(id); if (e) e.remove(); }); heroStop(); padStop(); PALS.forEach(x => x && document.documentElement.classList.remove('pal-' + x)); rcur.classList.remove('on'); document.querySelectorAll('.rchest,.rmsg').forEach(x => x.remove()); }
 }
 new MutationObserver(() => { const on = RT(); if (on !== retroSync.last) { retroSync.last = on; retroSync(); } }).observe(document.documentElement, {attributes: true, attributeFilter: ['class']});
@@ -5352,20 +5375,20 @@ route();
     /* 漂う光の粒（火の粉のようにゆらゆら上る） */
     const cv = document.createElement('canvas'); cv.id = 'embers'; cv.setAttribute('aria-hidden', 'true'); document.body.appendChild(cv);
     const cx = cv.getContext('2d'); let W = 0, H = 0, dpr = 1, col = '255,143,188';
-    const mobile = matchMedia('(max-width:600px)').matches, LITE = window.OC_LITE, N = LITE ? 12 : mobile ? 26 : 54; let fr = 0;
+    const mobile = matchMedia('(max-width:600px)').matches, LITE = window.OC_LITE, N = LITE ? 7 : mobile ? 26 : 54; let fr = 0;
     const size = () => { dpr = LITE ? 1 : Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0); };
     const readCol = () => { const v = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim(); const m = v.match(/^#([0-9a-f]{6})$/i); if (m) { const n = parseInt(m[1], 16); const r = n >> 16, g = n >> 8 & 255, b = n & 255; col = (r + g + b < 200) ? '200,200,210' : `${r},${g},${b}`; } };
     const mk = (y) => ({x: Math.random() * W, y: y ?? H + 10, r: .6 + Math.random() * 1.9, v: .18 + Math.random() * .45, a: Math.random() * 6.28, s: .004 + Math.random() * .01, w: 8 + Math.random() * 22, f: Math.random() * 6.28});
     size(); readCol(); const P = Array.from({length: N}, () => mk(Math.random() * H));
     addEventListener('resize', size); addEventListener('hashchange', () => setTimeout(readCol, 60)); addEventListener('oc-theme', () => setTimeout(readCol, 30));
     const tick = () => {
-      if (LITE && (fr ^= 1)) { requestAnimationFrame(tick); return; }
-      if (!document.hidden) {
-        cx.clearRect(0, 0, W, H); cx.globalCompositeOperation = 'lighter';
+      if (LITE && (++fr % 3)) { requestAnimationFrame(tick); return; }
+      if (!document.hidden && !window.OC_PAUSE) {
+        cx.clearRect(0, 0, W, H); cx.globalCompositeOperation = LITE ? 'source-over' : 'lighter';
         for (const p of P) {
           p.y -= p.v; p.a += p.s; p.f += .05; const x = p.x + Math.sin(p.a) * p.w;
           const al = (.35 + .35 * Math.sin(p.f)) * Math.min(1, p.y / (H * .25));
-          cx.fillStyle = `rgba(${col},${(al * .18).toFixed(3)})`; cx.beginPath(); cx.arc(x, p.y, p.r * 4, 0, 6.283); cx.fill();
+          if (!LITE) { cx.fillStyle = `rgba(${col},${(al * .18).toFixed(3)})`; cx.beginPath(); cx.arc(x, p.y, p.r * 4, 0, 6.283); cx.fill(); }
           cx.fillStyle = `rgba(${col},${al.toFixed(3)})`; cx.beginPath(); cx.arc(x, p.y, p.r, 0, 6.283); cx.fill();
           if (p.y < -20) Object.assign(p, mk());
         }
