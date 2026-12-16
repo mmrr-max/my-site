@@ -18,6 +18,8 @@ const SITE = {
   ],
   // キャラごとのネガティブプロンプトが空のときに使う、共通のネガティブプロンプト
   negative: "lowres, worst quality, low quality, bad anatomy, bad hands, extra fingers, missing fingers, blurry, jpeg artifacts, watermark, signature, text",
+  // マシュマロのURL（例："https://marshmallow-qa.com/xxxx"）。入れると、キャラページとABOUTに送るボタンが出る。空ならボタンは出ない
+  marshmallow: "https://marshmallow-qa.com/bizjf3aujt2d2nf",
   // ABOUTページに並べるリンク。{ label: "表示名", url: "https://...", note: "ひとこと（省略可）" } を増やしていく
   links: [
     // { label: "X（旧Twitter）", url: "https://x.com/mrmr_mm00", note: "更新のお知らせ" },

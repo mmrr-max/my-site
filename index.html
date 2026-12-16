@@ -2177,7 +2177,46 @@ html.lite *{backdrop-filter:none!important;-webkit-backdrop-filter:none!importan
 html.lite #embers,html.lite #sky,html.lite #season,html.lite #cfx{mix-blend-mode:normal!important}
 html.lite .cc,html.lite .card{transition-duration:.15s!important}
 </style>
+<style>/* ===== 月齢 ===== */
+#ftmoon{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:8px;color:var(--sub);font-size:11px;letter-spacing:.1em}
+#ftmoon svg{width:16px;height:16px}
+#ftmoon .mb{fill:color-mix(in srgb,var(--ink) 12%,transparent);stroke:color-mix(in srgb,var(--ink) 30%,transparent);stroke-width:.6}
+#ftmoon .ml{fill:#f3ecd6}
+html.fullmoon #ftmoon{color:var(--accent)}
+#moonl{position:fixed;right:-18vmax;top:-18vmax;width:52vmax;height:52vmax;border-radius:50%;pointer-events:none;z-index:1;background:radial-gradient(circle,rgba(240,236,214,.16),rgba(200,210,255,.07) 40%,transparent 70%);animation:moonl 9s ease-in-out infinite alternate}
+html.abyssui #moonl{background:radial-gradient(circle,rgba(255,120,140,.16),rgba(208,36,74,.08) 40%,transparent 70%)}
+@keyframes moonl{to{opacity:.6;transform:scale(1.06)}}
+html.newmoon:not(.ura):not(.retro) .vis .fg.fg,html.newmoon:not(.ura):not(.retro) .kvf .fg.fg,html.newmoon:not(.ura):not(.retro) .cc .fg.fg{filter:brightness(0) drop-shadow(0 0 1px color-mix(in srgb,var(--accent) 70%,transparent))!important;transition:filter 1.2s}
+html.newmoon:not(.ura):not(.retro) .vis.mlit .fg.fg,html.newmoon:not(.ura):not(.retro) .kvf.mlit .fg.fg{filter:brightness(.55) saturate(.4)!important}
+.moonv{position:fixed;left:50%;top:42%;translate:-50% -50%;z-index:140;text-align:center;pointer-events:none;color:#ffd0da;text-shadow:0 0 18px rgba(255,60,90,.8);animation:moonv 6.5s ease both}
+.moonv p{font-size:20px;letter-spacing:.2em;margin:0}.moonv small{display:block;margin-top:10px;letter-spacing:.3em;opacity:.7}
+@keyframes moonv{0%{opacity:0;filter:blur(6px)}15%,75%{opacity:1;filter:none}100%{opacity:0;filter:blur(4px)}}
+/* ===== 印刷 ===== */
+#printmsg{display:none}
+@media print{
+  @page{margin:0}
+  html,body{background:#fff!important}
+  body>*:not(#printmsg){display:none!important}
+  html::before,html::after,body::before,body::after{display:none!important}
+  #printmsg{display:flex!important;flex-direction:column;justify-content:center;align-items:center;height:100vh;color:#8a0f22!important;font:16px/2 serif;letter-spacing:.3em;text-align:center}
+  #printmsg p{margin:0;opacity:.8}#printmsg small{margin-top:14px;letter-spacing:.5em;font-size:11px;opacity:.6}
+}
+/* ===== ホーム画面から ===== */
+.appg{position:fixed;inset:0;z-index:150;display:grid;place-items:center;background:rgba(10,6,10,.72);opacity:0;transition:opacity .6s;cursor:pointer}
+.appg.on{opacity:1}
+.appg>div{text-align:center;padding:28px 30px;max-width:86vw;border:1px solid color-mix(in srgb,var(--accent) 60%,transparent);background:var(--card);color:var(--ink);box-shadow:0 0 40px color-mix(in srgb,var(--accent) 30%,transparent);translate:0 10px;transition:translate .6s}
+.appg.on>div{translate:0 0}
+.appg small{display:block;font:11px var(--en),serif;letter-spacing:.3em;color:var(--accent);margin-bottom:12px}
+.appg b{display:block;font-size:17px;line-height:1.8;letter-spacing:.08em}
+.appg em{display:block;font-style:normal;margin-top:12px;letter-spacing:.3em;font-size:12px;color:#ff4d6d}
+.appg.ab>div{background:#0b0306;color:#f3d6dc;border-color:#d0244a}
+html.app .ft::after{content:"── HOME APP ──";display:block;margin-top:6px;font-size:10px;letter-spacing:.3em;color:var(--sub)}
+/* ===== マシュマロ ===== */
+.mashb i{background:radial-gradient(circle at 40% 40%,#fff,#ffd6e6 60%,#f7a8c4)!important;border-radius:50%}
+.acts2 [data-mash]{white-space:nowrap}
+</style>
 <main id="app"></main>
+
 <div class="lb" id="lb" role="dialog" aria-modal="true"></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <footer class="ft"><b id="ftE"></b><nav id="fnav"></nav><small id="ftC"></small></footer>
@@ -2343,7 +2382,7 @@ function charPage(c) {
   <div class="csm"><div class="vis" data-vc="${esc(c.id)}">${bdRibbon(c)}<span class="bign">${esc(EN(c))}</span><span class="wm">© ${esc(SITE.author || SITE.en || '')}</span>${fig(c.variants && c.variants[vi(c)] ? {...c, image: c.variants[vi(c)].image} : c)}${(c.variants || []).length > 1 ? `<div class="vsw" role="group" aria-label="差分">${c.variants.map((v, i) => `<button data-var="${i}" aria-pressed="${i === vi(c)}">${esc(v.label)}</button>`).join('')}</div>` : ''}${same.length > 1 ? `<a class="arw l" href="#c-${esc(prev.id)}" aria-label="前のキャラ">←</a><a class="arw r" href="#c-${esc(next.id)}" aria-label="次のキャラ">→</a>` : ''}</div>
   <div class="info"><a class="wn" href="#chars">← 一覧</a>　<a class="wn" href="#w-${esc(w.id)}">${esc(w.name)}</a><h1>${esc(c.name)}</h1><div class="ro">${esc(EN(c))}</div>${c.kana && c.kana !== c.name ? `<div class="kn">${esc(c.kana)}</div>` : ''}
     ${c.role ? `<span class="role">${esc(c.role)}</span>` : ''}<div>${(c.tags || []).map(t => `<span class="tg">${esc(t)}</span>`).join('')}</div>
-    <div class="acts2">${favBtn(c)}<button data-share="${esc(c.id)}">リンクを共有</button><button data-card="${esc(c.id)}">カードを保存</button><a href="#compare" data-cmp="${esc(c.id)}">この子と比べる</a></div>
+    <div class="acts2">${favBtn(c)}<button data-share="${esc(c.id)}">リンクを共有</button><button data-card="${esc(c.id)}">カードを保存</button><a href="#compare" data-cmp="${esc(c.id)}">この子と比べる</a>${MASH() ? `<button data-mash="${esc(c.id)}">この子にひとこと</button>` : ''}</div>
     ${c.catch ? `<p class="catch">${esc(c.catch)}</p>` : ''}${c.id === 'meme' ? `<p class="whisper">${esc(memeLine())}</p>` : ''}
     ${(c.profile || []).length ? `<h2 class="h2">PROFILE</h2><dl class="prof">${c.profile.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>` : ''}
     <h2 class="h2">COLOR</h2>${swatches(c)}
@@ -2561,7 +2600,7 @@ const promptsPage = () => { const cats = [...new Set(PL().map(p => p.cat).filter
   <label class="srch" style="display:block;max-width:420px;margin-bottom:22px"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><input id="pq" type="search" placeholder="タイトル・タグで検索" aria-label="配布プロンプトを検索" value="${esc(pq)}" autocomplete="off"></label>
   <div class="dl" id="dl">${dpList()}</div></section>`; };
 /* ABOUT（リンクだけ） */
-const aboutPage = () => { const L = (SITE.links || []).filter(l => l && l.url);
+let aboutPage = () => { const L = (SITE.links || []).filter(l => l && l.url);
   return `<section class="sec" style="padding-top:140px">${sh('ABOUT', 'リンク')}<div class="links">${L.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener"><i></i><span><b>${esc(l.label || l.url)}</b><small>${esc(l.note || l.url)}</small></span><em>→</em></a>`).join('') || '<p class="empty">リンクはまだありません。data.js の SITE.links に追加できます。</p>'}</div>${(SITE.notice || []).filter(Boolean).length ? `<div class="notice"><b>NOTICE</b>${SITE.notice.filter(Boolean).map(t => `<p>${esc(t)}</p>`).join('')}</div>` : ''}</section>`; };
 /* 404 */
 const notFound = () => `<section class="nf"><div><b data-egg title="">404</b><h1 style="font-size:24px;margin:0">ページが見つかりません</h1><p>アドレスが変わったか、まだ公開していないページかもしれません。</p><a class="more" href="#home">HOME</a><div class="egg" hidden><i></i><p>……見つけたね。</p><p class="hint">${esc((typeof SECRET !== 'undefined' && SECRET.hint) || '')}</p><a href="#secret">扉をひらく →</a></div></div></section>`;
@@ -2684,6 +2723,11 @@ const ACHS = [
   ['voicemail', '留守番電話', '不在着信を全部聞いた', 'しばらく来ないでいると'],
   ['doppel', 'ドッペルゲンガー', 'にせものを見つけた', 'キャラ一覧を、よく見て'],
   ['stay', 'まだいて', 'しばらくいたあと、よそ見をした', '……'],
+  ['fullmoon', '満月の夜', '満月の夜に訪れた', '月が、まるい夜に'],
+  ['newmoon', '影の夜', '新月の夜に訪れた', '月のない夜に'],
+  ['print', '持ち出し', 'ページを紙にしようとした', '画面の外へ'],
+  ['copy', '写しとり', '文章をうつしとった', '……どこに持っていくの？'],
+  ['homeapp', 'ポケットの中', 'ホーム画面から開いた', 'ホーム画面に置いておくと'],
   ['visit30', 'もう帰れない', '30回訪れた', '……'],
   ['complete', 'すべてを見た者', 'ほかの実績をすべて解除した', '……'],
 ];
@@ -3245,6 +3289,7 @@ function debugPage() {
   ${G('TRANSITION ／ ページ切り替え', ['glitch', 'ribbon', 'curtain', 'fade'].map(k => B('tr-' + k, k, 'この演出でトップへ')))}
   ${G('BGM ／ 曲（押すとその曲を流します）', Object.entries(TRACKS).map(([k, t]) => B('trk-' + k, t.name, k)).concat(B('trk-auto', '自動に戻す', '場所に合わせて切り替え')))}
   ${G('OTHER ／ その他', [B('bgm', 'BGM 切り替え', '左下の♪と同じ'), B('voice', 'ひとこと', 'トップのVOICEへ'), B('reset', '記録を全部リセット', '実績・お気に入り・回数など')])}
+  <h3 class="h2">EXTRA ／ 月・印刷・コピー・ホーム画面・振動</h3><div class="dbg"><button class="dbb" data-dbx="moon-full"><b>満月の夜</b><span>このタブのあいだだけ</span></button><button class="dbb" data-dbx="moon-new"><b>新月の夜</b><span>立ち絵が影になる</span></button><button class="dbb" data-dbx="moon-off"><b>月をもどす</b><span>本当の月齢にする</span></button><button class="dbb" data-dbx="print"><b>印刷してみる</b><span>プレビューの下に一文</span></button><button class="dbb" data-dbx="copy"><b>コピーの一文</b><span>説明だけ</span></button><button class="dbb" data-dbx="app"><b>ホーム画面のあいさつ</b><span>ホーム画面から開いたときの表示</span></button><button class="dbb" data-dbx="vib"><b>振動テスト</b><span>Androidのみ</span></button></div>
   <h3 class="h2">CHARACTER FX ／ キャラごとの演出</h3><div class="dbcs">${cs}</div></section>`;
 }
 $('#app').addEventListener('click', e => {
@@ -5146,6 +5191,98 @@ function shinoEnter() {
   document.body.appendChild(o); try { jsWhisper(1.2); } catch (e) {} setTimeout(() => o.remove(), 2100);
 }
 { const _sp = specialFx; specialFx = (h, w, app) => h === 'shino' && deepStage() ? (shinoEnter(), true) : _sp(h, w, app); }
+
+/* ===================== 月齢・印刷・コピー・ホーム画面・振動・マシュマロ ===================== */
+/* ---- 1. 月齢 ---- */
+const moonAge = (d = new Date()) => { const S = 29.530588853, r = ((d - Date.UTC(2000, 0, 6, 18, 14)) / 864e5) % S; return r < 0 ? r + S : r; };
+const moonNight = () => { const h = new Date().getHours(); return h >= 18 || h < 5; };
+let MOONF = ''; try { MOONF = sessionStorage.getItem('oc-moonf') || ''; } catch (e) {}
+const moonKind = () => { if (MOONF) return MOONF === 'off' ? '' : MOONF; if (!moonNight()) return ''; const a = moonAge(); return a >= 13.8 && a <= 15.8 ? 'full' : (a < 1.2 || a > 28.4) ? 'new' : ''; };
+function moonSVG(age) {
+  const p = age / 29.530588853, k = Math.cos(p * 2 * Math.PI), wax = p < .5, rx = Math.abs(k) * 10;
+  const lit = `M12 2 A10 10 0 0 ${wax ? 1 : 0} 12 22 A${rx.toFixed(2)} 10 0 0 ${(k > 0) === wax ? 0 : 1} 12 2Z`;
+  return `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" class="mb"/><path d="${lit}" class="ml"/></svg>`;
+}
+function moonApply() {
+  const R = document.documentElement, k = moonKind();
+  R.classList.toggle('fullmoon', k === 'full'); R.classList.toggle('newmoon', k === 'new');
+  let g = document.getElementById('moonl'); if (k === 'full' && !g) { g = document.createElement('div'); g.id = 'moonl'; g.setAttribute('aria-hidden', 'true'); document.body.appendChild(g); } else if (k !== 'full' && g) g.remove();
+  let f = document.getElementById('ftmoon'); const ft = document.querySelector('.ft');
+  if (ft && !f) { f = document.createElement('span'); f.id = 'ftmoon'; ft.appendChild(f); }
+  if (f) { const a = moonAge(); f.innerHTML = `${moonSVG(a)}<small>月齢 ${a.toFixed(1)}${k === 'full' ? '　満月の夜' : k === 'new' ? '　新月の夜' : ''}</small>`; }
+  if (!k) return; const key = 'oc-moon-' + todayKey() + k; if (LS.get(key, 0) && !MOONF) return; LS.set(key, 1);
+  setTimeout(() => {
+    if (k === 'full') { ach('fullmoon'); if (AS.got.abyss && !H0()) moonVoice(fillT(NM() ? '……月が、きれいだね。{name}' : '……月が、きれいだね。')); else toast('今夜は、満月です'); }
+    else { ach('newmoon'); toast(H0() ? '今夜は、新月です' : '今夜は新月。……みんな、影になってる'); }
+  }, 4500);
+}
+function moonVoice(t) { const v = document.createElement('div'); v.className = 'moonv'; v.innerHTML = `<p>${esc(t)}</p><small>── しの</small>`; document.body.appendChild(v); setTimeout(() => v.remove(), 6500); }
+/* 新月：影になった立ち絵は、さわると少しだけ見える */
+document.addEventListener('click', e => { if (!document.documentElement.classList.contains('newmoon')) return; const v = e.target.closest('.vis,.kvf'); if (!v) return; v.classList.add('mlit'); clearTimeout(v._ml); v._ml = setTimeout(() => v.classList.remove('mlit'), 2600); });
+setTimeout(moonApply, 300); setInterval(moonApply, 10 * 60000);
+/* 満月の夜は、しののささやきが増える */
+{ const _aw = auWhisper; auWhisper = on => { _aw(on); if (on && document.documentElement.classList.contains('fullmoon')) { clearTimeout(auWT); const W = ['……月が、まるい', '今夜は、ちかくにいる', '……{name}', 'まだ、起きてるの？']; const go = () => { if (!AUon()) return; if (!document.hidden) { const s = document.createElement('span'); s.className = 'auw'; s.textContent = fillT(W[Math.random() * W.length | 0]); s.style.cssText = `left:${8 + Math.random() * 70}%;top:${15 + Math.random() * 65}%`; document.body.appendChild(s); setTimeout(() => s.remove(), 7000); } auWT = setTimeout(go, 7000 + Math.random() * 8000); }; auWT = setTimeout(go, 4000); } }; }
+
+/* ---- 2. 印刷すると…… ---- */
+{ const pm = document.createElement('div'); pm.id = 'printmsg'; pm.setAttribute('aria-hidden', 'true'); document.body.appendChild(pm);
+  const fillP = () => { const nm = NM(); pm.innerHTML = AS.got.abyss
+      ? `<p>……紙にしても、わたしはここにいるよ。${nm ? esc(nm) + '。' : ''}</p><small>── しの</small>`
+      : `<p>……持っていっても、だめだよ。${nm ? esc(nm) + '。' : ''}</p><small>── ？？？</small>`; };
+  fillP(); addEventListener('beforeprint', () => { fillP(); ach('print'); });
+  try { matchMedia('print').addEventListener('change', e => { if (e.matches) { fillP(); ach('print'); } }); } catch (e) {} }
+
+/* ---- 3. コピーすると…… ---- */
+document.addEventListener('copy', e => {
+  if (H0() || calm) return; const t = e.target && e.target.nodeType === 1 ? e.target : e.target && e.target.parentElement;
+  if (t && t.closest && t.closest('input,textarea,.ptx,.pt,.pmw,code,pre,.dpk,.dprm,[contenteditable]')) return;
+  if (/^#(prompts|debug)/.test(location.hash)) return;
+  const sel = String(getSelection() || ''); if (sel.trim().length < 6) return;
+  const n = LS.get('oc-copyn', 0) + 1; LS.set('oc-copyn', n);
+  if (!(n === 3 || Math.random() < (AUon() ? .5 : .18))) return;
+  const L = AUon() ? ['……みてたよ。', '……それ、どこに持っていくの？', '……{name}、みてたよ。', '── しの'] : ['……みてたよ。', '……それ、どこに持っていくの？', '……ちゃんと、返してね。'];
+  e.clipboardData.setData('text/plain', sel + '\n\n' + fillT(L[Math.random() * L.length | 0])); e.preventDefault(); ach('copy');
+});
+
+/* ---- 4. ホーム画面から開いたとき ---- */
+const isApp = () => { try { return matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; } catch (e) { return false; } };
+function appGreet(force) {
+  document.documentElement.classList.add('app'); if (!force) { try { if (sessionStorage.getItem('oc-appg')) return; sessionStorage.setItem('oc-appg', '1'); } catch (e) {} }
+  const n = LS.get('oc-appn', 0) + 1; LS.set('oc-appn', n); const nm = NM();
+  const L = AS.got.abyss && !H0() ? ['……ここに、置いてくれたんだ。', 'ずっと、いっしょだね。', 'ポケットの中は、あったかいね。']
+    : ['ホーム画面から、おかえりなさい。', 'ここは、あなたのポケットの中のアーカイブ。', 'いつでも、ここで待っています。'];
+  const show = () => { if (document.querySelector('#op, #memeop, #bdop, #endop')) { setTimeout(show, 1200); return; }
+    const o = document.createElement('div'); o.className = 'appg' + (AS.got.abyss && !H0() ? ' ab' : ''); o.innerHTML = `<div><small>HOME APP ── ${n}回目</small><b>${esc(nm ? nm + '、' : '')}${esc(L[(n - 1) % L.length])}</b>${AS.got.abyss && !H0() ? '<em>── しの</em>' : ''}</div>`;
+    document.body.appendChild(o); requestAnimationFrame(() => o.classList.add('on')); o.addEventListener('click', () => o.remove()); setTimeout(() => { o.classList.remove('on'); setTimeout(() => o.remove(), 600); }, 4200); ach('homeapp'); };
+  setTimeout(show, 1600);
+}
+if (isApp()) appGreet();
+
+/* ---- 6. ふるえる（Androidのみ。iPhoneは対応していません） ---- */
+const VIB = p => { try { if (!H0() && horrorMode() === 'on' && navigator.vibrate) navigator.vibrate(p); } catch (e) {} };
+{ const W = (n, p) => { const f = window[n]; if (typeof f !== 'function') return; window[n] = function () { VIB(p); return f.apply(this, arguments); }; };
+  try { const o1 = jsThud; jsThud = function () { VIB([60, 40, 120]); return o1.apply(this, arguments); }; } catch (e) {}
+  try { const o2 = jsScream; jsScream = function () { VIB([200, 60, 300]); return o2.apply(this, arguments); }; } catch (e) {}
+  try { const o3 = jsBang; jsBang = function () { VIB(180); return o3.apply(this, arguments); }; } catch (e) {}
+  try { const o4 = jsStab; jsStab = function () { VIB([30, 30, 30, 30, 160]); return o4.apply(this, arguments); }; } catch (e) {}
+  try { const o5 = jsShatter; jsShatter = function () { VIB([90, 30, 40, 30, 40]); return o5.apply(this, arguments); }; } catch (e) {}
+  try { const o6 = jsScreech; jsScreech = function () { VIB([400]); return o6.apply(this, arguments); }; } catch (e) {}
+  try { const o7 = jsShake; jsShake = function () { VIB([40, 30, 40, 30, 40]); return o7.apply(this, arguments); }; } catch (e) {} }
+
+/* ---- 10. マシュマロ ---- */
+function MASH() { const u = String(SITE.marshmallow || '').trim(); return /^https:\/\//.test(u) ? u : ''; }
+document.addEventListener('click', e => { const b = e.target.closest('[data-mash]'); if (!b) return; const u = MASH(); if (!u) return; const c = C(b.dataset.mash);
+  if (c) { const t = `【${c.name}へ】`; try { navigator.clipboard.writeText(t).then(() => toast(`「${t}」をコピーしました。本文の最初に貼りつけてね`)).catch(() => {}); } catch (x) {} }
+  window.open(u, '_blank', 'noopener'); });
+{ const _ab = aboutPage; aboutPage = () => { const h = _ab(), u = MASH(); if (!u) return h;
+  const box = `<a class="mashb" href="${esc(u)}" target="_blank" rel="noopener"><i></i><span><b>マシュマロ</b><small>匿名で、感想やメッセージを送れます</small></span><em>→</em></a>`;
+  return h.replace('<div class="links">', `<div class="links">${box}`); }; }
+/* デバッグ */
+document.addEventListener('click', e => { const b = e.target.closest('[data-dbx]'); if (!b) return; const k = b.dataset.dbx;
+  if (k.startsWith('moon-')) { MOONF = k.slice(5); try { sessionStorage.setItem('oc-moonf', MOONF); } catch (x) {} Object.keys(localStorage).filter(x => x.startsWith('oc-moon-')).forEach(x => localStorage.removeItem(x)); moonApply(); toast({full: '満月の夜にしました', new: '新月の夜にしました', off: '月を元にもどしました'}[MOONF]); }
+  else if (k === 'print') window.print();
+  else if (k === 'app') appGreet(true);
+  else if (k === 'vib') { if (!navigator.vibrate) toast('この端末は振動に対応していません（iPhoneなど）'); else if (H0() || horrorMode() !== 'on') toast('こわい演出がオフなので、振動しません'); else { VIB([60, 40, 120]); toast('ぶるっ'); } }
+  else if (k === 'copy') toast('文章を選んでコピーすると、ときどき一文が足されます（3回目は必ず）'); });
 
 const pages = {radio: radioPage, shino: shinoPage, diary: diaryPage, countdown: countdownPage, gacha: gachaPage, omikuji: kujiPage, mail: mailPage, debug: debugPage, abyss: abyssPage, favs: favsPage, collection: collectionPage, shindan: shindanPage, home, news: newsPage, talks: talksPage, chars: charsPage, worlds: worldsPage, relations: relPage, gallery: galPage, prompts: promptsPage, about: aboutPage, birthdays: birthdaysPage, compare: comparePage, secret: secretPage};
 let isHome = true, routed = false;
