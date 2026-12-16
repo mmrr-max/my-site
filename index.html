@@ -5205,7 +5205,7 @@ auApply();
 shinoPage = () => {
   const D = DP(), S = D.shino, st = deepStage(); if (!st) return notFound();
   const lock = (v, s) => st >= (s || 1) ? esc(fillT(v)) : '<span class="shlk" data-scr>？？？</span>';
-  const cols = S.colors || [['#1a1418', '髪'], ['#f3f0f2', 'リボン'], [S.color, 'しの']];
+  const cols = S.colors || [['#1a1418', '黒'], ['#f3f0f2', '白']];
   const fg = S.image ? `<img class="fg" src="${esc(S.image)}" alt="${esc(S.name)}">` : '<span class="dpsf big"></span>';
   return `<section class="cs shcs" style="--cc:${esc(S.color)}"><div class="csbg"></div><div class="dots"></div>${SIGIL.replace('class="ausig"', 'class="ausig shsig"')}
   <div class="tabs"><a class="tab on" href="#shino">B∞</a><a class="tab" href="#abyss">最深部</a></div>
