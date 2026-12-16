@@ -454,7 +454,7 @@ body{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w
 :root{color-scheme:dark;--bg:#120c11;--ink:#f7e9f0;--sub:#bf9fb0;--card:#1d131b;--line:#3d2734;--accent:#ff8fbc;--acc2:#c4456f;--acc3:#d8cfd8;--font:"Shippori Mincho";--en:"Cinzel Decorative"}
 body{font-weight:500;letter-spacing:.02em}
 .logo b{font-family:"UnifrakturMaguntia",serif;font-weight:400;font-size:28px;letter-spacing:.02em;color:var(--accent);text-shadow:0 0 14px color-mix(in srgb,var(--accent) 45%,transparent)}
-.logo b::before{content:"✝ ";font-family:serif;font-size:.62em;vertical-align:.2em;color:var(--acc2)}
+.logo b::before{content:"✝︎ ";font-family:serif;font-size:.62em;vertical-align:.2em;color:var(--acc2)}
 .logo small{font-family:"Shippori Mincho",serif;letter-spacing:.18em}
 .gnav b,.menu a b{font-family:"Cinzel Decorative",serif;font-weight:700;letter-spacing:.06em}
 .gnav a.on{background:none;box-shadow:inset 0 -2px 0 var(--accent)}
@@ -473,7 +473,7 @@ body{font-weight:500;letter-spacing:.02em}
 .scr{color:var(--sub);font-family:"Cinzel Decorative",serif}
 
 .sh .e{font-family:var(--en),"Cinzel Decorative",serif;font-weight:700;color:var(--ink);text-shadow:0 0 22px color-mix(in srgb,var(--accent) 45%,transparent);letter-spacing:.02em}
-.sh .e::after{content:"✝";color:var(--accent);font-family:serif;font-size:.28em;vertical-align:1.1em}
+.sh .e::after{content:"✝︎";color:var(--accent);font-family:serif;font-size:.28em;vertical-align:1.1em}
 .sh .j{background:var(--acc2);color:#fff;letter-spacing:.18em}
 .sh .j::before{content:"♱";color:#fff}
 .more{border-radius:0;border:1px solid var(--accent);color:var(--accent);background:transparent;font-family:"Cinzel Decorative",serif;font-weight:700;letter-spacing:.12em;clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,10px 100%,0 50%);padding:0 34px}
@@ -498,7 +498,7 @@ body{font-weight:500;letter-spacing:.02em}
 .prof,.lore section,.talk,.pt,.flt,.stat>div,.news li,.catch,.rel a,.fig{border-radius:6px;box-shadow:0 12px 30px rgba(0,0,0,.35);border:1px solid var(--line)}
 .prof dt,.prof dd{border-bottom:1px dotted var(--line)}
 .h2{font-family:var(--en),"Cinzel Decorative",serif;color:var(--accent);letter-spacing:.06em}
-.h2::before{content:"✝";font-family:serif}
+.h2::before{content:"✝︎";font-family:serif}
 .role{border-radius:2px;background:var(--acc2);letter-spacing:.12em}
 .tg{border-radius:2px;background:transparent;border:1px solid var(--line)}
 .catch{font-family:"Shippori Mincho",serif;font-weight:800;border-left:3px solid var(--accent)}
@@ -528,7 +528,7 @@ body{font-weight:500;letter-spacing:.02em}
 .ft{background:#0c080c}
 .ft::before{background:#0c080c}
 .ft b{font-family:"UnifrakturMaguntia",serif;font-weight:400;color:var(--ink);text-shadow:0 0 22px rgba(255,143,188,.5)}
-.ft b::before,.ft b::after{content:"✝";color:var(--accent)}
+.ft b::before,.ft b::after{content:"✝︎";color:var(--accent)}
 .lb .gp{border-radius:4px}
 ::selection{background:var(--acc2);color:#fff}
 </style>
@@ -1825,7 +1825,7 @@ html.mirror .mexit{display:block}
 .v-sound.flash{animation:jsfl2 .5s both}@keyframes jsfl2{0%{background:#fff}15%{background:#000}25%{background:#fff}40%,100%{background:#000}}
 </style>
 <style>/* ===== 最深部のその先 ===== */
-html.deep .logo b::after{content:"✝";margin-left:.3em;font-size:.55em;color:#ff2a4d;vertical-align:super;text-shadow:0 0 8px #ff2a4d}
+html.deep .logo b::after{content:"✝︎";margin-left:.3em;font-size:.55em;color:#ff2a4d;vertical-align:super;text-shadow:0 0 8px #ff2a4d}
 html.stay .todm{color:#ff8a9c}
 html.stay #sky{box-shadow:inset 0 0 120px rgba(120,0,30,.25)}
 .dpgo{margin-top:40px;display:grid;justify-items:center;gap:16px}
@@ -1900,7 +1900,7 @@ html.dpfall #app{animation:dpdrop 2.2s cubic-bezier(.6,0,.4,1) both}
 .shst{color:var(--sub);font-size:13px;margin:16px 0}
 .shstory{margin:22px 0 0;padding:16px 18px;border-left:2px solid var(--cc);background:rgba(179,36,63,.08);line-height:2;font-size:15px}.shstory.lk{color:#6d5a61;letter-spacing:.4em}
 .shlines{margin-top:16px;display:grid;gap:6px}.shlines p{margin:0;color:#e9c9d1}.shlines p.lk{color:#6d5a61;letter-spacing:.2em}
-.cc.shc .shfg{display:grid;place-items:end center;background:radial-gradient(ellipse at 50% 70%,rgba(179,36,63,.4),transparent 70%)}
+.cc.shc .shfg{position:absolute;inset:0;display:grid;place-items:end center;background:radial-gradient(ellipse at 50% 70%,rgba(179,36,63,.4),transparent 70%)}
 .cc.shc .shfg .dpsf{margin-bottom:12%}
 .dpcert{position:fixed;inset:0;z-index:300;display:grid;place-items:center;padding:20px;background:rgba(0,0,0,.85);animation:mmin .4s both}
 .dpcin{display:grid;justify-items:center;gap:10px;max-height:100%}.dpcin img{max-width:min(92vw,460px);max-height:72vh;border:1px solid #5a1020}.dpcin p{margin:0;color:#c98e98;font-size:13px}
@@ -2047,7 +2047,7 @@ html.abyssui:not(.ura):not(.ushi) .kvt h1{color:#f3e6ea!important;text-shadow:0 
 html.abyssui:not(.ura):not(.ushi) .kvt .j{color:#ff6b84;letter-spacing:.4em;font-weight:500}
 .aum{margin:10px 0 0;font-size:15px;color:#c9a3ae;letter-spacing:.15em;animation:fin 3s 1s both}
 html.abyssui .logo b::after{content:"B∞";margin-left:.45em;font:700 .42em "Cinzel Decorative",serif;color:#ff2a4d;vertical-align:super;text-shadow:0 0 10px #ff2a4d}
-html.abyssui.deep .logo b::after{content:"✝ B∞"}
+html.abyssui.deep .logo b::after{content:"✝︎ B∞"}
 html.abyssui:not(.ura):not(.ushi) .hd.solid{background:rgba(7,4,10,.88)!important;border-bottom:1px solid #33161f}
 html.abyssui:not(.ura):not(.ushi) .sh .e{color:#f3e6ea;text-shadow:0 0 20px rgba(208,36,74,.7),2px 2px 0 #3a0614}
 html.abyssui:not(.ura):not(.ushi) .sh .j{background:linear-gradient(100deg,#5a0a1c,#b3243f 50%,#5a0a1c);color:#fff}
@@ -2152,6 +2152,10 @@ html.lite.abyssui .hd::after,html.lite.abyssui .logo b,html.lite.abyssui .sh .j:
 .shen b{position:absolute;top:56%;font:500 15px "Shippori Mincho",serif;letter-spacing:.5em;color:#ff6b84;opacity:0;animation:fin 1s .8s both}
 html.lite .shcs .shsig,html.lite .sheyes{animation:none}html.lite .sheyes{display:none}
 @media(prefers-reduced-motion:reduce){.shen,.shcs .shsig,.shvis .fg,.sheyes,.shh1{animation:none!important}}
+</style>
+<style>/* 縦の英字名：どの色の子でも見えるように */
+.vis .bign{-webkit-text-stroke:1px color-mix(in srgb,var(--accent) 38%,transparent)!important;color:color-mix(in srgb,var(--cc) 22%,transparent)}
+html{font-variant-emoji:text}
 </style>
 <main id="app"></main>
 <div class="lb" id="lb" role="dialog" aria-modal="true"></div>
@@ -4466,7 +4470,7 @@ function fDark(b, sec) {
 }
 /* B2 きおく：記号の順番をおぼえる */
 function fMemory(b) {
-  const S = ['✝', '♥', '☾', '✦', '♠'], seq = Array.from({length: 5}, () => S[Math.random() * 5 | 0]); let got = [];
+  const S = ['✝︎', '♥︎', '☾', '✦', '♠︎'], seq = Array.from({length: 5}, () => S[Math.random() * 5 | 0]); let got = [];
   b.innerHTML = `<p class="dpq">光る順番を、おぼえて。</p><div class="dpshow"></div><div class="dpkeys">${S.map(s => `<button data-mk="${s}" disabled>${s}</button>`).join('')}</div><p class="dpin2"></p>`;
   const show = b.querySelector('.dpshow'), keys = [...b.querySelectorAll('[data-mk]')], inp = b.querySelector('.dpin2');
   seq.forEach((s, i) => setTimeout(() => { show.textContent = s; show.classList.remove('fl'); void show.offsetWidth; show.classList.add('fl'); try { jsBeep(440 + S.indexOf(s) * 110); } catch (e) {} }, 600 + i * 800));
@@ -4549,7 +4553,7 @@ let shinoPage = function () {
 const _resHTMLdp = resultsHTML;
 resultsHTML = () => { const h = _resHTMLdp(); if (!deepStage() || L.view === 'list') return h; const S = DP().shino;
   if (L.q && !norm(S.name + S.kana + S.en).includes(norm(L.q))) return h; if (L.w.length || L.a.length || L.h.length) return h;
-  const card = `<a class="cc shc" href="#shino" style="--cc:${esc(S.color)}"><span class="dots"></span><span class="fg shfg">${S.image ? `<img class="fg" src="${esc(S.image)}" alt="${esc(S.name)}" loading="lazy">` : '<span class="dpsf"></span>'}</span><span class="wl">── B∞ ──</span><span class="nm"><small>${esc(S.en)}</small><b>${esc(S.name)}</b></span></a>`;
+  const card = `<a class="cc shc" href="#shino" style="--cc:${esc(S.color)}"><span class="dots"></span><span class="shfg">${S.image ? `<img class="fg" src="${esc(S.image)}" alt="${esc(S.name)}" loading="lazy">` : '<span class="dpsf"></span>'}</span><span class="wl">── B∞ ──</span><span class="nm"><small>${esc(S.en)}</small><b>${esc(S.name)}</b></span></a>`;
   return h.replace(/(<div class="cgrid">[\s\S]*)<\/div>$/, `$1${card}</div>`); };
 
 /* 到達証明書（画像で保存できる） */
@@ -4617,7 +4621,7 @@ const ITEMS = [
   ['relations', 'あかいいと', '∞', 'だれかと だれかを つないでいる', ['86%', '50%']],
   ['gallery', 'まほうのリボン', '✿', 'つけると すこし かわいくなる', ['55%', '91%']],
   ['talks', 'こわれたマイク', '♪', 'ときどき だれかの こえがする', ['70%', '5%']],
-  ['about', 'くろいカギ', '♠', 'どこの とびらの カギだろう', ['45%', '88%']],
+  ['about', 'くろいカギ', '♠︎', 'どこの とびらの カギだろう', ['45%', '88%']],
   ['birthdays', 'ろうそく', '†', 'いつかの たんじょうびの のこり', ['35%', '6%']],
   ['collection', 'なぞのてがみ', '✉', '「いちばん したで まってる」', ['90%', '86%']],
 ];
@@ -4751,7 +4755,7 @@ function stgOpen() {
     x.fillStyle = '#ff4d6d'; ebs.forEach(b => x.fillRect(b.x - 1, b.y - 1, 2, 2));
     fx.forEach(f => { f.x += f.vx; f.y += f.vy; f.l--; x.fillStyle = f.col; x.fillRect(f.x, f.y, 1, 1); }); fx = fx.filter(f => f.l > 0);
     if (!(inv && (t >> 2) % 2)) heart(pl.x, pl.y, '#ff8fbc');
-    x.font = '9px "DotGothic16", monospace'; x.textAlign = 'left'; x.fillStyle = '#fff'; x.fillText('SCORE ' + score, 4, 12); x.textAlign = 'right'; x.fillText('♥'.repeat(lives), W - 4, 12); x.fillText('LV ' + lvl, W - 4, 24);
+    x.font = '9px "DotGothic16", monospace'; x.textAlign = 'left'; x.fillStyle = '#fff'; x.fillText('SCORE ' + score, 4, 12); x.textAlign = 'right'; x.fillText('♥︎'.repeat(lives), W - 4, 12); x.fillText('LV ' + lvl, W - 4, 24);
     raf = requestAnimationFrame(step);
   };
   const pos = e => { const r = cv.getBoundingClientRect(), p = e.touches ? e.touches[0] : e; return [(p.clientX - r.left) / r.width * W, (p.clientY - r.top) / r.height * H]; };
