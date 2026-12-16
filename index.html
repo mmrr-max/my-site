@@ -13,7 +13,12 @@
 (function () { var on = false; try { on = sessionStorage.getItem('oc-cy') === '1'; } catch (e) {}
   if (!on || window.OC_SIMPLE) return; document.documentElement.classList.add('cy'); try { sessionStorage.removeItem('oc-retro'); } catch (e) {}
   document.write('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1+Code:wght@400;700&family=Orbitron:wght@700;900&family=Share+Tech+Mono&display=swap"><link rel="stylesheet" href="collapse.css"><script src="collapse.js"><\/script>');
-  setTimeout(function () { document.documentElement.classList.add('cyok'); }, 3000); })();</script>
+  setTimeout(function () { document.documentElement.classList.add('cyok'); }, 3000); })();
+/* 華モード：フッターの署名を8回タップで入る別の見た目。見た目は china.css / china.js */
+(function () { var on = false; try { on = sessionStorage.getItem('oc-cn') === '1' && sessionStorage.getItem('oc-cy') !== '1'; } catch (e) {}
+  if (!on || window.OC_SIMPLE) return; document.documentElement.classList.add('cn'); try { sessionStorage.removeItem('oc-retro'); } catch (e) {}
+  document.write('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@400;700;900&family=Yuji+Syuku&family=Cinzel:wght@500;700&display=swap"><link rel="stylesheet" href="china.css"><script src="china.js"><\/script>');
+  setTimeout(function () { document.documentElement.classList.add('cnok'); }, 3000); })();</script>
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="googlebot" content="noindex, nofollow, noimageindex">
 <title>OC ARCHIVE</title>
@@ -2286,6 +2291,28 @@ html.abyssui:not(.ura):not(.ushi) #aubase{display:block}
 .cyov.off.crt pre{opacity:0}
 @keyframes cyovc{0%{opacity:1;transform:none}45%{opacity:1;transform:scale(1,.004)}80%{opacity:1;transform:scale(.002,.004)}100%{opacity:0;transform:scale(0)}}
 </style>
+<style>
+/* 華モードに入る／出るときの画面 */
+.cnov{position:fixed;inset:0;z-index:300;display:grid;place-items:center;overflow:hidden;background:rgba(18,6,6,.0);animation:cnovbg .5s forwards}
+@keyframes cnovbg{to{background:rgba(18,6,6,.92)}}
+.cnov>i{position:absolute;top:0;bottom:0;width:50.5%;background-color:#7a1414;background-image:repeating-linear-gradient(0deg,transparent 0 36px,rgba(212,175,106,.5) 36px 38px),repeating-linear-gradient(90deg,transparent 0 36px,rgba(212,175,106,.5) 36px 38px);box-shadow:inset 0 0 0 6px #d4af6a,inset 0 0 0 10px #3a0808,inset 0 0 80px rgba(0,0,0,.6);transition:transform .7s cubic-bezier(.7,0,.3,1)}
+.cnov>i.l{left:0;transform:translateX(-101%)}.cnov>i.r{right:0;transform:translateX(101%)}
+.cnov.cl>i{transform:none}
+.cnovc{position:relative;z-index:2;display:grid;place-items:center;text-align:center;color:#f3e3c3;font-family:"Zen Old Mincho","Shippori Mincho",serif}
+.cnovc svg{width:min(52vw,260px);height:min(52vw,260px);fill:none;stroke:#d4af6a;stroke-width:1.2;stroke-dasharray:1;stroke-dashoffset:1;animation:cnovr 1.1s .15s cubic-bezier(.6,0,.3,1) forwards;filter:drop-shadow(0 0 8px rgba(212,175,106,.6))}
+@keyframes cnovr{to{stroke-dashoffset:0}}
+.cnovc b{position:absolute;top:50%;left:50%;width:min(22vw,110px);height:min(22vw,110px);margin:calc(min(22vw,110px) / -2) 0 0 calc(min(22vw,110px) / -2);display:grid;place-items:center;background:#b3221d;color:#fbe9d0;font:900 min(14vw,70px)/1 "Yuji Syuku","Zen Old Mincho",serif;border-radius:10px;box-shadow:inset 0 0 0 4px #fbe9d0,inset 0 0 0 6px #b3221d;opacity:0;transform:scale(2.4) rotate(-8deg)}
+.cnov.st .cnovc b{animation:cnovs .3s cubic-bezier(.5,0,.6,1.6) forwards}
+@keyframes cnovs{to{opacity:1;transform:rotate(-4deg)}}
+.cnov.st .cnovc{animation:cnovk .25s .26s}
+@keyframes cnovk{30%{transform:translate(3px,2px)}60%{transform:translate(-2px,-1px)}}
+.cnovc p{margin:22px 0 0;font:500 clamp(14px,2vw,18px) "Cinzel","Zen Old Mincho",serif;letter-spacing:.4em;color:#d4af6a;opacity:0;animation:cnovl .6s .5s forwards}
+@keyframes cnovl{to{opacity:1}}
+.cnov.cl .cnovc{opacity:0;transition:opacity .3s}
+.cnov.off .cnovc{opacity:1}.cnov.off.cl .cnovc{opacity:1;transition:none}.cnov.off .cnovc p{margin:0;animation-delay:.1s}
+#ftC.cnp1{animation:cnp1 .35s}
+@keyframes cnp1{40%{color:#d4af6a;text-shadow:0 0 10px rgba(212,175,106,.8)}}
+</style>
 <div id="aubase" aria-hidden="true"></div>
 <main id="app"></main>
 
@@ -2750,6 +2777,7 @@ const ACHS = [
   ['regular', '顔なじみ', '同じ子のページを10回見た', '同じ子に、何度も会いに行く'],
   ['retro', 'ドット絵の世界', '秘密のコマンドを入力した', '↑↑↓↓……'],
   ['collapse', '崩壊観測者', '壊れかけた世界を観測した', '検索欄に、こわれる言葉を……'],
+  ['china', '華の門', '華やかな門をくぐった', '足もとの署名を、縁起のいい数だけ……'],
   ['word', 'ひみつの言葉', '秘密の言葉で検索した', '検索窓に、気持ちを打ち込む'],
   ['shadow', 'こっち側', '診断で、いないはずの子が出た', 'いちばん最後の答えだけを'],
   ['pair', 'ふたりだけの', '特別な組み合わせを比べた', 'あのふたりを、並べてみる'],
@@ -5407,7 +5435,7 @@ document.addEventListener('click', e => { if (e.target.closest('[data-simple]'))
 let cyBusy = false;
 function cyGo(on) {
   if (cyBusy) return; if (window.OC_SIMPLE) { toast('シンプル表示のあいだは使えません'); return; }
-  const go = () => { try { if (on) { sessionStorage.setItem('oc-cy', '1'); sessionStorage.removeItem('oc-retro'); sessionStorage.removeItem('oc-cytabs'); } else sessionStorage.removeItem('oc-cy'); } catch (e) {} location.reload(); };
+  const go = () => { try { if (on) { sessionStorage.setItem('oc-cy', '1'); sessionStorage.removeItem('oc-cn'); sessionStorage.removeItem('oc-retro'); sessionStorage.removeItem('oc-cytabs'); } else sessionStorage.removeItem('oc-cy'); } catch (e) {} location.reload(); };
   if (calm) { go(); return; }
   cyBusy = true; const o = document.createElement('div'); o.className = 'cyov' + (on ? '' : ' off'); o.setAttribute('aria-hidden', 'true');
   if (on) {
@@ -5429,6 +5457,22 @@ document.addEventListener('input', e => { if (!e.target.matches || !e.target.mat
   if (/^(collapse|ほうかい|崩壊)$/.test(v)) { e.target.value = ''; e.target.dispatchEvent(new Event('input', {bubbles: true})); e.target.blur(); cyGo(!ROOT.classList.contains('cy')); } });
 { let kb = ''; addEventListener('keydown', e => { if (e.ctrlKey || e.metaKey || e.altKey || !e.key || e.key.length !== 1 || /^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName || '')) return;
   kb = (kb + e.key.toLowerCase()).slice(-8); if (kb === 'collapse') { kb = ''; cyGo(!ROOT.classList.contains('cy')); } }); }
+
+/* ---- 華モードへの出入り（フッターの「© ○○」を4秒以内に8回タップ） ---- */
+let cnBusy = false;
+function cnGo(on) {
+  if (cnBusy) return; if (window.OC_SIMPLE) { toast('シンプル表示のあいだは使えません'); return; }
+  const go = () => { try { if (on) { sessionStorage.setItem('oc-cn', '1'); sessionStorage.removeItem('oc-cy'); sessionStorage.removeItem('oc-retro'); } else sessionStorage.removeItem('oc-cn'); } catch (e) {} location.reload(); };
+  if (calm) { go(); return; }
+  cnBusy = true; const o = document.createElement('div'); o.className = 'cnov' + (on ? '' : ' off'); o.setAttribute('aria-hidden', 'true');
+  o.innerHTML = on ? `<i class="l"></i><i class="r"></i><div class="cnovc"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" pathLength="1"/></svg><b>華</b><p>${esc(SITE.en || SITE.title)}</p></div>` : `<i class="l"></i><i class="r"></i><div class="cnovc"><p>またのお越しを</p></div>`;
+  document.body.appendChild(o); document.documentElement.style.overflow = 'hidden';
+  if (on) { sfx([[67, .12], [72, .12], [74, .12], [79, .3], [0, .1], [86, .5]], 'triangle'); setTimeout(() => { o.classList.add('st'); sfx([[38, .35]], 'sine'); }, 1250); setTimeout(() => o.classList.add('cl'), 2000); setTimeout(go, 2700); }
+  else { sfx([[79, .15], [74, .15], [67, .4]], 'triangle'); setTimeout(() => o.classList.add('cl'), 300); setTimeout(go, 1400); }
+}
+{ let n = 0, t0 = 0; document.addEventListener('click', e => { if (!e.target.closest('#ftC')) return; const t = Date.now(); if (t - t0 > 4000) { n = 0; t0 = t; } n++;
+  if (n >= 3 && n < 8 && !calm) { const f = $('#ftC'); f.classList.remove('cnp1'); void f.offsetWidth; f.classList.add('cnp1'); }
+  if (n >= 8) { n = 0; cnGo(!ROOT.classList.contains('cn')); } }); }
 
 const pages = {radio: radioPage, shino: shinoPage, diary: diaryPage, countdown: countdownPage, gacha: gachaPage, omikuji: kujiPage, mail: mailPage, debug: debugPage, abyss: abyssPage, favs: favsPage, collection: collectionPage, shindan: shindanPage, home, news: newsPage, talks: talksPage, chars: charsPage, worlds: worldsPage, relations: relPage, gallery: galPage, prompts: promptsPage, about: aboutPage, birthdays: birthdaysPage, compare: comparePage, secret: secretPage};
 let isHome = true, routed = false;
@@ -5652,6 +5696,7 @@ $('#app').addEventListener('submit', e => {
 })();
 /* 崩壊モード：collapse.js の中身を、このブロックの中で動かす（ページの関数を差し替えられるように） */
 if (ROOT.classList.contains('cy') && window.CY_INSTALL) { try { eval('(' + window.CY_INSTALL + ')()'); } catch (e) { console.error(e); ROOT.classList.add('cyok'); } }
+if (ROOT.classList.contains('cn') && window.CN_INSTALL) { try { eval('(' + window.CN_INSTALL + ')()'); } catch (e) { console.error(e); ROOT.classList.add('cnok'); } }
 route();
 }
 </script>
