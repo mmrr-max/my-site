@@ -2570,7 +2570,8 @@ function results() {
   let r = CHARS.map((c, i) => [c, i]).filter(([c]) => passes(c));
   const by = {order: (a, b) => a[1] - b[1], name: (a, b) => yomi(a[0]).localeCompare(yomi(b[0]), 'ja'),
     age: (a, b) => (pf(a[0], '年齢') ?? 999) - (pf(b[0], '年齢') ?? 999), height: (a, b) => (pf(b[0], '身長') ?? -1) - (pf(a[0], '身長') ?? -1)};
-  return r.sort(by[L.sort] || by.order).map(x => x[0]);
+  const f = by[L.sort] || by.order, ot = x => x[0].world === 'other' ? 1 : 0;
+  return r.sort((a, b) => ot(a) - ot(b) || f(a, b)).map(x => x[0]);
 }
 const mk = t => { const words = norm(L.q).split(/\s+/).filter(Boolean); let h = esc(t); if (!words.length) return h;
   const src = String(t); const out = []; let i = 0; const n = norm(src);
