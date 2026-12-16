@@ -2531,7 +2531,7 @@ function charPage(c) {
     <h2 class="h2">COLOR</h2>${swatches(c)}
     ${c.story ? `<h2 class="h2">STORY</h2>${c.story.split(/\n+/).map(p => `<p>${esc(p)}</p>`).join('')}` : ''}
     ${rels.length ? `<h2 class="h2">RELATION</h2><div class="rel">${rels.map(r => `<a href="#c-${esc(r.o.id)}"><span class="th" style="--tc:${esc(r.o.color)}">${fig(r.o, 1)}</span><span><b>${esc(r.o.name)}</b><br><span style="color:var(--sub);font-size:14px">${esc(r.l)}</span></span></a>`).join('')}</div>` : ''}
-    ${(() => { const ts = TL().filter(t => t.lines.some(l => l[0] === c.id)); return ts.length ? `<h2 class="h2">TALK</h2><div class="tlist tchar">${ts.map(talkHTML).join('')}</div>` : ''; })()}
+    ${(() => { const ts = TL().filter(t => t.lines.some(l => l[0] === c.id) && new Set(t.lines.map(l => l[0])).size <= 2); return ts.length ? `<h2 class="h2">TALK</h2><div class="tlist tchar">${ts.map(talkHTML).join('')}</div>` : ''; })()}
     ${gal.length ? `<h2 class="h2">GALLERY</h2><div class="gal">${gal.map(([g, k]) => gi(g, k)).join('')}</div>` : ''}
     ${promptBox(c)}
   </div></div></section>`;
