@@ -3024,12 +3024,20 @@ const TRACKS = {
     mel: [76, 0, 0, 0, 74, 0, 72, 0, 0, 0, 0, 0, 72, 0, 74, 0, 76, 0, 0, 0, 79, 0, 76, 0, 74, 0, 0, 0, 0, 0, 0, 0], melInst: 'box', melVol: .06},
   abyss: {name: '最深部', spb: .8, chords: [[48, 55, 63], [47, 54, 62], [48, 55, 63], [49, 56, 64]], hit: {steps: [0], inst: 'organ', vol: .03, len: 6},
     mel: [72, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 71, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], melInst: 'bell', melVol: .05},
+  /* 崩壊モード：ノコギリ波のシンセ。ときどき音が抜けたり、つっかえたりする */
+  collapse: {name: 'シアンの残響', spb: .17, detune: true, glitch: true, chords: [[45, 52, 57, 60], [41, 48, 53, 57], [38, 45, 50, 53], [40, 47, 52, 56]], arp: [0, 2, 1, 3, 0, 2, 1, 3], arpInst: 'synth', arpVol: .085,
+    bass: {steps: [0, 2, 3, 4, 6, 7], notes: [[33, 45, 33, 33, 45, 33], [29, 41, 29, 29, 41, 29], [26, 38, 26, 26, 38, 26], [28, 40, 28, 28, 40, 28]]}, drum: [2, 6],
+    mel: [81, 0, 0, 0, 79, 0, 76, 0, 0, 0, 77, 0, 76, 0, 72, 0, 74, 0, 0, 0, 76, 0, 77, 0, 76, 0, 0, 0, 68, 0, 0, 0], melInst: 'synth', melVol: .075, melLen: .5},
+  /* 華モード：箏（こと）の爪弾きと、二胡のような旋律。五音音階 */
+  china: {name: '華の調べ', spb: .27, chords: [[50, 57, 62, 66], [47, 54, 59, 62], [45, 52, 57, 64], [43, 50, 55, 59]], arp: [0, 1, 2, 3, -1, 2, -1, 1], arpInst: 'zheng', arpVol: .1,
+    bass: {steps: [0], notes: [[38], [35], [33], [31]]}, wood: [2, 6],
+    mel: [78, 0, 0, 76, 74, 0, 71, 0, 74, 0, 76, 0, 78, 0, 0, 0, 81, 0, 0, 78, 76, 0, 74, 0, 76, 0, 0, 0, 0, 0, 0, 0], melInst: 'erhu', melVol: .07, melLen: .9},
 };
 const BGM = {on: false, ctx: null, el: null, timer: null, step: 0, next: 0, out: null, track: 'main', switching: false};
 function bgmWant() {
   if (BGM.force && TRACKS[BGM.force]) return BGM.force;
   const R = document.documentElement.classList, h = location.hash.slice(1) || 'home';
-  if (h === 'abyss' || h === 'shino') return 'abyss'; if (h === 'radio' && radioOpen()) return 'radio'; if (R.contains('ura')) return 'ura'; if (R.contains('ushi')) return 'ushi'; if (R.contains('abyssui') && h === 'home') return 'abyss'; if (R.contains('retro')) return 'retro'; if (R.contains('gold')) return 'gold';
+  if (h === 'abyss' || h === 'shino') return 'abyss'; if (h === 'radio' && radioOpen()) return 'radio'; if (R.contains('cy') && !R.contains('cyx')) return 'collapse'; if (R.contains('cn') && !R.contains('cnx')) return 'china'; if (R.contains('ura')) return 'ura'; if (R.contains('ushi')) return 'ushi'; if (R.contains('abyssui') && h === 'home') return 'abyss'; if (R.contains('retro')) return 'retro'; if (R.contains('gold')) return 'gold';
   let w = null; if (h.startsWith('c-')) w = W((C(h.slice(2)) || {}).world); else if (h.startsWith('w-')) w = W(h.slice(2));
   const k = w && (w.bgm || w.id); return TRACKS[k] ? k : 'main';
 }
@@ -3050,6 +3058,23 @@ function bgmTone(t, midi, vol, len, inst, detune) {
     const g = c.createGain(), lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = midi < 50 ? 700 : 1300; g.connect(lp); lp.connect(OUT);
     g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .08); g.gain.setValueAtTime(vol, t + len); g.gain.exponentialRampToValueAtTime(.0001, t + len + .5);
     [[1, 'sine', 1], [2, 'sine', .35], [3, 'sine', .08]].forEach(([m, ty, a]) => { const o = c.createOscillator(), og = c.createGain(); o.type = ty; o.frequency.value = f * m; og.gain.value = a; o.connect(og); og.connect(g); o.start(t); o.stop(t + len + .6); });
+  } else if (inst === 'synth') {
+    const g = c.createGain(), lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.Q.value = 6; lp.frequency.setValueAtTime(2600, t); lp.frequency.exponentialRampToValueAtTime(420, t + Math.min(len, .6)); g.connect(lp); lp.connect(OUT);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .005); g.gain.exponentialRampToValueAtTime(.0001, t + Math.min(len, 1.2));
+    [-7, 7].forEach(dc => { const o = c.createOscillator(); o.type = 'sawtooth'; o.frequency.value = f; o.detune.value = dc; o.connect(g); o.start(t); o.stop(t + Math.min(len, 1.2) + .05); });
+  } else if (inst === 'zheng') {
+    const g = c.createGain(), lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.setValueAtTime(4200, t); lp.frequency.exponentialRampToValueAtTime(900, t + .8); g.connect(lp); lp.connect(OUT);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .003); g.gain.exponentialRampToValueAtTime(.0001, t + 1.8);
+    [[1, 'triangle', 1], [2, 'sine', .3], [3, 'sine', .08]].forEach(([m, ty, a]) => { const o = c.createOscillator(), og = c.createGain(); o.type = ty; o.frequency.setValueAtTime(f * m * 1.015, t); o.frequency.exponentialRampToValueAtTime(f * m, t + .06); og.gain.value = a; o.connect(og); og.connect(g); o.start(t); o.stop(t + 1.9); });
+  } else if (inst === 'erhu') {
+    const o = c.createOscillator(), lp = c.createBiquadFilter(), bp = c.createBiquadFilter(), g = c.createGain(), lfo = c.createOscillator(), lg = c.createGain();
+    o.type = 'sawtooth'; o.frequency.setValueAtTime(f * .985, t); o.frequency.linearRampToValueAtTime(f, t + .12); lfo.frequency.value = 5.5; lg.gain.setValueAtTime(0, t); lg.gain.linearRampToValueAtTime(f * .006, t + .35); lfo.connect(lg); lg.connect(o.frequency);
+    lp.type = 'lowpass'; lp.frequency.value = 2000; bp.type = 'peaking'; bp.frequency.value = 1100; bp.gain.value = 6; o.connect(lp); lp.connect(bp); bp.connect(g); g.connect(OUT);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .14); g.gain.setValueAtTime(vol * .85, t + len * .7); g.gain.exponentialRampToValueAtTime(.0001, t + len + .25);
+    o.start(t); lfo.start(t); o.stop(t + len + .3); lfo.stop(t + len + .3);
+  } else if (inst === 'wood') {
+    const o = c.createOscillator(), g = c.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(f * .8, t + .05);
+    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0001, t + .07); o.connect(g); g.connect(OUT); o.start(t); o.stop(t + .1);
   } else if (inst === 'epiano') {
     [[1, 1], [2, .25], [3, .06]].forEach(([m, a]) => { const o = c.createOscillator(), g = c.createGain(); o.type = 'sine'; o.frequency.value = f * m; env(o, g, .01, vol * a, len / (m === 1 ? 1 : 2)); });
   }
@@ -3063,7 +3088,9 @@ function bgmSched() {
   const T = TRACKS[BGM.track] || TRACKS.main, c = BGM.ctx;
   while (BGM.next < c.currentTime + .4) {
     const s = BGM.step, pos = s % 8, bar = Math.floor(s / 8) % T.chords.length, ch = T.chords[bar], t = BGM.next + (T.swing && pos % 2 ? T.swing * T.spb : 0);
-    if (T.arp && T.arp[pos] >= 0) bgmTone(t, ch[T.arp[pos] % ch.length], T.arpVol, 2.2, T.arpInst, T.detune);
+    if (T.glitch && Math.random() < .025 && s > 8) { BGM.step -= 2; }
+    if (T.wood && T.wood.includes(pos)) bgmTone(t, pos === T.wood[0] ? 96 : 91, .05, .1, 'wood');
+    if (T.arp && T.arp[pos] >= 0 && !(T.glitch && Math.random() < .1)) bgmTone(t, ch[T.arp[pos] % ch.length], T.arpVol, 2.2, T.arpInst, T.detune);
     if (T.hit && T.hit.steps.includes(pos)) ch.forEach(n => bgmTone(t, n, T.hit.vol, T.hit.len, T.hit.inst, T.detune));
     if (T.bass) { const k = T.bass.steps.indexOf(pos); if (k >= 0) bgmTone(t, T.bass.notes[bar][k], .09, .45, 'bass'); }
     if (T.drum && T.drum.includes(pos)) bgmDrum(t, T.drumSoft);
