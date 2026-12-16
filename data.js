@@ -21,7 +21,8 @@ const SITE = {
   // マシュマロのURL（例："https://marshmallow-qa.com/xxxx"）。入れると、キャラページとABOUTに送るボタンが出る。空ならボタンは出ない
   marshmallow: "https://marshmallow-qa.com/bizjf3aujt2d2nf",
   // ABOUTページに並べるリンク。{ label: "表示名", url: "https://...", note: "ひとこと（省略可）" } を増やしていく
-  links: [
+  links: [{ label: "X（旧Twitter）", url: "https://x.com/mrmr_mm00", note: "" },
+    { label: "PixAIアカウント", url: "https://s.pix.ai/NQqflxF", note: "" },
     // { label: "X（旧Twitter）", url: "https://x.com/mrmr_mm00", note: "更新のお知らせ" },
   ],
   // 演出の設定
@@ -452,7 +453,7 @@ const CHARS = [
     prompt: { look: "boy, otoko no ko, junior high school age, androgynous delicate face, slender build, flat chest,\n1.3::very long champagne gold hair, half twin tails, soft wavy hair, straight blunt bangs::, 1.3::inner hair color of a deep midnight starry sky, a flowing galaxy and tiny stars glittering inside the hair::, 1.25::downcast half-lidded eyes, long eyelashes, heterochromia, the right eye a deep cosmic galaxy pale blue color with soft nebula swirls, the left eye black, five-pointed star-shaped pupils::, fair pale skin,\n1.2::a fragile mysterious expression, a faint gentle smile, a translucent ethereal mood::, 1.25::black bat ears, small bat wings on the back, a black thin tail with a heart-shaped tip::,", outfit: "1.3::a chinese lolita dress mixed with a military uniform style, mainly midnight navy with vermilion accents and gold trim, a mandarin collar, gold frog buttons down the front, small gold epaulettes and a gold aiguillette cord, wide sleeves with layered frills, many ribbons and frills::,\n1.25::a large vermilion ribbon bow at the back of the waist, a vermilion waist sash ribbon, a layered frilled skirt reaching the knees in midnight navy with a vermilion lining, a small ornamental knife in a gold sheath tied to the waist ribbon::,\n1.2::opaque black tights, midnight navy knee socks held by small gold sock garters just below the knees, black platform strap shoes::,\n1.15::a small black bat companion::,\n1.1::modest neat outfit, full coverage::,", negative: "girl, breasts, mature, muscular, short hair, black hair, cleavage, bare thighs, thigh strap, thigh holster, garter belt, side slit, short skirt, see-through, lace-up, criss-cross lacing, crossed straps, cross, crucifix, four-pointed star, twinkle star, star-shaped highlights only, large wings, feathered wings, devil horns, weapon in hand, blood, nude, lewd" },
     tags: [],
     catch: "",
-    profile: [["年齢", "?"], ["一人称", "わたくし"]],
+    profile: [["年齢", "?"]],
     story: ""
   }
 ];
@@ -733,10 +734,9 @@ const ABYSS = {
     // 性格の説明（結末を選ぶと読めるようになります）
     story: "かわいらしく上品だが、どこか底が見えない。\n一見すると清楚で物腰も柔らかく、こちらの話にも静かに耳を傾けてくれる。けれど、その本質はどこか人間離れしていて、圧倒的な上位存在。\n\n他人への関心は薄く、会話が途切れても気にしない。受け答えは穏やかでも、言葉の端々には鋭さや棘が滲むことがある。\n感情の起伏は小さく、いつも静かな微笑みを浮かべている。礼儀正しく、相手に合わせた振る舞いもできるが、それは他人を大切に思っているからではない。",
     rows: [
-      ["見た目", "黒髪のツインテールに、白いリボン", 1],
+      ["見た目", "黒髪のツインテール", 1],
       ["雰囲気", "かわいらしく上品。でも、底が見えない", 1],
       ["話し方", "穏やかで丁寧。ときどき、言葉に棘が滲む", 1],
-      ["口ぐせ", "「別に、困ることではないでしょう？」", 1],
       ["感情", "起伏は小さく、いつも静かに微笑んでいる", 2],
       ["他人", "関心は薄い。沈黙も、苦にしない", 2],
       ["善悪", "人にとっての大問題を、些細なことのように受け流す", 2],
