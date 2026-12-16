@@ -2496,7 +2496,7 @@ const talksPage = () => `<section class="sec" style="padding-top:140px">${sh('TA
 function promptBox(c) {
   if (!c.prompt) return ''; const P0 = c.prompt, PX = P0.pixai || {};
   const one = (P, neg, m, show) => {
-    const tabs = [['look', '容姿', P.look], ['outfit', '服装', P.outfit], ...(P.icon !== undefined ? [['icon', 'アイコン', P.icon]] : []), ['negative', 'ネガティブ', neg]];
+    const tabs = [['look', '容姿', P.look], ['outfit', P.outfit2 ? '服装1' : '服装', P.outfit], ...(P.outfit2 ? [['outfit2', '服装2', P.outfit2]] : []), ...(P.outfit3 ? [['outfit3', '服装3', P.outfit3]] : []), ...(P.icon !== undefined ? [['icon', 'アイコン', P.icon]] : []), ['negative', 'ネガティブ', neg]];
     return `<div class="pt" data-pmb="${m}"${show ? '' : ' hidden'}><div class="ptabs" role="tablist">${tabs.map(([k, l], i) => `<button role="tab" data-pt="${k}" aria-selected="${i === 0}">${l}</button>`).join('')}</div>
   ${tabs.map(([k, , t], i) => `<div class="pp" data-pp="${k}"${i ? ' hidden' : ''}><p class="ptx${t ? '' : ' none'}">${t ? esc(t) : 'まだ書かれていません'}</p>${k === 'negative' && !P.negative && neg ? '<small>共通のネガティブプロンプトを表示しています</small>' : ''}${k === 'icon' && SITE.iconNegative ? `<small>アイコン用には、ネガティブにこれも足すと顔のアップが安定します</small><p class="ptx ptx2">${esc(SITE.iconNegative)}</p><button class="cp sub mini" data-copyneg2>足すネガティブをコピー</button>` : ''}</div>`).join('')}
   <div class="pact"><button class="cp" data-copy>このタブをコピー</button><button class="cp sub" data-copyall${P.look && P.outfit ? '' : ' disabled'}>容姿＋服装をまとめてコピー</button></div></div>`;
@@ -3289,6 +3289,7 @@ const FXMAP = {
   utane: ['note', '#c04060'], nanane: ['star', '#8aa3b8'], tomene: ['snow', '#c3c8d6'], tomone: ['ember', '#e0a23a'], soine: ['smoke', '#f7c6d6'],
   alba: ['feather', '#ffffff'], iris: ['feather', '#d9c8f2'], kira: ['pixel', '#ff8a2a'], rin: ['hex', '#3f7ff0'],
   aster: ['star', '#f4e6b8'], noct: ['star', '#9fb0ff'], night: ['pixel', '#3f7bff'], alert: ['pixel', '#ffd23a'],
+  airis: ['bubble', '#cfeaf6'], halo: ['pixel', '#9fdcf5'], reel: ['pixel', '#ffd84a'], rosaria: ['smoke', '#e6dcf4'],
 };
 const fxOf = c => { const f = c.fx || {}, d = FXMAP[c.id] || ['star', c.color || '#ff8fbc']; return [f.type || d[0], f.color || d[1]]; };
 const CFX = {on: false, kind: '', col: '#fff', P: []};
@@ -5624,7 +5625,7 @@ $('#app').addEventListener('click', e => {
   if (e.target.closest('[data-copy]')) { const p = e.target.closest('.pt').querySelector('.pp:not([hidden]) .ptx'); if (p.classList.contains('none')) toast('まだ書かれていません'); else copyText(p.textContent); return; }
   if (e.target.closest('[data-copyneg2]')) { copyText(SITE.iconNegative || ''); return; }
   const pmb = e.target.closest('[data-pm]'); if (pmb) { const w = pmb.closest('.pmw'), m = pmb.dataset.pm; LS.set('oc-pmodel', m); w.querySelectorAll('[data-pm]').forEach(b => b.setAttribute('aria-selected', b === pmb)); w.querySelectorAll('[data-pmb]').forEach(x => x.hidden = x.dataset.pmb !== m); return; }
-  if (e.target.closest('[data-copyall]')) { const bx = e.target.closest('.pt'), tx = k => { const q = bx.querySelector(`[data-pp="${k}"] .ptx`); return q && !q.classList.contains('none') ? q.textContent : ''; }, P = {look: tx('look'), outfit: tx('outfit')}; const lk = (P.look || '').trim(); copyText(lk && P.outfit ? lk + (lk.endsWith(',') ? '\n' : ',\n') + P.outfit : lk || P.outfit || ''); return; }
+  if (e.target.closest('[data-copyall]')) { const bx = e.target.closest('.pt'), tx = k => { const q = bx.querySelector(`[data-pp="${k}"] .ptx`); return q && !q.classList.contains('none') ? q.textContent : ''; }, sel = (bx.querySelector('[data-pt][aria-selected="true"]') || {}).dataset || {}, ok = /^outfit/.test(sel.pt || '') ? sel.pt : 'outfit', P = {look: tx('look'), outfit: tx(ok)}; const lk = (P.look || '').trim(); copyText(lk && P.outfit ? lk + (lk.endsWith(',') ? '\n' : ',\n') + P.outfit : lk || P.outfit || ''); return; }
   const egg = e.target.closest('[data-egg]'); if (egg) { const n = (+egg.dataset.n || 0) + 1; egg.dataset.n = n; if (n >= 3) { const g = $('.egg'); if (g) g.hidden = false; ach('egg'); } return; }
   if (e.target.closest('[data-relock]')) { try { sessionStorage.removeItem('oc-sec'); } catch (x) {} route(true); return; }
   if (e.target.closest('[data-rand]')) { const cur = $('#today .tv'), n = CHARS.length; let i = Math.floor(Math.random() * n); if (n > 1 && cur && cur.getAttribute('href') === '#c-' + CHARS[i].id) i = (i + 1) % n; $('#today').innerHTML = todayHTML(CHARS[i], false); return; }
