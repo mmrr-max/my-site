@@ -377,3 +377,6 @@ html.sp:not(.spx) .spfigs a:hover{filter:drop-shadow(0 0 34px rgba(236,212,154,.
 html.sp:not(.spx) .cc img.fg,html.sp:not(.spx) .cc svg.fg{filter:none!important}
 /* 大きな英字は枠の内側に */
 html.sp:not(.spx) .cs .vis .bign{left:14px!important;top:14px!important;bottom:14px!important;font-size:clamp(60px,8vw,120px)!important;opacity:.55}
+
+/* 立ち絵がスクロールについてこないように */
+html.sp:not(.spx) .cs .vis{position:relative!important;top:auto!important}

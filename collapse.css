@@ -483,3 +483,6 @@ html.cyx .cytr{display:none}
 /* タスクバーのふちもすこし割れる */
 #cytb::before{content:"";position:absolute;left:18%;top:-1px;width:120px;height:1px;background:linear-gradient(90deg,transparent,var(--cyb) 20% 80%,transparent)}
 html.lite #cybg .cr,html.lite #cybg .rb,html.lite #app .cw.dead::before,html.lite .cc.cbad .fg,html.lite .cc.cbad::before,html.lite .sh .e[data-t]::before,html.lite .w-head h1[data-t]::after{animation:none!important}
+
+/* 立ち絵がスクロールについてこないように */
+html.cy:not(.cyx) .cs .vis{position:relative!important;top:auto!important}

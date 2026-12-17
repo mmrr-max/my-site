@@ -416,3 +416,6 @@ html.cn:not(.cnx) .today{background:none!important;border:0!important;box-shadow
 html.cn:not(.cnx) .today .catch{color:#f3e3c3!important;background:rgba(179,34,29,.16)!important;font-size:clamp(15px,1.6vw,19px)!important}
 html.cn:not(.cnx) .today .catch::before{background:linear-gradient(#d4af6a,#d4af6a 70%,transparent)!important}
 html.cn:not(.cnx) .today .tv{border-radius:50% 50% 4px 4px/30% 30% 4px 4px!important}
+
+/* 立ち絵がスクロールについてこないように */
+html.cn:not(.cnx) .cs .vis{position:relative!important;top:auto!important}

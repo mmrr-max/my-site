@@ -476,3 +476,6 @@ html.aq:not(.aqx) .sh .e{animation:none!important;background-position:50% 0!impo
 html.aq:not(.aqx) .aqglint b{filter:none!important}
 html.aq:not(.aqx) .aqbub b,html.aq:not(.aqx) .aqvb b,#aqbg>b{box-shadow:none!important;will-change:transform}
 html.aq:not(.aqx) .cs .vis::before{animation:none!important}
+
+/* 立ち絵がスクロールについてこないように */
+html.aq:not(.aqx) .cs .vis{position:relative!important;top:auto!important}
