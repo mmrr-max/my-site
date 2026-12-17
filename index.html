@@ -4409,7 +4409,7 @@ function choiceFor(c) {
 }
 function gameRoute(h) {
   const c = h.startsWith('c-') && C(h.slice(2));
-  if (c && !calm && (Math.random() < .3 || window.__choiceNext)) { window.__choiceNext = false; setTimeout(() => { if (location.hash === '#' + h) choiceFor(c); }, c.id === 'meme' ? 4200 : 2600); }
+  if (c && !calm && FX3().choice !== false && (Math.random() < .3 || window.__choiceNext)) { window.__choiceNext = false; setTimeout(() => { if (location.hash === '#' + h) choiceFor(c); }, c.id === 'meme' ? 4200 : 2600); }
   checkLevel();
 }
 
@@ -5498,8 +5498,8 @@ const ACH_HORROR = ['idle', 'fri13', 'tabaway', 'thief', 'zorome', 'redact', 'dr
 const ACH_CALM = ['rare', 'idle', 'blackout', 'knock', 'voicemail', 'stay', 'copy', 'noback'];
 const ACH_OPT = ['homeapp'];
 function achNA() { const s = new Set(); let ns = false; try { ns = JSON.parse(localStorage.getItem('oc-noscare') || 'false') === true; } catch (e) {} if (FX3().scare === false) ns = true;
-  if (H0()) ACH_HORROR.forEach(k => s.add(k)); else if (ns) s.add('scare'); if (calm) ACH_CALM.forEach(k => s.add(k)); return s; }
-const achWhy = k => H0() && ACH_HORROR.includes(k) ? 'ホラーOFF' : !H0() && k === 'scare' ? 'おどかしOFF' : '動きをへらす設定';
+  if (H0()) ACH_HORROR.forEach(k => s.add(k)); else if (ns) s.add('scare'); if (calm) ACH_CALM.forEach(k => s.add(k)); if (FX3().choice === false) s.add('choice'); return s; }
+const achWhy = k => k === 'choice' && FX3().choice === false ? 'いまはお休み中' : H0() && ACH_HORROR.includes(k) ? 'ホラーOFF' : !H0() && k === 'scare' ? 'おどかしOFF' : '動きをへらす設定';
 function achDone() { const na = achNA(); return ACHS.every(a => a[0] === 'complete' || AS.got[a[0]] || na.has(a[0]) || ACH_OPT.includes(a[0])); }
 setTimeout(() => { if (!AS.got.complete && achDone()) ach('complete'); }, 6000);
 

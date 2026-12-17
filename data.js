@@ -29,7 +29,8 @@ const SITE = {
   // transition：ページ切り替え "glitch"（グリッチ）/ "ribbon"（リボン）/ "curtain"（レースのカーテン）/ "fade"（ふわっと）
   // noise：画面全体のざらっとしたノイズ / scanlines：ブラウン管のような横線 / glitch：見出しや立ち絵にときどきグリッチ
   // scare: false でジャンプスケアを止める（演出のデータは残っている）。true にするか、この項目を消すと元に戻る
-  fx: { transition: "glitch", noise: true, scanlines: false, glitch: true, scare: false }
+  // choice: false で「〇〇がこっちを見ている。どうする？」を止める。true にするか、この項目を消すと元に戻る
+  fx: { transition: "glitch", noise: true, scanlines: false, glitch: true, scare: false, choice: false }
 };
 
 // ---------- 世界観（作品） ----------
