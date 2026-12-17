@@ -2375,6 +2375,8 @@ if (typeof CHARS === 'undefined' || typeof WORLDS === 'undefined' || typeof SITE
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const W = id => WORLDS.find(w => w.id === id);
+/* 「その他」の子は、どのモード・どの一覧でも必ず最後に並ぶ */
+if (typeof CHARS !== 'undefined') CHARS.sort((a, b) => (a.world === 'other') - (b.world === 'other'));
 const C = id => CHARS.find(c => c.id === id);
 const EN = x => x.en || String(x.id || '').toUpperCase();
 const NAV = [['home','HOME','トップ'],['news','NEWS','更新履歴'],['chars','CHARACTER','キャラクター'],['worlds','WORLD','世界観'],['relations','RELATION','関係図'],['talks','TALK','掛け合い'],['gallery','GALLERY','ギャラリー'],['prompts','PROMPT','配布']];
