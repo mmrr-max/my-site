@@ -55,7 +55,7 @@ window.CN_INSTALL = function () {
   pages.home = cnHome;
   Object.keys(pages).forEach(k => { if (k === 'home' || isX(k)) return; const f = pages[k]; pages[k] = (...a) => wrapSecs(f(...a)); });
   { const f = worldPage; worldPage = w => wrapSecs(f(w)); }
-  { const f = charPage; charPage = c => f(c).replace(/<span class="bign">[^<]*<\/span>/, `<span class="bign cnvn">${E(c.name || '')}</span>`).replace(/(<h1>[^<]*)(<\/h1>)/, `$1<span class="cnstamp" aria-hidden="true">${E((c.name || '').replace(/\s/g, '').slice(0, 2))}</span>$2`); }
+  { const f = charPage; charPage = c => f(c).replace(/<span class="bign">[^<]*<\/span>/, `<span class="bign cnvn">${E(c.name || '')}</span>`); }
   { const f = cc; cc = c => f(c).replace('<span class="dots"></span>', '<span class="cnarch" aria-hidden="true"></span>'); }
 
   /* ページ切り替え：格子の扉が閉じて開く */

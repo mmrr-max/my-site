@@ -37,10 +37,10 @@ html.cn:not(.cnx) a{color:var(--cng)}
 #cnnav .cnni a.on::after{content:"";position:absolute;right:-10px;top:50%;width:6px;height:6px;margin-top:-3px;background:var(--cng);transform:rotate(45deg)}
 .cnmb{margin-top:auto!important;margin-bottom:18px!important;cursor:pointer;border-top:1px solid rgba(212,175,106,.25)!important;padding-top:16px!important}
 .cnmb b{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#140808;box-shadow:inset 0 0 0 1px var(--cng);font-size:19px!important}
-#cnmenu{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:20px;background:rgba(20,6,6,.86);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);animation:cnfade .3s both}
+#cnmenu{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:20px;overflow-y:auto;overscroll-behavior:contain;background:rgba(20,6,6,.86);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);animation:cnfade .3s both}
 #cnmenu[hidden]{display:none}
 @keyframes cnfade{from{opacity:0}}
-.cnmi{position:relative;width:min(860px,100%);max-height:calc(100svh - 40px);overflow:auto;padding:44px clamp(18px,4vw,48px) 34px;background:linear-gradient(180deg,#4e0c0c,#260606);box-shadow:inset 0 0 0 1px var(--cng),inset 0 0 0 7px #260606,inset 0 0 0 8px rgba(212,175,106,.45),0 30px 80px rgba(0,0,0,.6);text-align:center;animation:cnpop .45s cubic-bezier(.2,.9,.3,1.2) both}
+.cnmi{position:relative;width:min(860px,100%);margin:auto 0;padding:44px clamp(18px,4vw,48px) 34px;background:linear-gradient(180deg,#4e0c0c,#260606);box-shadow:inset 0 0 0 1px var(--cng),inset 0 0 0 7px #260606,inset 0 0 0 8px rgba(212,175,106,.45),0 30px 80px rgba(0,0,0,.6);text-align:center;animation:cnpop .45s cubic-bezier(.2,.9,.3,1.2) both}
 @keyframes cnpop{from{opacity:0;transform:scale(.92)}}
 .cnmh{margin:0 0 26px}.cnmh b{display:block;font:700 clamp(24px,3.4vw,36px)/1.2 var(--cne);letter-spacing:.14em;color:var(--cng)}.cnmh small{color:#c9a47a;letter-spacing:.3em;font-size:12px}
 .cnmg{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
@@ -409,3 +409,10 @@ html.lite #cnbg .mt1,html.lite #cnbg .mt2,html.lite #cnbg .mn{transform:none!imp
 html.lite .cnzod,html.lite .cnkoi,html.lite .cnkoi svg,html.lite .cnttl{animation:none!important}
 html.lite .cnpond{display:none}
 @media (max-width:860px){html.cn:not(.cnx) .cnzod span{font-size:10px;transform:rotate(var(--a)) translateY(calc(-50cqw - 16px))}html.cn:not(.cnx) .cnpond{height:90px}html.cn:not(.cnx) .cnkoi{width:54px}html.cn:not(.cnx) .cnkoi.k1{width:44px}}
+
+/* 調整：メニュー・今日のうちの子 */
+@media (max-width:860px){.cnmg{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.cnmg a{padding:12px 4px 10px}.cnmg a b{font-size:22px}.cnmg a small{font-size:10px}.cnmi{padding:34px 14px 26px}}
+html.cn:not(.cnx) .today{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important}
+html.cn:not(.cnx) .today .catch{color:#f3e3c3!important;background:rgba(179,34,29,.16)!important;font-size:clamp(15px,1.6vw,19px)!important}
+html.cn:not(.cnx) .today .catch::before{background:linear-gradient(#d4af6a,#d4af6a 70%,transparent)!important}
+html.cn:not(.cnx) .today .tv{border-radius:50% 50% 4px 4px/30% 30% 4px 4px!important}

@@ -424,3 +424,16 @@ html.lite.aq:not(.aqx) .info{background:linear-gradient(160deg,rgba(20,90,140,.6
 @media (prefers-reduced-motion:reduce){
   #aqbg *,html.aq:not(.aqx) .aqk *,html.aq:not(.aqx) .cc *,html.aq:not(.aqx) .cs .vis *{animation:none!important}
 }
+
+/* 立ち絵の上に出る線を消す：光は親に付ける（マスクで光が切れないように） */
+html.aq:not(.aqx) .aqfigs .fg,html.aq:not(.aqx) .aqfigs a:hover .fg{filter:none!important}
+html.aq:not(.aqx) .aqfigs a{filter:drop-shadow(0 0 22px rgba(200,248,255,.45));transition:filter .4s}
+html.aq:not(.aqx) .aqfigs a:hover{filter:drop-shadow(0 0 30px rgba(200,248,255,.8)) brightness(1.06)}
+html.aq:not(.aqx) .cc img.fg,html.aq:not(.aqx) .cc svg.fg{filter:none!important}
+/* 水槽の中に3人が収まるように */
+html.aq:not(.aqx) .aqfigs{padding:0 3% 0 30%!important}
+html.aq:not(.aqx) .aqfigs a{--h:68%;max-width:30%;margin:0 -2%!important}
+html.aq:not(.aqx) .aqfigs a.mid{--h:90%;max-width:40%}
+html.aq:not(.aqx) .aqfigs .fg{max-width:100%;object-fit:contain;object-position:50% 100%}
+html.aq:not(.aqx) .cs .vis .bign{left:12px!important;top:12px!important;bottom:12px!important;opacity:.6}
+@media (max-width:860px){html.aq:not(.aqx) .aqfigs{padding:0!important}html.aq:not(.aqx) .aqfigs a{max-width:36%;margin:0 -4%!important}html.aq:not(.aqx) .aqfigs a.mid{max-width:46%}}
