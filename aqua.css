@@ -431,9 +431,48 @@ html.aq:not(.aqx) .aqfigs a{filter:drop-shadow(0 0 22px rgba(200,248,255,.45));t
 html.aq:not(.aqx) .aqfigs a:hover{filter:drop-shadow(0 0 30px rgba(200,248,255,.8)) brightness(1.06)}
 html.aq:not(.aqx) .cc img.fg,html.aq:not(.aqx) .cc svg.fg{filter:none!important}
 /* 水槽の中に3人が収まるように */
-html.aq:not(.aqx) .aqfigs{padding:0 3% 0 30%!important}
-html.aq:not(.aqx) .aqfigs a{--h:68%;max-width:30%;margin:0 -2%!important}
-html.aq:not(.aqx) .aqfigs a.mid{--h:90%;max-width:40%}
-html.aq:not(.aqx) .aqfigs .fg{max-width:100%;object-fit:contain;object-position:50% 100%}
 html.aq:not(.aqx) .cs .vis .bign{left:12px!important;top:12px!important;bottom:12px!important;opacity:.6}
-@media (max-width:860px){html.aq:not(.aqx) .aqfigs{padding:0!important}html.aq:not(.aqx) .aqfigs a{max-width:36%;margin:0 -4%!important}html.aq:not(.aqx) .aqfigs a.mid{max-width:46%}}
+
+/* 立ち絵を大きく */
+html.aq:not(.aqx) .aqtank{max-width:1720px}
+html.aq:not(.aqx) .aqfigs{height:88%!important;padding:0 3% 0 20%!important}
+html.aq:not(.aqx) .aqfigs a{--h:74%;margin:0 -6%!important}
+html.aq:not(.aqx) .aqfigs a.mid{--h:98%}
+@media (max-width:860px){html.aq:not(.aqx) .aqfigs{height:72%!important;padding:0!important}html.aq:not(.aqx) .aqfigs a{--h:58%;margin:0 -14vw!important}html.aq:not(.aqx) .aqfigs a.mid{--h:78%}}
+
+/* =========================================================
+   軽く・ちらつかないように
+   ・背景をぼかす処理（backdrop-filter）と、色を混ぜる処理（mix-blend-mode）をやめる
+   ・ぼかし（filter: blur）をかけたまま動かすのをやめ、動きは位置と透明度だけにする
+   ・カードごとの常時アニメーションをやめる（マウスを乗せたときだけ）
+   ========================================================= */
+html.aq .hd,html.aq:not(.aqx) .hd,html.aq:not(.aqx) .aqp,html.aq:not(.aqx) .info,html.aq:not(.aqx) .cc .nm{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.aq:not(.aqx) .hd{background:linear-gradient(180deg,rgba(30,120,175,.82),rgba(12,80,130,.78))!important}
+html.aq:not(.aqx) .hd.solid{background:linear-gradient(180deg,rgba(18,96,150,.92),rgba(8,60,104,.9))!important}
+html.aq:not(.aqx) .aqp{background:linear-gradient(155deg,rgba(150,215,245,.26),rgba(60,150,205,.2) 30%,rgba(20,95,150,.3) 60%,rgba(8,50,92,.5))!important}
+html.aq:not(.aqx) .info{background:linear-gradient(155deg,rgba(150,215,245,.28),rgba(40,130,190,.24) 35%,rgba(8,50,92,.55))!important}
+html.aq:not(.aqx) .aqp::before,html.aq:not(.aqx) .info::before,html.aq:not(.aqx) .aqrim,html.aq:not(.aqx) .aqtank::before{animation:none!important}
+#aqbg *,html.aq:not(.aqx) .aqtank *,html.aq:not(.aqx) .cs .vis *{mix-blend-mode:normal!important}
+#aqbg .ry{filter:none!important;background:linear-gradient(90deg,transparent,rgba(225,250,255,.2) 35%,rgba(240,253,255,.32) 50%,rgba(225,250,255,.2) 65%,transparent)!important;-webkit-mask-image:linear-gradient(180deg,#000 10%,transparent 85%);mask-image:linear-gradient(180deg,#000 10%,transparent 85%);background-blend-mode:normal;will-change:transform,opacity;animation-name:aqray2!important}
+@keyframes aqray2{0%{transform:skewX(-5deg);opacity:calc(var(--o) * .45)}100%{transform:skewX(6deg);opacity:var(--o)}}
+#aqbg .cau,#aqbg .cau.c2,html.aq:not(.aqx) .aqcau{filter:none!important;animation:aqcau3 30s linear infinite!important;will-change:transform;background-position:0 0!important}
+#aqbg .cau{inset:-20% -20% auto!important;opacity:.1!important}
+#aqbg .cau.c2{opacity:.07!important;animation-duration:44s!important;animation-direction:reverse!important}
+@keyframes aqcau3{from{transform:translate(0,0)}to{transform:translate(-240px,-120px)}}
+#aqbg .bk{filter:none!important;will-change:transform,opacity}
+#aqbg .sn{will-change:transform}
+#aqbg .jf,html.aq:not(.aqx) .aqjelly{will-change:transform}
+#aqbg .jf{filter:drop-shadow(0 0 14px rgba(190,245,255,.6))!important}
+html.aq:not(.aqx) .aqtank .aqray{filter:none!important;animation:aqray3 9s ease-in-out infinite alternate!important;will-change:transform,opacity}
+@keyframes aqray3{from{transform:translateX(-30px);opacity:.75}to{transform:translateX(30px);opacity:1}}
+html.aq:not(.aqx) .aqcau2{opacity:.12!important;animation-duration:24s!important}
+html.aq:not(.aqx) .aqsnell{filter:none!important;background:radial-gradient(ellipse,rgba(255,255,255,.55),rgba(220,250,255,.18) 45%,transparent 70%)!important;will-change:transform,opacity}
+html.aq:not(.aqx) .aqsurf{animation:none!important}
+html.aq:not(.aqx) .cc::before{animation:none!important;filter:none!important;opacity:.12!important}
+html.aq:not(.aqx) .aqcw::before{animation:none!important}
+html.aq:not(.aqx) .cc:hover .aqcw::before{animation:aqline 4s linear infinite!important}
+html.aq:not(.aqx) .aqsec .sh::after{animation:none!important}
+html.aq:not(.aqx) .sh .e{animation:none!important;background-position:50% 0!important}
+html.aq:not(.aqx) .aqglint b{filter:none!important}
+html.aq:not(.aqx) .aqbub b,html.aq:not(.aqx) .aqvb b,#aqbg>b{box-shadow:none!important;will-change:transform}
+html.aq:not(.aqx) .cs .vis::before{animation:none!important}

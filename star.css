@@ -375,9 +375,5 @@ html.sp:not(.spx) .spfigs .fg,html.sp:not(.spx) .spfigs a:hover .fg{filter:none!
 html.sp:not(.spx) .spfigs a{filter:drop-shadow(0 0 24px rgba(190,180,255,.45)) drop-shadow(0 0 2px rgba(255,255,255,.4));transition:filter .4s}
 html.sp:not(.spx) .spfigs a:hover{filter:drop-shadow(0 0 34px rgba(236,212,154,.7)) brightness(1.08)}
 html.sp:not(.spx) .cc img.fg,html.sp:not(.spx) .cc svg.fg{filter:none!important}
-html.sp:not(.spx) .spfigs a{--h:70%;max-width:30%;margin:0 -2%!important}
-html.sp:not(.spx) .spfigs a.mid{--h:92%;max-width:40%}
-html.sp:not(.spx) .spfigs .fg{max-width:100%;object-fit:contain;object-position:50% 100%}
 /* 大きな英字は枠の内側に */
 html.sp:not(.spx) .cs .vis .bign{left:14px!important;top:14px!important;bottom:14px!important;font-size:clamp(60px,8vw,120px)!important;opacity:.55}
-@media (max-width:860px){html.sp:not(.spx) .spfigs a{max-width:36%;margin:0 -4%!important}html.sp:not(.spx) .spfigs a.mid{max-width:46%}}
