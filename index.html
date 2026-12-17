@@ -28,7 +28,12 @@
 (function () { var on = false; try { on = sessionStorage.getItem('oc-sp') === '1' && sessionStorage.getItem('oc-cy') !== '1' && sessionStorage.getItem('oc-cn') !== '1' && sessionStorage.getItem('oc-aq') !== '1'; } catch (e) {}
   if (!on || window.OC_SIMPLE) return; document.documentElement.classList.add('sp'); try { sessionStorage.removeItem('oc-retro'); } catch (e) {}
   document.write('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Shippori+Mincho:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap"><link rel="stylesheet" href="star.css"><script src="star.js"><\/script>');
-  setTimeout(function () { document.documentElement.classList.add('spok'); }, 3000); })();</script>
+  setTimeout(function () { document.documentElement.classList.add('spok'); }, 3000); })();
+/* ネコウインドウモード：フッターの黒猫を3回なでると入る別の見た目。見た目は neko.css / neko.js */
+(function () { var on = false; try { on = sessionStorage.getItem('oc-nk') === '1' && !['oc-cy', 'oc-cn', 'oc-aq', 'oc-sp'].some(function (k) { return sessionStorage.getItem(k) === '1'; }); } catch (e) {}
+  if (!on || window.OC_SIMPLE) return; document.documentElement.classList.add('nk'); try { sessionStorage.removeItem('oc-retro'); } catch (e) {}
+  document.write('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&family=Playfair+Display:ital,wght@0,700;1,500;1,700;1,800&display=swap"><link rel="stylesheet" href="neko.css"><script src="neko.js"><\/script>');
+  setTimeout(function () { document.documentElement.classList.add('nkok'); }, 3000); })();</script>
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="googlebot" content="noindex, nofollow, noimageindex">
 <title>OC ARCHIVE</title>
@@ -2346,6 +2351,31 @@ html.abyssui:not(.ura):not(.ushi) #aubase{display:block}
 </style>
 <style>
 /* 華モードに入る／出るときの画面 */
+#ftcat{position:absolute;right:max(4vw,16px);top:-34px;width:34px;height:36px;padding:0;border:0;background:none;color:var(--sub);cursor:pointer;opacity:.85;-webkit-tap-highlight-color:transparent}
+#ftcat svg{display:block;width:100%;height:100%;overflow:visible}
+#ftcat .t{transform-origin:92px 80px;animation:ftct 2.4s ease-in-out infinite alternate}
+#ftcat .e{transform-origin:60px 48px;animation:ftce 6s infinite}
+@keyframes ftct{from{transform:rotate(-10deg)}to{transform:rotate(12deg)}}
+@keyframes ftce{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+#ftcat.nkp1{animation:nkp1 .5s}
+@keyframes nkp1{30%{transform:scale(1.2,.85)}60%{transform:scale(.92,1.1)}}
+html.nk #ftcat{color:#fbf6ef;opacity:1}
+.nkov{position:fixed;inset:0;z-index:300;overflow:hidden;background:rgba(251,246,239,0);animation:nkovbg .5s forwards}
+@keyframes nkovbg{to{background:rgba(251,246,239,.97)}}
+.nkovp i{position:absolute;width:40px;height:40px;fill:#1b1820;opacity:0;rotate:90deg;animation:nkovp .4s calc(var(--i) * .07s) ease-out forwards}
+.nkovp svg{width:100%;height:100%}
+@keyframes nkovp{from{opacity:0;transform:scale(.3)}to{opacity:.12;transform:scale(1)}}
+.nkovw{position:absolute;left:50%;top:50%;width:min(360px,82vw);translate:-50% -50%;border-radius:20px;background:#fff;box-shadow:0 0 0 3px #1b1820,9px 10px 0 #1b1820;animation:nkovw .7s .3s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes nkovw{from{transform:scale(.4);opacity:0}}
+.nkovw>i{position:absolute;top:-22px;width:48px;height:36px;background:#1b1820;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.nkovw>i.l{left:36px;rotate:-12deg}.nkovw>i.r{right:36px;rotate:12deg}
+.nkovt{display:flex;justify-content:flex-end;gap:8px;height:42px;padding:0 16px;align-items:center;background:#1b1820;border-radius:20px 20px 0 0}
+.nkovt span{width:13px;height:13px;border-radius:50%;background:#e8a5b4}.nkovt span:nth-child(2){background:#c9a46a}.nkovt span:nth-child(3){background:#9fc7b5}
+.nkovb{padding:20px 20px 26px;text-align:center}
+.nkovb svg{width:110px;height:auto;animation:nkovc 1s .8s ease-in-out both}
+@keyframes nkovc{0%{transform:translateY(30px);opacity:0}60%{transform:translateY(-8px);opacity:1}100%{transform:none}}
+.nkovb p{margin:8px 0 2px;font:italic 800 40px/1 "Playfair Display","Cormorant Garamond",serif;color:#1b1820}
+.nkovb small{font:500 13px "Zen Maru Gothic",sans-serif;letter-spacing:.2em;color:#857a8f}
 .spov{position:fixed;inset:0;z-index:300;overflow:hidden;background:rgba(3,3,16,0);animation:spovbg .8s forwards}
 @keyframes spovbg{to{background:radial-gradient(ellipse at 50% 40%,#1a1450,#04051a 70%)}}
 .spovs b{position:absolute;width:var(--s);height:var(--s);border-radius:50%;background:#fff;box-shadow:0 0 6px #dfe6ff;opacity:0;animation:spovs 1.4s var(--d) ease-out forwards}
@@ -2870,6 +2900,7 @@ const ACHS = [
   ['collapse', '崩壊観測者', '壊れかけた世界を観測した', '検索欄に、こわれる言葉を……'],
   ['china', '華の門', '華やかな門をくぐった', '足もとの署名を、縁起のいい数だけ……'],
   ['aqua', '深い青', '水底のアーカイブに潜った', '月を、潮が満ちるまで……'],
+  ['neko', '黒猫のともだち', '黒猫に窓をあけてもらった', 'フッターのすみっこで、だれかが見てる……'],
   ['space', '星を数えるひと', '星の海に浮かんだ', '検索欄に、夜空の言葉を……'],
   ['word', 'ひみつの言葉', '秘密の言葉で検索した', '検索窓に、気持ちを打ち込む'],
   ['shadow', 'こっち側', '診断で、いないはずの子が出た', 'いちばん最後の答えだけを'],
@@ -3137,6 +3168,9 @@ const TRACKS = {
     bass: {steps: [0, 2, 3, 4, 6, 7], notes: [[33, 45, 33, 33, 45, 33], [29, 41, 29, 29, 41, 29], [26, 38, 26, 26, 38, 26], [28, 40, 28, 28, 40, 28]]}, drum: [2, 6],
     mel: [81, 0, 0, 0, 79, 0, 76, 0, 0, 0, 77, 0, 76, 0, 72, 0, 74, 0, 0, 0, 76, 0, 77, 0, 76, 0, 0, 0, 68, 0, 0, 0], melInst: 'synth', melVol: .075, melLen: .5},
   /* 華モード：箏（こと）の爪弾きと、二胡のような旋律。五音音階 */
+  neko: {name: '黒猫のワルツ', spb: .3, chords: [[57, 64, 69, 72], [53, 60, 65, 69], [55, 62, 67, 71], [52, 59, 64, 68]], arp: [0, 2, 3, 2, 1, 3], arpInst: 'box', arpVol: .055,
+    hit: {steps: [0], inst: 'pad', vol: .016, len: 1.6},
+    mel: [81, 0, 84, 0, 83, 81, 79, 0, 0, 0, 77, 0, 76, 0, 77, 79, 81, 0, 0, 0, 76, 0, 79, 0, 77, 0, 76, 74, 76, 0, 0, 0], melInst: 'bell', melVol: .05},
   space: {name: '星図のワルツ', spb: .36, chords: [[52, 59, 63, 66, 71], [48, 55, 59, 64, 67], [45, 52, 57, 60, 64], [47, 54, 59, 63, 66]], arp: [0, 2, 4, 1, 3, 4, 2, 3], arpInst: 'box', arpVol: .055, detune: true, twinkle: .14,
     hit: {steps: [0], inst: 'pad', vol: .02, len: 2.9},
     mel: [83, 0, 0, 0, 0, 0, 81, 0, 79, 0, 0, 0, 78, 0, 0, 0, 76, 0, 0, 78, 79, 0, 0, 0, 83, 0, 81, 0, 0, 0, 0, 0], melInst: 'bell', melVol: .045},
@@ -3151,7 +3185,7 @@ const BGM = {on: false, ctx: null, el: null, timer: null, step: 0, next: 0, out:
 function bgmWant() {
   if (BGM.force && TRACKS[BGM.force]) return BGM.force;
   const R = document.documentElement.classList, h = location.hash.slice(1) || 'home';
-  if (h === 'abyss' || h === 'shino') return 'abyss'; if (h === 'radio' && radioOpen()) return 'radio'; if (R.contains('cy') && !R.contains('cyx')) return 'collapse'; if (R.contains('cn') && !R.contains('cnx')) return 'china'; if (R.contains('aq') && !R.contains('aqx')) return 'aqua'; if (R.contains('sp') && !R.contains('spx')) return 'space'; if (R.contains('ura')) return 'ura'; if (R.contains('ushi')) return 'ushi'; if (R.contains('abyssui') && h === 'home') return 'abyss'; if (R.contains('retro')) return 'retro'; if (R.contains('gold')) return 'gold';
+  if (h === 'abyss' || h === 'shino') return 'abyss'; if (h === 'radio' && radioOpen()) return 'radio'; if (R.contains('cy') && !R.contains('cyx')) return 'collapse'; if (R.contains('cn') && !R.contains('cnx')) return 'china'; if (R.contains('aq') && !R.contains('aqx')) return 'aqua'; if (R.contains('sp') && !R.contains('spx')) return 'space'; if (R.contains('nk') && !R.contains('nkx')) return 'neko'; if (R.contains('ura')) return 'ura'; if (R.contains('ushi')) return 'ushi'; if (R.contains('abyssui') && h === 'home') return 'abyss'; if (R.contains('retro')) return 'retro'; if (R.contains('gold')) return 'gold';
   let w = null; if (h.startsWith('c-')) w = W((C(h.slice(2)) || {}).world); else if (h.startsWith('w-')) w = W(h.slice(2));
   const k = w && (w.bgm || w.id); return TRACKS[k] ? k : 'main';
 }
@@ -5605,7 +5639,7 @@ document.addEventListener('click', e => { if (e.target.closest('[data-simple]'))
 let cyBusy = false;
 function cyGo(on) {
   if (cyBusy) return; if (window.OC_SIMPLE) { toast('シンプル表示のあいだは使えません'); return; }
-  const go = () => { try { if (on) { sessionStorage.setItem('oc-cy', '1'); sessionStorage.removeItem('oc-cn'); sessionStorage.removeItem('oc-aq'); sessionStorage.removeItem('oc-sp'); sessionStorage.removeItem('oc-retro'); sessionStorage.removeItem('oc-cytabs'); } else sessionStorage.removeItem('oc-cy'); } catch (e) {} location.reload(); };
+  const go = () => { try { if (on) { sessionStorage.setItem('oc-cy', '1'); sessionStorage.removeItem('oc-cn'); sessionStorage.removeItem('oc-aq'); sessionStorage.removeItem('oc-sp'); sessionStorage.removeItem('oc-nk'); sessionStorage.removeItem('oc-retro'); sessionStorage.removeItem('oc-cytabs'); } else sessionStorage.removeItem('oc-cy'); } catch (e) {} location.reload(); };
   if (calm) { go(); return; }
   cyBusy = true; const o = document.createElement('div'); o.className = 'cyov' + (on ? '' : ' off'); o.setAttribute('aria-hidden', 'true');
   if (on) {
@@ -5632,7 +5666,7 @@ document.addEventListener('input', e => { if (!e.target.matches || !e.target.mat
 let cnBusy = false;
 function cnGo(on) {
   if (cnBusy) return; if (window.OC_SIMPLE) { toast('シンプル表示のあいだは使えません'); return; }
-  const go = () => { try { if (on) { sessionStorage.setItem('oc-cn', '1'); sessionStorage.removeItem('oc-cy'); sessionStorage.removeItem('oc-aq'); sessionStorage.removeItem('oc-sp'); sessionStorage.removeItem('oc-retro'); } else sessionStorage.removeItem('oc-cn'); } catch (e) {} location.reload(); };
+  const go = () => { try { if (on) { sessionStorage.setItem('oc-cn', '1'); sessionStorage.removeItem('oc-cy'); sessionStorage.removeItem('oc-aq'); sessionStorage.removeItem('oc-sp'); sessionStorage.removeItem('oc-nk'); sessionStorage.removeItem('oc-retro'); } else sessionStorage.removeItem('oc-cn'); } catch (e) {} location.reload(); };
   if (calm) { go(); return; }
   cnBusy = true; const o = document.createElement('div'); o.className = 'cnov' + (on ? '' : ' off'); o.setAttribute('aria-hidden', 'true');
   o.innerHTML = on ? `<i class="l"></i><i class="r"></i><div class="cnovc"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" pathLength="1"/></svg><b>華</b><p>${esc(SITE.en || SITE.title)}</p></div>` : `<i class="l"></i><i class="r"></i><div class="cnovc"><p>またのお越しを</p></div>`;
@@ -5648,7 +5682,7 @@ function cnGo(on) {
 let aqBusy = false;
 function aqGo(on) {
   if (aqBusy) return; if (window.OC_SIMPLE) { toast('シンプル表示のあいだは使えません'); return; }
-  const go = () => { try { if (on) { sessionStorage.setItem('oc-aq', '1'); sessionStorage.removeItem('oc-cy'); sessionStorage.removeItem('oc-cn'); sessionStorage.removeItem('oc-sp'); sessionStorage.removeItem('oc-retro'); } else sessionStorage.removeItem('oc-aq'); } catch (e) {} location.reload(); };
+  const go = () => { try { if (on) { sessionStorage.setItem('oc-aq', '1'); sessionStorage.removeItem('oc-cy'); sessionStorage.removeItem('oc-cn'); sessionStorage.removeItem('oc-sp'); sessionStorage.removeItem('oc-nk'); sessionStorage.removeItem('oc-retro'); } else sessionStorage.removeItem('oc-aq'); } catch (e) {} location.reload(); };
   if (calm) { go(); return; }
   aqBusy = true; const o = document.createElement('div'); o.className = 'aqov' + (on ? '' : ' off'); o.setAttribute('aria-hidden', 'true');
   const bub = Array.from({length: 26}, () => `<b style="left:${(Math.random() * 100).toFixed(1)}%;--s:${(5 + Math.random() * 22).toFixed(0)}px;--d:${(Math.random() * 1.2).toFixed(2)}s;--t:${(1.4 + Math.random() * 1.4).toFixed(2)}s"></b>`).join('');
@@ -5665,7 +5699,7 @@ function aqGo(on) {
 let spBusy = false;
 function spGo(on) {
   if (spBusy) return; if (window.OC_SIMPLE) { toast('シンプル表示のあいだは使えません'); return; }
-  const go = () => { try { if (on) { sessionStorage.setItem('oc-sp', '1'); ['oc-cy', 'oc-cn', 'oc-aq', 'oc-retro'].forEach(k => sessionStorage.removeItem(k)); } else sessionStorage.removeItem('oc-sp'); } catch (e) {} location.reload(); };
+  const go = () => { try { if (on) { sessionStorage.setItem('oc-sp', '1'); ['oc-cy', 'oc-cn', 'oc-aq', 'oc-nk', 'oc-retro'].forEach(k => sessionStorage.removeItem(k)); } else sessionStorage.removeItem('oc-sp'); } catch (e) {} location.reload(); };
   if (calm) { go(); return; }
   spBusy = true; const o = document.createElement('div'); o.className = 'spov' + (on ? '' : ' off'); o.setAttribute('aria-hidden', 'true');
   const st = Array.from({length: 70}, () => `<b style="left:${(Math.random() * 100).toFixed(1)}%;top:${(Math.random() * 100).toFixed(1)}%;--s:${(1 + Math.random() * 2.6).toFixed(1)}px;--d:${(Math.random() * 1.2).toFixed(2)}s"></b>`).join('');
@@ -5679,6 +5713,25 @@ document.addEventListener('input', e => { if (!e.target.matches || !e.target.mat
   if (/^(stargaze|ほしぞら|星空)$/.test(v)) { e.target.value = ''; e.target.dispatchEvent(new Event('input', {bubbles: true})); e.target.blur(); spGo(!ROOT.classList.contains('sp')); } });
 { let kb = ''; addEventListener('keydown', e => { if (e.ctrlKey || e.metaKey || e.altKey || !e.key || e.key.length !== 1 || /^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName || '')) return;
   kb = (kb + e.key.toLowerCase()).slice(-5); if (kb === 'stars') { kb = ''; spGo(!ROOT.classList.contains('sp')); } }); }
+
+/* ---- ネコウインドウモードへの出入り（フッターのすみの黒猫を3秒以内に3回なでる） ---- */
+let nkBusy = false;
+function nkGo(on) {
+  if (nkBusy) return; if (window.OC_SIMPLE) { toast('シンプル表示のあいだは使えません'); return; }
+  const go = () => { try { if (on) { sessionStorage.setItem('oc-nk', '1'); ['oc-cy', 'oc-cn', 'oc-aq', 'oc-sp', 'oc-retro'].forEach(k => sessionStorage.removeItem(k)); } else sessionStorage.removeItem('oc-nk'); } catch (e) {} location.reload(); };
+  if (calm) { go(); return; }
+  nkBusy = true; const o = document.createElement('div'); o.className = 'nkov' + (on ? '' : ' off'); o.setAttribute('aria-hidden', 'true');
+  const paw = '<svg viewBox="0 0 24 24"><ellipse cx="12" cy="16" rx="5.2" ry="4.4"/><ellipse cx="5.6" cy="10" rx="2.2" ry="2.8"/><ellipse cx="9.6" cy="6" rx="2.2" ry="2.9"/><ellipse cx="14.4" cy="6" rx="2.2" ry="2.9"/><ellipse cx="18.4" cy="10" rx="2.2" ry="2.8"/></svg>';
+  o.innerHTML = `<div class="nkovp">${Array.from({length: 14}, (_, i) => `<i style="--i:${i};left:${4 + (i % 7) * 14}%;top:${i < 7 ? 30 + (i % 2) * 8 : 62 + (i % 2) * 8}%">${paw}</i>`).join('')}</div><div class="nkovw"><i class="l"></i><i class="r"></i><div class="nkovt"><span></span><span></span><span></span></div><div class="nkovb"><svg viewBox="0 0 120 130"><path d="M78 116C102 116 112 98 104 80 100 72 92 72 92 80" fill="none" stroke="#1b1820" stroke-width="7" stroke-linecap="round"/><path d="M30 124C24 96 30 72 44 62 36 52 34 40 36 26L46 38C52 34 68 34 74 38L84 26C86 40 84 52 76 62 90 72 96 96 90 124Z" fill="#1b1820"/><ellipse cx="50" cy="48" rx="4.6" ry="5.4" fill="#f3d27a"/><ellipse cx="70" cy="48" rx="4.6" ry="5.4" fill="#f3d27a"/><path d="M42 70C52 76 68 76 78 70" fill="none" stroke="#c9a46a" stroke-width="3"/><circle cx="60" cy="76" r="4.2" fill="#c9a46a"/></svg><p>${on ? 'にゃ。' : 'またね。'}</p><small>${on ? 'ねこの窓をひらきます' : 'もとの世界にもどります'}</small></div></div>`;
+  document.body.appendChild(o); document.documentElement.style.overflow = 'hidden';
+  if (on) { sfx([[79, .1], [84, .1], [88, .1], [91, .3]], 'triangle'); setTimeout(go, 2300); }
+  else { sfx([[91, .1], [88, .1], [84, .1], [79, .3]], 'triangle'); setTimeout(go, 1700); }
+}
+{ const ft = document.querySelector('.ft'); if (ft && !document.getElementById('ftcat')) ft.insertAdjacentHTML('beforeend', '<button id="ftcat" type="button" aria-label="黒猫"><svg viewBox="0 0 120 130" aria-hidden="true"><path class="t" d="M78 116C102 116 112 98 104 80 100 72 92 72 92 80" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/><path d="M30 124C24 96 30 72 44 62 36 52 34 40 36 26L46 38C52 34 68 34 74 38L84 26C86 40 84 52 76 62 90 72 96 96 90 124Z" fill="currentColor"/><g class="e"><ellipse cx="50" cy="48" rx="4.4" ry="5.2" fill="#f3d27a"/><ellipse cx="70" cy="48" rx="4.4" ry="5.2" fill="#f3d27a"/></g></svg></button>');
+  let n = 0, t0 = 0; document.addEventListener('click', e => { const c = e.target.closest('#ftcat'); if (!c) return; const t = Date.now(); if (t - t0 > 3000) { n = 0; t0 = t; } n++;
+    if (!calm) { c.classList.remove('nkp1'); void c.offsetWidth; c.classList.add('nkp1'); }
+    if (n === 1) toast('……にゃ？'); if (n === 2) toast('ごろごろ……');
+    if (n >= 3) { n = 0; nkGo(!ROOT.classList.contains('nk')); } }); }
 
 const pages = {radio: radioPage, shino: shinoPage, diary: diaryPage, countdown: countdownPage, gacha: gachaPage, omikuji: kujiPage, mail: mailPage, debug: debugPage, abyss: abyssPage, favs: favsPage, collection: collectionPage, shindan: shindanPage, home, news: newsPage, talks: talksPage, chars: charsPage, worlds: worldsPage, relations: relPage, gallery: galPage, prompts: promptsPage, about: aboutPage, birthdays: birthdaysPage, compare: comparePage, secret: secretPage};
 let isHome = true, routed = false;
@@ -5905,6 +5958,7 @@ if (ROOT.classList.contains('cy') && window.CY_INSTALL) { try { eval('(' + windo
 if (ROOT.classList.contains('cn') && window.CN_INSTALL) { try { eval('(' + window.CN_INSTALL + ')()'); } catch (e) { console.error(e); ROOT.classList.add('cnok'); } }
 if (ROOT.classList.contains('aq') && window.AQ_INSTALL) { try { eval('(' + window.AQ_INSTALL + ')()'); } catch (e) { console.error(e); ROOT.classList.add('aqok'); } }
 if (ROOT.classList.contains('sp') && window.SP_INSTALL) { try { eval('(' + window.SP_INSTALL + ')()'); } catch (e) { console.error(e); ROOT.classList.add('spok'); } }
+if (ROOT.classList.contains('nk') && window.NK_INSTALL) { try { eval('(' + window.NK_INSTALL + ')()'); } catch (e) { console.error(e); ROOT.classList.add('nkok'); } }
 route();
 }
 </script>
