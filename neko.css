@@ -20,7 +20,7 @@ html.nk:not(.nkx) a{color:#b0607a}
 /* 歩く猫・肉球・ハート */
 .nkwalker{position:fixed;bottom:4px;left:-140px;z-index:60;width:110px;pointer-events:none;animation:nkwalk 16s linear forwards}
 .nkwalker.rv{left:auto;right:-140px;animation-name:nkwalkr}
-.nkwalker.rv svg{transform:scaleX(-1)}
+.nkwalker svg{transform:scaleX(-1)}.nkwalker.rv svg{transform:none}
 .nkwalker svg{display:block;width:100%}
 .nkwalker .lg{animation:nkleg .5s ease-in-out infinite alternate;transform-origin:50% 46px}
 .nkwalker .lg2{animation:nkleg .5s ease-in-out infinite alternate-reverse;transform-origin:50% 46px}
@@ -358,3 +358,9 @@ html.nk:not(.nkx) .cc::before{left:0;right:0;top:0}
 html.nk:not(.nkx) .nkk{max-width:1340px}
 @media (max-width:860px){html.nk:not(.nkx) .nkk{max-width:none}}
 html.nk:not(.nkx) .hd{z-index:100!important}
+
+/* 世界の丸：耳は丸のうしろに（ふち線の内側に収める） */
+html.nk:not(.nkx) .nkfold{isolation:isolate}
+html.nk:not(.nkx) .nkfold .nkear{z-index:-1;top:-8px}
+/* タブの下の線が切れないように */
+html.nk:not(.nkx) .tabs{padding:6px 6px 10px!important}
