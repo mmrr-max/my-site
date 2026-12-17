@@ -18,7 +18,17 @@
 (function () { var on = false; try { on = sessionStorage.getItem('oc-cn') === '1' && sessionStorage.getItem('oc-cy') !== '1'; } catch (e) {}
   if (!on || window.OC_SIMPLE) return; document.documentElement.classList.add('cn'); try { sessionStorage.removeItem('oc-retro'); } catch (e) {}
   document.write('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@400;700;900&family=Yuji+Syuku&family=Cinzel:wght@500;700&display=swap"><link rel="stylesheet" href="china.css"><script src="china.js"><\/script>');
-  setTimeout(function () { document.documentElement.classList.add('cnok'); }, 3000); })();</script>
+  setTimeout(function () { document.documentElement.classList.add('cnok'); }, 3000); })();
+/* 水槽モード：フッターの月齢を5回タップで入る別の見た目。見た目は aqua.css / aqua.js */
+(function () { var on = false; try { on = sessionStorage.getItem('oc-aq') === '1' && sessionStorage.getItem('oc-cy') !== '1' && sessionStorage.getItem('oc-cn') !== '1'; } catch (e) {}
+  if (!on || window.OC_SIMPLE) return; document.documentElement.classList.add('aq'); try { sessionStorage.removeItem('oc-retro'); } catch (e) {}
+  document.write('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&display=swap"><link rel="stylesheet" href="aqua.css"><script src="aqua.js"><\/script>');
+  setTimeout(function () { document.documentElement.classList.add('aqok'); }, 3000); })();
+/* 星空モード：検索欄に「ほしぞら」で入る別の見た目。見た目は star.css / star.js */
+(function () { var on = false; try { on = sessionStorage.getItem('oc-sp') === '1' && sessionStorage.getItem('oc-cy') !== '1' && sessionStorage.getItem('oc-cn') !== '1' && sessionStorage.getItem('oc-aq') !== '1'; } catch (e) {}
+  if (!on || window.OC_SIMPLE) return; document.documentElement.classList.add('sp'); try { sessionStorage.removeItem('oc-retro'); } catch (e) {}
+  document.write('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Shippori+Mincho:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap"><link rel="stylesheet" href="star.css"><script src="star.js"><\/script>');
+  setTimeout(function () { document.documentElement.classList.add('spok'); }, 3000); })();</script>
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="googlebot" content="noindex, nofollow, noimageindex">
 <title>OC ARCHIVE</title>
@@ -1651,8 +1661,8 @@ html.fri13 #drain{opacity:.45!important}
 @keyframes svp{50%{translate:0 -6px;box-shadow:0 0 22px #6fb8ff,0 0 44px rgba(111,184,255,.7)}}
 .savew{position:fixed;inset:0;z-index:94;display:grid;place-items:center;padding:16px;background:rgba(0,0,0,.6);animation:mmin .2s both}
 .savew.out{animation:mmout .3s both}
-.sw{width:min(440px,100%);padding:20px 22px;background:linear-gradient(#141a3a,#0a0d22);border:3px solid #fff;border-radius:8px;box-shadow:0 0 0 3px #1a2050,0 14px 40px rgba(0,0,0,.6);color:#fff;font-family:"DotGothic16","Zen Kaku Gothic New",sans-serif}
-.sw h3{margin:0 0 12px;font-size:18px;letter-spacing:.2em;text-align:center}
+.savew .sw{width:min(440px,100%);padding:20px 22px;background:linear-gradient(#141a3a,#0a0d22);border:3px solid #fff;border-radius:8px;box-shadow:0 0 0 3px #1a2050,0 14px 40px rgba(0,0,0,.6);color:#fff;font-family:"DotGothic16","Zen Kaku Gothic New",sans-serif}
+.savew .sw h3{margin:0 0 12px;font-size:18px;letter-spacing:.2em;text-align:center}
 .sv-slot{padding:12px 14px;border:2px solid #6fb8ff;border-radius:6px;background:rgba(111,184,255,.08);display:grid;gap:6px}
 .sl1{display:flex;gap:12px;align-items:baseline}
 .sl1 b{color:#6fb8ff}.sl1 span{flex:1;font-size:17px}.sl1 em{font-style:normal;color:#ffe066}
@@ -2336,6 +2346,41 @@ html.abyssui:not(.ura):not(.ushi) #aubase{display:block}
 </style>
 <style>
 /* 華モードに入る／出るときの画面 */
+.spov{position:fixed;inset:0;z-index:300;overflow:hidden;background:rgba(3,3,16,0);animation:spovbg .8s forwards}
+@keyframes spovbg{to{background:radial-gradient(ellipse at 50% 40%,#1a1450,#04051a 70%)}}
+.spovs b{position:absolute;width:var(--s);height:var(--s);border-radius:50%;background:#fff;box-shadow:0 0 6px #dfe6ff;opacity:0;animation:spovs 1.4s var(--d) ease-out forwards}
+@keyframes spovs{0%{opacity:0;transform:scale(0)}50%{opacity:1;transform:scale(1.6)}100%{opacity:.8;transform:scale(1)}}
+.spovc{position:absolute;left:50%;top:46%;width:min(60vw,360px);height:min(60vw,360px);translate:-50% -50%;overflow:visible}
+.spovc polygon{fill:none;stroke:#ecd49a;stroke-width:.4;stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 2px #ecd49a);animation:spovl 1.4s .5s ease-in-out forwards}
+.spovc circle{fill:#fff;filter:drop-shadow(0 0 2px #fff);opacity:0;animation:spovs .5s calc(.4s + var(--i) * .12s) ease-out forwards}
+@keyframes spovl{to{stroke-dashoffset:0}}
+.spovf{position:absolute;left:50%;top:46%;width:10px;height:10px;margin:-5px;border-radius:50%;background:#fff;opacity:0}
+.spov.fl .spovf{animation:spovf .6s ease-in forwards}
+@keyframes spovf{0%{opacity:1;transform:scale(1)}100%{opacity:1;transform:scale(400)}}
+.spovt{position:absolute;left:0;right:0;bottom:16%;text-align:center;color:#fff1c9;opacity:0;animation:spovt 1s .9s forwards}
+.spovt p{margin:0;font:400 clamp(36px,7vw,80px)/1 "Marcellus","Cinzel",serif;letter-spacing:.3em;text-shadow:0 0 30px rgba(236,212,154,.8)}
+.spovt small{font:500 14px "Zen Kaku Gothic New",sans-serif;letter-spacing:.6em;color:#a2a9d6}
+@keyframes spovt{from{opacity:0;filter:blur(8px)}to{opacity:1;filter:none}}
+.spov.off .spovt{animation-delay:.2s}.spov.off .spovc polygon{animation-delay:0s;animation-duration:.8s}
+.aqov{position:fixed;inset:0;z-index:300;overflow:hidden;pointer-events:all;background:rgba(2,12,28,0);animation:aqovbg .6s forwards}
+@keyframes aqovbg{to{background:rgba(2,12,28,.5)}}
+.aqovw{position:absolute;left:0;right:0;top:100%;height:110%;animation:aqovup 1.6s .15s cubic-bezier(.6,0,.3,1) forwards}
+.aqovw i{position:absolute;inset:0;background:linear-gradient(180deg,#1a93c6,#0a5383 30%,#04203f 75%,#020c1c)}
+.aqovw svg{position:absolute;left:0;top:-58px;width:200%;height:60px;fill:#1a93c6;animation:aqovwv 1.2s linear infinite}
+.aqovw svg.b2{top:-46px;fill:rgba(160,230,255,.45);animation-duration:1.9s;animation-direction:reverse}
+@keyframes aqovup{to{transform:translateY(-100%)}}
+@keyframes aqovwv{to{transform:translateX(-50%)}}
+.aqovb b{position:absolute;bottom:-40px;left:var(--l,50%);width:var(--s);height:var(--s);border-radius:50%;border:1px solid rgba(230,250,255,.85);background:radial-gradient(circle at 32% 30%,#fff 0 12%,rgba(190,240,255,.15) 40%,transparent 70%);animation:aqovb var(--t) calc(.6s + var(--d)) ease-in both}
+@keyframes aqovb{from{transform:translateY(0);opacity:0}15%{opacity:1}to{transform:translateY(-115vh);opacity:.3}}
+.aqovc{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:#e9fbff;opacity:0;animation:aqovc 1.2s 1s forwards}
+.aqovc p{margin:0;font:italic 600 clamp(54px,10vw,120px)/1 "Cormorant Garamond","Cinzel",serif;letter-spacing:.2em;text-shadow:0 0 40px rgba(127,232,255,.8)}
+.aqovc small{font:500 15px "Zen Kaku Gothic New",sans-serif;letter-spacing:.6em;color:#a7d7ea}
+@keyframes aqovc{from{opacity:0;filter:blur(10px);transform:translateY(20px)}to{opacity:1;filter:none;transform:none}}
+.aqov.off .aqovw{top:0;transform:none;animation:aqovdown 1.4s .2s cubic-bezier(.5,0,.4,1) forwards}
+@keyframes aqovdown{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.aqov.off .aqovc{animation-delay:.6s}
+#ftmoon.aqp1{animation:aqp1 .7s}
+@keyframes aqp1{0%{box-shadow:0 0 0 0 rgba(127,232,255,.8);border-radius:999px}100%{box-shadow:0 0 0 18px rgba(127,232,255,0);border-radius:999px}}
 .cnov{position:fixed;inset:0;z-index:300;display:grid;place-items:center;overflow:hidden;background:rgba(18,6,6,.0);animation:cnovbg .5s forwards}
 @keyframes cnovbg{to{background:rgba(18,6,6,.92)}}
 .cnov>i{position:absolute;top:0;bottom:0;width:50.5%;background-color:#7a1414;background-image:repeating-linear-gradient(0deg,transparent 0 36px,rgba(212,175,106,.5) 36px 38px),repeating-linear-gradient(90deg,transparent 0 36px,rgba(212,175,106,.5) 36px 38px);box-shadow:inset 0 0 0 6px #d4af6a,inset 0 0 0 10px #3a0808,inset 0 0 80px rgba(0,0,0,.6);transition:transform .7s cubic-bezier(.7,0,.3,1)}
@@ -2824,6 +2869,8 @@ const ACHS = [
   ['retro', 'ドット絵の世界', '秘密のコマンドを入力した', '↑↑↓↓……'],
   ['collapse', '崩壊観測者', '壊れかけた世界を観測した', '検索欄に、こわれる言葉を……'],
   ['china', '華の門', '華やかな門をくぐった', '足もとの署名を、縁起のいい数だけ……'],
+  ['aqua', '深い青', '水底のアーカイブに潜った', '月を、潮が満ちるまで……'],
+  ['space', '星を数えるひと', '星の海に浮かんだ', '検索欄に、夜空の言葉を……'],
   ['word', 'ひみつの言葉', '秘密の言葉で検索した', '検索窓に、気持ちを打ち込む'],
   ['shadow', 'こっち側', '診断で、いないはずの子が出た', 'いちばん最後の答えだけを'],
   ['pair', 'ふたりだけの', '特別な組み合わせを比べた', 'あのふたりを、並べてみる'],
@@ -3090,6 +3137,12 @@ const TRACKS = {
     bass: {steps: [0, 2, 3, 4, 6, 7], notes: [[33, 45, 33, 33, 45, 33], [29, 41, 29, 29, 41, 29], [26, 38, 26, 26, 38, 26], [28, 40, 28, 28, 40, 28]]}, drum: [2, 6],
     mel: [81, 0, 0, 0, 79, 0, 76, 0, 0, 0, 77, 0, 76, 0, 72, 0, 74, 0, 0, 0, 76, 0, 77, 0, 76, 0, 0, 0, 68, 0, 0, 0], melInst: 'synth', melVol: .075, melLen: .5},
   /* 華モード：箏（こと）の爪弾きと、二胡のような旋律。五音音階 */
+  space: {name: '星図のワルツ', spb: .36, chords: [[52, 59, 63, 66, 71], [48, 55, 59, 64, 67], [45, 52, 57, 60, 64], [47, 54, 59, 63, 66]], arp: [0, 2, 4, 1, 3, 4, 2, 3], arpInst: 'box', arpVol: .055, detune: true, twinkle: .14,
+    hit: {steps: [0], inst: 'pad', vol: .02, len: 2.9},
+    mel: [83, 0, 0, 0, 0, 0, 81, 0, 79, 0, 0, 0, 78, 0, 0, 0, 76, 0, 0, 78, 79, 0, 0, 0, 83, 0, 81, 0, 0, 0, 0, 0], melInst: 'bell', melVol: .045},
+  aqua: {name: '水底の子守歌', spb: .42, chords: [[50, 57, 61, 64, 69], [47, 54, 57, 62, 66], [43, 50, 55, 59, 64], [45, 52, 57, 61, 64]], arp: [0, 2, 4, 3, 1, 4, 2, 3], arpInst: 'glass', arpVol: .06, detune: true, drop: .18,
+    hit: {steps: [0], inst: 'pad', vol: .022, len: 3.4},
+    mel: [81, 0, 0, 0, 78, 0, 76, 0, 78, 0, 0, 0, 73, 0, 0, 0, 74, 0, 76, 0, 78, 0, 0, 81, 76, 0, 0, 0, 0, 0, 0, 0], melInst: 'bell', melVol: .045},
   china: {name: '華の調べ', spb: .27, chords: [[50, 57, 62, 66], [47, 54, 59, 62], [45, 52, 57, 64], [43, 50, 55, 59]], arp: [0, 1, 2, 3, -1, 2, -1, 1], arpInst: 'zheng', arpVol: .1,
     bass: {steps: [0], notes: [[38], [35], [33], [31]]}, wood: [2, 6],
     mel: [78, 0, 0, 76, 74, 0, 71, 0, 74, 0, 76, 0, 78, 0, 0, 0, 81, 0, 0, 78, 76, 0, 74, 0, 76, 0, 0, 0, 0, 0, 0, 0], melInst: 'erhu', melVol: .07, melLen: .9},
@@ -3098,7 +3151,7 @@ const BGM = {on: false, ctx: null, el: null, timer: null, step: 0, next: 0, out:
 function bgmWant() {
   if (BGM.force && TRACKS[BGM.force]) return BGM.force;
   const R = document.documentElement.classList, h = location.hash.slice(1) || 'home';
-  if (h === 'abyss' || h === 'shino') return 'abyss'; if (h === 'radio' && radioOpen()) return 'radio'; if (R.contains('cy') && !R.contains('cyx')) return 'collapse'; if (R.contains('cn') && !R.contains('cnx')) return 'china'; if (R.contains('ura')) return 'ura'; if (R.contains('ushi')) return 'ushi'; if (R.contains('abyssui') && h === 'home') return 'abyss'; if (R.contains('retro')) return 'retro'; if (R.contains('gold')) return 'gold';
+  if (h === 'abyss' || h === 'shino') return 'abyss'; if (h === 'radio' && radioOpen()) return 'radio'; if (R.contains('cy') && !R.contains('cyx')) return 'collapse'; if (R.contains('cn') && !R.contains('cnx')) return 'china'; if (R.contains('aq') && !R.contains('aqx')) return 'aqua'; if (R.contains('sp') && !R.contains('spx')) return 'space'; if (R.contains('ura')) return 'ura'; if (R.contains('ushi')) return 'ushi'; if (R.contains('abyssui') && h === 'home') return 'abyss'; if (R.contains('retro')) return 'retro'; if (R.contains('gold')) return 'gold';
   let w = null; if (h.startsWith('c-')) w = W((C(h.slice(2)) || {}).world); else if (h.startsWith('w-')) w = W(h.slice(2));
   const k = w && (w.bgm || w.id); return TRACKS[k] ? k : 'main';
 }
@@ -3133,6 +3186,15 @@ function bgmTone(t, midi, vol, len, inst, detune) {
     lp.type = 'lowpass'; lp.frequency.value = 2000; bp.type = 'peaking'; bp.frequency.value = 1100; bp.gain.value = 6; o.connect(lp); lp.connect(bp); bp.connect(g); g.connect(OUT);
     g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .14); g.gain.setValueAtTime(vol * .85, t + len * .7); g.gain.exponentialRampToValueAtTime(.0001, t + len + .25);
     o.start(t); lfo.start(t); o.stop(t + len + .3); lfo.stop(t + len + .3);
+  } else if (inst === 'glass') {
+    [[1, 1], [3.01, .18], [5.2, .05]].forEach(([m, a]) => { if (f * m > 9000) return; const o = c.createOscillator(), g = c.createGain(); o.type = 'sine'; o.frequency.value = f * m; env(o, g, .01, vol * a, Math.min(3.2, len * 1.2 / m)); });
+  } else if (inst === 'pad') {
+    const g = c.createGain(), lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1100; g.connect(lp); lp.connect(OUT);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + 1.1); g.gain.setValueAtTime(vol, t + len * .7); g.gain.linearRampToValueAtTime(.0001, t + len + .8);
+    [[-6, 'sine'], [6, 'triangle']].forEach(([dc, ty]) => { const o = c.createOscillator(); o.type = ty; o.frequency.value = f; o.detune.value = dc; o.connect(g); o.start(t); o.stop(t + len + .9); });
+  } else if (inst === 'drop') {
+    const o = c.createOscillator(), g = c.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(f * 1.9, t + .07);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .005); g.gain.exponentialRampToValueAtTime(.0001, t + .16); o.connect(g); g.connect(OUT); o.start(t); o.stop(t + .2);
   } else if (inst === 'wood') {
     const o = c.createOscillator(), g = c.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(f * .8, t + .05);
     g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0001, t + .07); o.connect(g); g.connect(OUT); o.start(t); o.stop(t + .1);
@@ -3150,6 +3212,8 @@ function bgmSched() {
   while (BGM.next < c.currentTime + .4) {
     const s = BGM.step, pos = s % 8, bar = Math.floor(s / 8) % T.chords.length, ch = T.chords[bar], t = BGM.next + (T.swing && pos % 2 ? T.swing * T.spb : 0);
     if (T.glitch && Math.random() < .025 && s > 8) { BGM.step -= 2; }
+    if (T.twinkle && Math.random() < T.twinkle) bgmTone(t + Math.random() * T.spb, [88, 90, 93, 95, 98, 100][Math.floor(Math.random() * 6)], .03, 1.6, 'glass');
+    if (T.drop && Math.random() < T.drop) bgmTone(t + Math.random() * T.spb, 84 + Math.floor(Math.random() * 12), .035, .2, 'drop');
     if (T.wood && T.wood.includes(pos)) bgmTone(t, pos === T.wood[0] ? 96 : 91, .05, .1, 'wood');
     if (T.arp && T.arp[pos] >= 0 && !(T.glitch && Math.random() < .1)) bgmTone(t, ch[T.arp[pos] % ch.length], T.arpVol, 2.2, T.arpInst, T.detune);
     if (T.hit && T.hit.steps.includes(pos)) ch.forEach(n => bgmTone(t, n, T.hit.vol, T.hit.len, T.hit.inst, T.detune));
@@ -5541,7 +5605,7 @@ document.addEventListener('click', e => { if (e.target.closest('[data-simple]'))
 let cyBusy = false;
 function cyGo(on) {
   if (cyBusy) return; if (window.OC_SIMPLE) { toast('シンプル表示のあいだは使えません'); return; }
-  const go = () => { try { if (on) { sessionStorage.setItem('oc-cy', '1'); sessionStorage.removeItem('oc-cn'); sessionStorage.removeItem('oc-retro'); sessionStorage.removeItem('oc-cytabs'); } else sessionStorage.removeItem('oc-cy'); } catch (e) {} location.reload(); };
+  const go = () => { try { if (on) { sessionStorage.setItem('oc-cy', '1'); sessionStorage.removeItem('oc-cn'); sessionStorage.removeItem('oc-aq'); sessionStorage.removeItem('oc-sp'); sessionStorage.removeItem('oc-retro'); sessionStorage.removeItem('oc-cytabs'); } else sessionStorage.removeItem('oc-cy'); } catch (e) {} location.reload(); };
   if (calm) { go(); return; }
   cyBusy = true; const o = document.createElement('div'); o.className = 'cyov' + (on ? '' : ' off'); o.setAttribute('aria-hidden', 'true');
   if (on) {
@@ -5568,7 +5632,7 @@ document.addEventListener('input', e => { if (!e.target.matches || !e.target.mat
 let cnBusy = false;
 function cnGo(on) {
   if (cnBusy) return; if (window.OC_SIMPLE) { toast('シンプル表示のあいだは使えません'); return; }
-  const go = () => { try { if (on) { sessionStorage.setItem('oc-cn', '1'); sessionStorage.removeItem('oc-cy'); sessionStorage.removeItem('oc-retro'); } else sessionStorage.removeItem('oc-cn'); } catch (e) {} location.reload(); };
+  const go = () => { try { if (on) { sessionStorage.setItem('oc-cn', '1'); sessionStorage.removeItem('oc-cy'); sessionStorage.removeItem('oc-aq'); sessionStorage.removeItem('oc-sp'); sessionStorage.removeItem('oc-retro'); } else sessionStorage.removeItem('oc-cn'); } catch (e) {} location.reload(); };
   if (calm) { go(); return; }
   cnBusy = true; const o = document.createElement('div'); o.className = 'cnov' + (on ? '' : ' off'); o.setAttribute('aria-hidden', 'true');
   o.innerHTML = on ? `<i class="l"></i><i class="r"></i><div class="cnovc"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" pathLength="1"/></svg><b>華</b><p>${esc(SITE.en || SITE.title)}</p></div>` : `<i class="l"></i><i class="r"></i><div class="cnovc"><p>またのお越しを</p></div>`;
@@ -5579,6 +5643,42 @@ function cnGo(on) {
 { let n = 0, t0 = 0; document.addEventListener('click', e => { if (!e.target.closest('#ftC')) return; const t = Date.now(); if (t - t0 > 4000) { n = 0; t0 = t; } n++;
   if (n >= 3 && n < 8 && !calm) { const f = $('#ftC'); f.classList.remove('cnp1'); void f.offsetWidth; f.classList.add('cnp1'); }
   if (n >= 8) { n = 0; cnGo(!ROOT.classList.contains('cn')); } }); }
+
+/* ---- 水槽モードへの出入り（フッターの月齢を4秒以内に5回タップ） ---- */
+let aqBusy = false;
+function aqGo(on) {
+  if (aqBusy) return; if (window.OC_SIMPLE) { toast('シンプル表示のあいだは使えません'); return; }
+  const go = () => { try { if (on) { sessionStorage.setItem('oc-aq', '1'); sessionStorage.removeItem('oc-cy'); sessionStorage.removeItem('oc-cn'); sessionStorage.removeItem('oc-sp'); sessionStorage.removeItem('oc-retro'); } else sessionStorage.removeItem('oc-aq'); } catch (e) {} location.reload(); };
+  if (calm) { go(); return; }
+  aqBusy = true; const o = document.createElement('div'); o.className = 'aqov' + (on ? '' : ' off'); o.setAttribute('aria-hidden', 'true');
+  const bub = Array.from({length: 26}, () => `<b style="left:${(Math.random() * 100).toFixed(1)}%;--s:${(5 + Math.random() * 22).toFixed(0)}px;--d:${(Math.random() * 1.2).toFixed(2)}s;--t:${(1.4 + Math.random() * 1.4).toFixed(2)}s"></b>`).join('');
+  o.innerHTML = `<div class="aqovw"><svg viewBox="0 0 1200 80" preserveAspectRatio="none"><path d="M0 40C150 0 300 80 450 40S750 0 900 40 1100 80 1200 40V80H0Z"/></svg><svg class="b2" viewBox="0 0 1200 80" preserveAspectRatio="none"><path d="M0 40C150 80 300 0 450 40S750 80 900 40 1100 0 1200 40V80H0Z"/></svg><i></i></div><div class="aqovb">${bub}</div><div class="aqovc"><p>${on ? 'DIVE' : 'SURFACE'}</p><small>${on ? '水底へ' : '水面へ'}</small></div>`;
+  document.body.appendChild(o); document.documentElement.style.overflow = 'hidden';
+  if (on) { sfx([[72, .18], [79, .18], [84, .18], [88, .5]], 'sine'); setTimeout(() => sfx([[60, .6]], 'sine'), 900); setTimeout(go, 2500); }
+  else { sfx([[88, .18], [84, .18], [79, .18], [72, .5]], 'sine'); setTimeout(go, 1800); }
+}
+{ let n = 0, t0 = 0; document.addEventListener('click', e => { if (!e.target.closest('#ftmoon')) return; const t = Date.now(); if (t - t0 > 4000) { n = 0; t0 = t; } n++;
+  if (n >= 3 && n < 5 && !calm) { const f = $('#ftmoon'); f.classList.remove('aqp1'); void f.offsetWidth; f.classList.add('aqp1'); }
+  if (n >= 5) { n = 0; aqGo(!ROOT.classList.contains('aq')); } }); }
+
+/* ---- 星空モードへの出入り（検索欄に stargaze／ほしぞら／星空、またはPCでそのまま stars と打つ） ---- */
+let spBusy = false;
+function spGo(on) {
+  if (spBusy) return; if (window.OC_SIMPLE) { toast('シンプル表示のあいだは使えません'); return; }
+  const go = () => { try { if (on) { sessionStorage.setItem('oc-sp', '1'); ['oc-cy', 'oc-cn', 'oc-aq', 'oc-retro'].forEach(k => sessionStorage.removeItem(k)); } else sessionStorage.removeItem('oc-sp'); } catch (e) {} location.reload(); };
+  if (calm) { go(); return; }
+  spBusy = true; const o = document.createElement('div'); o.className = 'spov' + (on ? '' : ' off'); o.setAttribute('aria-hidden', 'true');
+  const st = Array.from({length: 70}, () => `<b style="left:${(Math.random() * 100).toFixed(1)}%;top:${(Math.random() * 100).toFixed(1)}%;--s:${(1 + Math.random() * 2.6).toFixed(1)}px;--d:${(Math.random() * 1.2).toFixed(2)}s"></b>`).join('');
+  const P = [[50, 18], [62, 34], [78, 40], [66, 56], [70, 78], [50, 64], [30, 78], [34, 56], [22, 40], [38, 34]];
+  o.innerHTML = `<div class="spovs">${st}</div><svg class="spovc" viewBox="0 0 100 100"><polygon points="${P.map(p => p.join(',')).join(' ')}" pathLength="1"/>${P.map((p, i) => `<circle cx="${p[0]}" cy="${p[1]}" r="1.3" style="--i:${i}"/>`).join('')}</svg><i class="spovf"></i><div class="spovt"><p>${on ? 'STARGAZE' : 'GOOD NIGHT'}</p><small>${on ? '星の海へ' : '地上へ戻ります'}</small></div>`;
+  document.body.appendChild(o); document.documentElement.style.overflow = 'hidden';
+  if (on) { sfx([[76, .14], [83, .14], [88, .14], [91, .14], [95, .5]], 'sine'); setTimeout(() => { o.classList.add('fl'); sfx([[100, .6]], 'sine'); }, 2000); setTimeout(go, 2600); }
+  else { sfx([[95, .15], [88, .15], [83, .15], [76, .5]], 'sine'); setTimeout(() => o.classList.add('fl'), 1100); setTimeout(go, 1700); }
+}
+document.addEventListener('input', e => { if (!e.target.matches || !e.target.matches('#q,#pq')) return; const v = e.target.value.replace(/[\s　]/g, '').toLowerCase().normalize('NFKC');
+  if (/^(stargaze|ほしぞら|星空)$/.test(v)) { e.target.value = ''; e.target.dispatchEvent(new Event('input', {bubbles: true})); e.target.blur(); spGo(!ROOT.classList.contains('sp')); } });
+{ let kb = ''; addEventListener('keydown', e => { if (e.ctrlKey || e.metaKey || e.altKey || !e.key || e.key.length !== 1 || /^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName || '')) return;
+  kb = (kb + e.key.toLowerCase()).slice(-5); if (kb === 'stars') { kb = ''; spGo(!ROOT.classList.contains('sp')); } }); }
 
 const pages = {radio: radioPage, shino: shinoPage, diary: diaryPage, countdown: countdownPage, gacha: gachaPage, omikuji: kujiPage, mail: mailPage, debug: debugPage, abyss: abyssPage, favs: favsPage, collection: collectionPage, shindan: shindanPage, home, news: newsPage, talks: talksPage, chars: charsPage, worlds: worldsPage, relations: relPage, gallery: galPage, prompts: promptsPage, about: aboutPage, birthdays: birthdaysPage, compare: comparePage, secret: secretPage};
 let isHome = true, routed = false;
@@ -5803,6 +5903,8 @@ $('#app').addEventListener('submit', e => {
 /* 崩壊モード：collapse.js の中身を、このブロックの中で動かす（ページの関数を差し替えられるように） */
 if (ROOT.classList.contains('cy') && window.CY_INSTALL) { try { eval('(' + window.CY_INSTALL + ')()'); } catch (e) { console.error(e); ROOT.classList.add('cyok'); } }
 if (ROOT.classList.contains('cn') && window.CN_INSTALL) { try { eval('(' + window.CN_INSTALL + ')()'); } catch (e) { console.error(e); ROOT.classList.add('cnok'); } }
+if (ROOT.classList.contains('aq') && window.AQ_INSTALL) { try { eval('(' + window.AQ_INSTALL + ')()'); } catch (e) { console.error(e); ROOT.classList.add('aqok'); } }
+if (ROOT.classList.contains('sp') && window.SP_INSTALL) { try { eval('(' + window.SP_INSTALL + ')()'); } catch (e) { console.error(e); ROOT.classList.add('spok'); } }
 route();
 }
 </script>
