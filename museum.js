@@ -61,12 +61,15 @@ window.MU_INSTALL = function () {
   { const f = charPage; charPage = c => f(c).replace('<div class="vis"', '<div class="vis muvis"').replace(/(<span class="bign">)/, `<i class="mulamp" aria-hidden="true"></i><span class="muplate" aria-hidden="true"><b>${E(c.name)}</b><small>${NO(c)}</small></span>$1`).replace(/(<div class="info"[^>]*>)/, `$1<div class="murec" aria-hidden="true"><span>収蔵品記録</span><b>CATALOGUE ${NO(c)}</b></div><span class="museal sm" aria-hidden="true">${SEAL}</span>`); }
   { const f = cc; cc = c => f(c).replace('<span class="dots"></span>', `<span class="mumat" aria-hidden="true"></span><span class="munum" aria-hidden="true">${NO(c)}</span>`); }
 
-  /* ページ切り替え：紙をめくる */
-  const flip = document.createElement('div'); flip.id = 'muflip'; flip.setAttribute('aria-hidden', 'true'); flip.innerHTML = '<span class="sh"></span><span class="pg"><i class="fr"></i><i class="bk"></i></span>'; document.body.appendChild(flip);
+  /* ページ切り替え：封筒の封蝋を割って、中の手紙を取り出す */
+  const env = document.createElement('div'); env.id = 'muenv'; env.setAttribute('aria-hidden', 'true');
+  env.innerHTML = `<i class="dim"></i><div class="env"><i class="back"></i><div class="letter"><b>Catalogue</b><i>❦</i><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s><em>— OC ARCHIVE —</em></div><i class="front"></i><i class="flap"></i><span class="seal"><span class="sl">${SEAL}</span><span class="sr">${SEAL}</span></span><span class="chip c1"></span><span class="chip c2"></span><span class="chip c3"></span></div>`;
+  document.body.appendChild(env);
   pageFx = (t, app) => {
     if (calmM) return;
-    if (!LITE) { flip.classList.remove('go'); void flip.offsetWidth; flip.classList.add('go'); }
-    app.animate([{opacity: 0, filter: 'sepia(1) blur(2px)'}, {opacity: 0, offset: .3}, {opacity: 1, filter: 'none'}], {duration: LITE ? 400 : 900, easing: 'ease-out'});
+    if (!LITE) { env.classList.remove('go'); void env.offsetWidth; env.classList.add('go');
+      setTimeout(() => { try { sfx([[52, .04], [47, .08]], 'square'); } catch (x) {} }, 380); setTimeout(() => { try { sfx([[88, .05], [91, .05], [95, .12]], 'sine'); } catch (x) {} }, 820); }
+    app.animate(LITE ? [{opacity: 0}, {opacity: 1}] : [{opacity: 0}, {opacity: 0, offset: .66}, {opacity: 1}], {duration: LITE ? 400 : 1900, easing: 'ease-out'});
   };
   { const f = specialFx; specialFx = (h, w, app) => { if (isX(h)) return f(h, w, app); lastWorld = w ? w.id : null; return false; }; }
   auApply = () => { R.classList.remove('abyssui'); try { auFx(false); auBg(false); auDepth(false); auWhisper(false); auCursor(false); } catch (e) {} const s = document.querySelector('.ft .ausign'); if (s) s.remove(); };
