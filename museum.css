@@ -302,3 +302,43 @@ html.mu:not(.mux) .mug{display:block!important;position:relative}
 html.mu:not(.mux) .mufg{display:block;height:calc(100% - 40px)}
 html.mu:not(.mux) .mufg .fg{height:100%!important;width:auto!important}
 html.mu:not(.mux) .muped{position:absolute;left:50%;bottom:0;translate:-50% 0;margin:0}
+
+/* ===== 調整2 ===== */
+/* ページ切り替え：右のページがめくれて左へ */
+#muflip{perspective:2200px}
+#muflip i{inset:auto}
+#muflip .sh{position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,10,4,.35),rgba(20,10,4,.1) 50%,rgba(20,10,4,.35));opacity:0}
+#muflip .pg{position:absolute;left:50%;top:0;width:50%;height:100%;transform-origin:0 50%;transform-style:preserve-3d}
+#muflip .pg i{position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden;box-shadow:none;transform:none}
+#muflip .fr{background:linear-gradient(90deg,rgba(90,60,20,.35),rgba(90,60,20,0) 12%),repeating-linear-gradient(180deg,transparent 0 31px,rgba(120,90,50,.12) 31px 32px),radial-gradient(ellipse at 60% 40%,#f6ecd5,#e8d6b0 70%,#d8c196)!important}
+#muflip .bk{transform:rotateY(180deg)!important;background:linear-gradient(270deg,rgba(90,60,20,.35),rgba(90,60,20,0) 12%),radial-gradient(ellipse at 40% 40%,#f3e7cd,#e2cfa6 70%,#d2b98c)!important}
+#muflip .fr::after,#muflip .bk::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,0),rgba(0,0,0,.25));opacity:0;animation:inherit}
+#muflip.go{animation:muv 1.05s forwards}
+#muflip.go i{animation:none}
+#muflip.go .pg{animation:mupg 1s cubic-bezier(.45,.05,.35,1) forwards}
+#muflip.go .sh{animation:mush 1s ease-in-out forwards}
+#muflip.go .fr::after{animation:mudk 1s ease-in forwards}
+@keyframes mupg{0%{transform:rotateY(0) skewY(0);opacity:1}45%{transform:rotateY(-90deg) skewY(-3deg)}90%{transform:rotateY(-178deg) skewY(0);opacity:1}100%{transform:rotateY(-180deg);opacity:0}}
+@keyframes mush{0%{opacity:.9}50%{opacity:.6}100%{opacity:0}}
+@keyframes mudk{0%{opacity:0}45%{opacity:1}100%{opacity:1}}
+
+/* トップ：題字が札からはみ出ないように・3人が額の中に収まるように */
+html.mu:not(.mux) .muk{grid-template-columns:minmax(300px,.75fr) minmax(0,1.25fr);max-width:1440px;align-items:center}
+html.mu:not(.mux) .mutt{min-width:0}
+html.mu:not(.mux) .muttl{font-size:clamp(32px,3.3vw,60px)!important;letter-spacing:.04em;white-space:nowrap}
+html.mu:not(.mux) .mufigs{inset:0 0 22px 0!important;padding:0 4%!important}
+html.mu:not(.mux) .mug{max-width:38%;margin:0 -2%}
+html.mu:not(.mux) .mug.mid{max-width:44%}
+html.mu:not(.mux) .mufg .fg{max-width:100%!important;object-fit:contain;object-position:50% 100%}
+html.mu:not(.mux) .muped{bottom:-12px}
+html.mu:not(.mux) .mucf{z-index:7}
+/* 世界：楕円の大きさをそろえる・名札の幅をそろえる */
+html.mu:not(.mux) .muoval{height:auto;overflow:hidden}
+html.mu:not(.mux) .muwf{position:absolute;inset:7px;width:auto;height:auto}
+html.mu:not(.mux) .muwf .fg{height:170%!important;width:auto!important;max-width:none!important;margin-top:8%;flex:none}
+html.mu:not(.mux) .muwl{width:min(100%,170px);min-height:74px;align-content:center;box-sizing:border-box}
+html.mu:not(.mux) .muws a{justify-content:flex-start}
+@media (max-width:860px){html.mu:not(.mux) .muk{grid-template-columns:minmax(0,1fr)}html.mu:not(.mux) .muttl{font-size:clamp(32px,10vw,54px)!important}html.mu:not(.mux) .mug{max-width:42%;margin:0 -4%}html.mu:not(.mux) .mug.mid{max-width:50%}}
+html.mu:not(.mux) .muk{max-width:min(1760px,94vw)}
+html.mu:not(.mux) .mucase{height:min(80svh,980px)}
+html.mu:not(.mux) .muttl{white-space:normal!important;word-break:keep-all!important;overflow-wrap:normal!important;font-size:clamp(32px,3.4vw,68px)!important}

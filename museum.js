@@ -62,7 +62,7 @@ window.MU_INSTALL = function () {
   { const f = cc; cc = c => f(c).replace('<span class="dots"></span>', `<span class="mumat" aria-hidden="true"></span><span class="munum" aria-hidden="true">${NO(c)}</span>`); }
 
   /* ページ切り替え：紙をめくる */
-  const flip = document.createElement('div'); flip.id = 'muflip'; flip.setAttribute('aria-hidden', 'true'); flip.innerHTML = '<i></i>'; document.body.appendChild(flip);
+  const flip = document.createElement('div'); flip.id = 'muflip'; flip.setAttribute('aria-hidden', 'true'); flip.innerHTML = '<span class="sh"></span><span class="pg"><i class="fr"></i><i class="bk"></i></span>'; document.body.appendChild(flip);
   pageFx = (t, app) => {
     if (calmM) return;
     if (!LITE) { flip.classList.remove('go'); void flip.offsetWidth; flip.classList.add('go'); }
