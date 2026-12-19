@@ -110,6 +110,13 @@ a{color:inherit}img{max-width:100%}button{font:inherit;color:inherit}
 @media(max-width:860px){.gnav{display:none}.burger{display:grid}}
 .menu{position:fixed;inset:0;z-index:30;background:var(--bg);padding:90px max(8vw,24px) 40px;display:flex;flex-direction:column;justify-content:center;transform:translateY(-102%);transition:transform .5s cubic-bezier(.7,0,.2,1);overflow:auto}
 .menu.on{transform:none}
+/* 見た目モード中：検索欄と表示切り替えの、元の細い枠を消す（モード側の枠と二重に見えるため） */
+html:is(.cy,.cn,.aq,.sp,.nk,.mu,.sk):not(.cyx):not(.cnx):not(.aqx):not(.spx):not(.nkx):not(.mux):not(.skx) .srch input{border:0!important;box-shadow:none!important;outline-offset:-2px;border-radius:inherit!important;background:none!important}
+html:is(.cy,.cn,.aq,.sp,.nk,.mu,.sk):not(.cyx):not(.cnx):not(.aqx):not(.spx):not(.nkx):not(.mux):not(.skx) .vw{border:0!important;background:none!important;box-shadow:none!important;padding:0!important;gap:6px}
+/* メニューは見出しバーより上に出す。項目が多くて画面からはみ出しても、上の項目が切れないようにする。閉じるボタンは画面の右上に固定 */
+.menu{z-index:220!important;justify-content:flex-start!important}
+#mlinks{margin-top:auto;margin-bottom:auto}
+.menu.on .x{position:fixed;top:max(12px,env(safe-area-inset-top));z-index:3}
 .menu a{text-decoration:none;display:flex;align-items:baseline;gap:14px;padding:10px 0;border-bottom:1px solid var(--line)}
 .menu a b{font:700 clamp(38px,11vw,60px)/1.05 "Oswald",sans-serif}
 .menu a small{color:var(--accent);font-weight:700}
@@ -1146,7 +1153,8 @@ html.gold:not(.ura):not(.ushi) ::selection{background:#e2bd62;color:#fff}
 <style>
 /* ===== 軽量モード（スマホは自動でON） ===== */
 html.lite #bgfx{animation:none!important}
-html.lite .hd.solid{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:color-mix(in srgb,var(--bg) 96%,transparent)!important}
+html.lite .hd.solid{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html.lite:not(.cy):not(.cn):not(.aq):not(.sp):not(.nk):not(.mu):not(.sk) .hd.solid{background:color-mix(in srgb,var(--bg) 96%,transparent)!important}
 html.lite #embers{mix-blend-mode:normal!important;opacity:.75}
 html.lite #sky{mix-blend-mode:normal!important;opacity:.6}
 html.lite .vis .fg,html.lite .kvf .fg,html.lite .today .tv .fg{filter:none!important}
@@ -3600,7 +3608,9 @@ $('#app').addEventListener('click', e => { const b = e.target.closest('[data-car
 /* ===================== 実績全解除のごほうび ===================== */
 const CLR = () => typeof CLEAR === 'undefined' ? {} : CLEAR;
 const isClear = () => !!AS.got.complete;
-if (isClear() && LS.get('oc-gold', false)) document.documentElement.classList.add('gold');
+/* 見た目モード（崩壊・華・水槽・星空・猫・書斎・桜）のあいだは、金のしるしの見た目はお休み（色がまざって崩れるため） */
+const inSkin = () => ['cy', 'cn', 'aq', 'sp', 'nk', 'mu', 'sk'].some(k => document.documentElement.classList.contains(k));
+if (isClear() && LS.get('oc-gold', false) && !inSkin()) document.documentElement.classList.add('gold');
 function endingShow() {
   if (document.getElementById('endop')) return;
   const A = CLR(), o = document.createElement('div'); o.id = 'endop'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-label', 'エンディング');
@@ -3626,6 +3636,7 @@ collectionPage = () => {
 };
 $('#app').addEventListener('click', e => {
   if (e.target.closest('[data-endplay]')) { endingShow(); return; }
+  if (e.target.closest('[data-gold]') && inSkin()) { toast('見た目モードのあいだは、金のしるしはお休みです'); return; }
   if (e.target.closest('[data-gold]')) { const on = !document.documentElement.classList.contains('gold'); setMode('gold', on); LS.set('oc-gold', on); toast(on ? '金のしるし ON' : '金のしるし OFF'); route(true); }
 });
 
