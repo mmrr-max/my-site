@@ -2629,7 +2629,7 @@ function talkHTML(t) {
 }
 const talksPage = () => `<section class="sec" style="padding-top:140px">${sh('TALK', '掛け合い')}${chips()}<div class="tlist">${TL().filter(t => wf === 'all' || t.world === wf).map(talkHTML).join('') || '<p class="empty">まだ掛け合いがありません</p>'}</div></section>`;
 function promptBox(c) {
-  if (!c.prompt) return ''; const P0 = c.prompt, PX = P0.pixai || {};
+  if (!c.prompt || c.promptHidden) return ''; /* promptHidden: true の子はプロンプトを出さない（一時的な非公開） */ const P0 = c.prompt, PX = P0.pixai || {};
   const one = (P, neg, m, show) => {
     const tabs = [['look', '容姿', P.look], ['outfit', P.outfit2 ? '服装1' : '服装', P.outfit], ...(P.outfit2 ? [['outfit2', '服装2', P.outfit2]] : []), ...(P.outfit3 ? [['outfit3', '服装3', P.outfit3]] : []), ...(P.icon !== undefined ? [['icon', 'アイコン', P.icon]] : []), ['negative', 'ネガティブ', neg]];
     return `<div class="pt" data-pmb="${m}"${show ? '' : ' hidden'}><div class="ptabs" role="tablist">${tabs.map(([k, l], i) => `<button role="tab" data-pt="${k}" aria-selected="${i === 0}">${l}</button>`).join('')}</div>
