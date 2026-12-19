@@ -43,7 +43,12 @@
 (function () { var on = false; try { on = sessionStorage.getItem('oc-sk') === '1' && !['oc-cy', 'oc-cn', 'oc-aq', 'oc-sp', 'oc-nk', 'oc-mu'].some(function (k) { return sessionStorage.getItem(k) === '1'; }); } catch (e) {}
   if (!on || window.OC_SIMPLE) return; document.documentElement.classList.add('sk'); try { sessionStorage.removeItem('oc-retro'); } catch (e) {}
   document.write('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Shippori+Mincho:wght@500;600;700&family=Yuji+Syuku&display=swap"><link rel="stylesheet" href="sakura.css"><script src="sakura.js"><\/script>');
-  setTimeout(function () { document.documentElement.classList.add('skok'); }, 3000); })();</script>
+  setTimeout(function () { document.documentElement.classList.add('skok'); }, 3000); })();
+/* 境界モード：アドレスの最後に #liminal をつけると入る別の見た目。見た目は liminal.css / liminal.js */
+(function () { var on = false; try { on = sessionStorage.getItem('oc-lm') === '1' && !['oc-cy', 'oc-cn', 'oc-aq', 'oc-sp', 'oc-nk', 'oc-mu', 'oc-sk'].some(function (k) { return sessionStorage.getItem(k) === '1'; }); } catch (e) {}
+  if (!on || window.OC_SIMPLE) return; document.documentElement.classList.add('lm'); try { sessionStorage.removeItem('oc-retro'); } catch (e) {}
+  document.write('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&family=VT323&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap"><link rel="stylesheet" href="liminal.css"><script src="liminal.js"><\/script>');
+  setTimeout(function () { document.documentElement.classList.add('lmok'); }, 3000); })();</script>
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="googlebot" content="noindex, nofollow, noimageindex">
 <title>OC ARCHIVE</title>
@@ -111,8 +116,8 @@ a{color:inherit}img{max-width:100%}button{font:inherit;color:inherit}
 .menu{position:fixed;inset:0;z-index:30;background:var(--bg);padding:90px max(8vw,24px) 40px;display:flex;flex-direction:column;justify-content:center;transform:translateY(-102%);transition:transform .5s cubic-bezier(.7,0,.2,1);overflow:auto}
 .menu.on{transform:none}
 /* 見た目モード中：検索欄と表示切り替えの、元の細い枠を消す（モード側の枠と二重に見えるため） */
-html:is(.cy,.cn,.aq,.sp,.nk,.mu,.sk):not(.cyx):not(.cnx):not(.aqx):not(.spx):not(.nkx):not(.mux):not(.skx) .srch input{border:0!important;box-shadow:none!important;outline-offset:-2px;border-radius:inherit!important;background:none!important}
-html:is(.cy,.cn,.aq,.sp,.nk,.mu,.sk):not(.cyx):not(.cnx):not(.aqx):not(.spx):not(.nkx):not(.mux):not(.skx) .vw{border:0!important;background:none!important;box-shadow:none!important;padding:0!important;gap:6px}
+html:is(.cy,.cn,.aq,.sp,.nk,.mu,.sk,.lm):not(.cyx):not(.cnx):not(.aqx):not(.spx):not(.nkx):not(.mux):not(.skx):not(.lmx) .srch input{border:0!important;box-shadow:none!important;outline-offset:-2px;border-radius:inherit!important;background:none!important}
+html:is(.cy,.cn,.aq,.sp,.nk,.mu,.sk,.lm):not(.cyx):not(.cnx):not(.aqx):not(.spx):not(.nkx):not(.mux):not(.skx):not(.lmx) .vw{border:0!important;background:none!important;box-shadow:none!important;padding:0!important;gap:6px}
 /* メニューは見出しバーより上に出す。項目が多くて画面からはみ出しても、上の項目が切れないようにする。閉じるボタンは画面の右上に固定 */
 .menu{z-index:220!important;justify-content:flex-start!important}
 #mlinks{margin-top:auto;margin-bottom:auto}
@@ -1154,7 +1159,7 @@ html.gold:not(.ura):not(.ushi) ::selection{background:#e2bd62;color:#fff}
 /* ===== 軽量モード（スマホは自動でON） ===== */
 html.lite #bgfx{animation:none!important}
 html.lite .hd.solid{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
-html.lite:not(.cy):not(.cn):not(.aq):not(.sp):not(.nk):not(.mu):not(.sk) .hd.solid{background:color-mix(in srgb,var(--bg) 96%,transparent)!important}
+html.lite:not(.cy):not(.cn):not(.aq):not(.sp):not(.nk):not(.mu):not(.sk):not(.lm) .hd.solid{background:color-mix(in srgb,var(--bg) 96%,transparent)!important}
 html.lite #embers{mix-blend-mode:normal!important;opacity:.75}
 html.lite #sky{mix-blend-mode:normal!important;opacity:.6}
 html.lite .vis .fg,html.lite .kvf .fg,html.lite .today .tv .fg{filter:none!important}
@@ -2380,6 +2385,21 @@ html.abyssui:not(.ura):not(.ushi) #aubase{display:block}
 @keyframes nkp1{30%{transform:scale(1.2,.85)}60%{transform:scale(.92,1.1)}}
 html.nk #ftcat{color:#fbf6ef;opacity:1}
 #ftE{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+/* 境界モードの出入り：ダイヤルアップでつながる／ログアウトする画面（古いパソコン風） */
+.lmov{position:fixed;inset:0;z-index:300;display:grid;place-items:center;background:#008080;animation:lmovin .3s steps(3) both;font-family:"DotGothic16",monospace;color:#000}
+@keyframes lmovin{from{opacity:0}to{opacity:1}}
+.lmov::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(180deg,rgba(0,0,0,.12) 0 1px,transparent 1px 3px)}
+.lmov .w{width:min(400px,88vw);padding:3px;background:#c0c0c0;box-shadow:inset -1px -1px #0a0a0a,inset 1px 1px #fff,inset -2px -2px #808080,inset 2px 2px #dfdfdf,6px 6px 0 rgba(0,0,0,.4);animation:lmovw .2s .3s steps(2) both}
+@keyframes lmovw{from{opacity:0}to{opacity:1}}
+.lmov .tb{display:flex;justify-content:space-between;align-items:center;height:22px;padding:0 3px 0 6px;background:linear-gradient(90deg,#000080,#1084d0);color:#fff;font-size:13px;font-weight:700}
+.lmov .tb i{display:grid;place-items:center;width:18px;height:16px;background:#c0c0c0;color:#000;box-shadow:inset -1px -1px #0a0a0a,inset 1px 1px #fff;font:700 11px sans-serif;font-style:normal}
+.lmov .bd{display:flex;gap:14px;align-items:center;padding:16px 14px 6px}
+.lmov .ic{flex:none;width:36px;height:36px;background:conic-gradient(#ff3b3b 0 25%,#3bd33b 0 50%,#3b6bff 0 75%,#ffd23b 0);transform:skewX(-8deg)}
+.lmov p{margin:0;font-size:14px;line-height:1.7}
+.lmov p.b{margin:4px 14px 12px;font-size:16px;font-weight:700;opacity:0;animation:lmovw .1s 1.6s steps(1) both}
+.lmov .pb{display:grid;grid-template-columns:repeat(14,1fr);gap:2px;margin:8px 14px 10px;padding:3px;background:#fff;box-shadow:inset -1px -1px #fff,inset 1px 1px #0a0a0a,inset -2px -2px #dfdfdf,inset 2px 2px #808080}
+.lmov .pb b{height:14px;background:#000080;opacity:0;animation:lmovb .01s forwards}
+@keyframes lmovb{to{opacity:1}}
 /* 桜モードの入口：ときどき舞ってくる花びら */
 #skpetal{position:fixed;top:-50px;left:var(--x);z-index:250;width:48px;height:48px;padding:0;border:0;background:none;cursor:pointer;animation:skpf 15s linear forwards;-webkit-tap-highlight-color:transparent}
 #skpetal i{display:block;width:22px;height:26px;margin:11px auto;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 24'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23fde6ec'/%3E%3Cstop offset='1' stop-color='%23ee9fb3'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M10 24C2 18 0 9 4 3C6 0 8 1 10 4C12 1 14 0 16 3C20 9 18 18 10 24Z' fill='url(%23g)'/%3E%3C/svg%3E") center/contain no-repeat;filter:drop-shadow(0 0 6px rgba(255,190,210,.9)) drop-shadow(0 2px 3px rgba(120,40,70,.35));animation:skpw 2.6s ease-in-out infinite}
@@ -2962,6 +2982,7 @@ const ACHS = [
   ['neko', '黒猫のともだち', '黒猫に窓をあけてもらった', 'フッターのすみっこで、だれかが見てる……'],
   ['space', '星を数えるひと', '星の海に浮かんだ', '検索欄に、夜空の言葉を……'],
   ['sakura', '花守り', '桜の間に招かれた', 'ひらりと舞う花びらを、つかまえて……'],
+  ['liminal', 'どこでもない場所', '境界の向こうに迷いこんだ', 'アドレスの最後に、どこでもない場所の名前を……'],
   ['word', 'ひみつの言葉', '秘密の言葉で検索した', '検索窓に、気持ちを打ち込む'],
   ['shadow', 'こっち側', '診断で、いないはずの子が出た', 'いちばん最後の答えだけを'],
   ['pair', 'ふたりだけの', '特別な組み合わせを比べた', 'あのふたりを、並べてみる'],
@@ -3228,6 +3249,10 @@ const TRACKS = {
     bass: {steps: [0, 2, 3, 4, 6, 7], notes: [[33, 45, 33, 33, 45, 33], [29, 41, 29, 29, 41, 29], [26, 38, 26, 26, 38, 26], [28, 40, 28, 28, 40, 28]]}, drum: [2, 6],
     mel: [81, 0, 0, 0, 79, 0, 76, 0, 0, 0, 77, 0, 76, 0, 72, 0, 74, 0, 0, 0, 76, 0, 77, 0, 76, 0, 0, 0, 68, 0, 0, 0], melInst: 'synth', melVol: .075, melLen: .5},
   /* 華モード：箏（こと）の爪弾きと、二胡のような旋律。五音音階 */
+  /* 境界モード：がらんとした部屋に響く、ガラスの和音とベル */
+  liminal: {name: '誰もいない午後', spb: .44, chords: [[41, 53, 57, 60, 64], [38, 50, 57, 60, 65], [43, 55, 59, 62, 65], [36, 48, 55, 59, 64]], arp: [0, 2, 3, 4, 3, 2, -1, -1], arpInst: 'glass', arpVol: .05,
+    hit: {steps: [0], inst: 'pad', vol: .02, len: 3.2},
+    mel: [84, 0, 0, 0, 0, 0, 79, 0, 0, 0, 0, 0, 81, 0, 0, 0, 0, 0, 0, 0, 77, 0, 0, 0, 76, 0, 0, 0, 0, 0, 0, 0], melInst: 'bell', melVol: .03},
   /* 桜モード：箏の爪弾きと、尺八のような旋律。都節音階 */
   sakura: {name: '花の間の調べ', spb: .36, chords: [[45, 52, 57, 58, 62], [50, 57, 62, 64, 65], [46, 53, 58, 62, 64], [40, 52, 57, 58, 64]], arp: [0, 2, 4, 3, -1, 2, 1, -1], arpInst: 'zheng', arpVol: .085,
     hit: {steps: [0], inst: 'pad', vol: .014, len: 2.8},
@@ -3252,7 +3277,7 @@ const BGM = {on: false, ctx: null, el: null, timer: null, step: 0, next: 0, out:
 function bgmWant() {
   if (BGM.force && TRACKS[BGM.force]) return BGM.force;
   const R = document.documentElement.classList, h = location.hash.slice(1) || 'home';
-  if (h === 'abyss' || h === 'shino') return 'abyss'; if (h === 'radio' && radioOpen()) return 'radio'; if (R.contains('cy') && !R.contains('cyx')) return 'collapse'; if (R.contains('cn') && !R.contains('cnx')) return 'china'; if (R.contains('aq') && !R.contains('aqx')) return 'aqua'; if (R.contains('sp') && !R.contains('spx')) return 'space'; if (R.contains('nk') && !R.contains('nkx')) return 'neko'; if (R.contains('mu') && !R.contains('mux')) return 'museum'; if (R.contains('sk') && !R.contains('skx')) return 'sakura'; if (R.contains('ura')) return 'ura'; if (R.contains('ushi')) return 'ushi'; if (R.contains('abyssui') && h === 'home') return 'abyss'; if (R.contains('retro')) return 'retro'; if (R.contains('gold')) return 'gold';
+  if (h === 'abyss' || h === 'shino') return 'abyss'; if (h === 'radio' && radioOpen()) return 'radio'; if (R.contains('cy') && !R.contains('cyx')) return 'collapse'; if (R.contains('cn') && !R.contains('cnx')) return 'china'; if (R.contains('aq') && !R.contains('aqx')) return 'aqua'; if (R.contains('sp') && !R.contains('spx')) return 'space'; if (R.contains('nk') && !R.contains('nkx')) return 'neko'; if (R.contains('mu') && !R.contains('mux')) return 'museum'; if (R.contains('sk') && !R.contains('skx')) return 'sakura'; if (R.contains('lm') && !R.contains('lmx')) return 'liminal'; if (R.contains('ura')) return 'ura'; if (R.contains('ushi')) return 'ushi'; if (R.contains('abyssui') && h === 'home') return 'abyss'; if (R.contains('retro')) return 'retro'; if (R.contains('gold')) return 'gold';
   let w = null; if (h.startsWith('c-')) w = W((C(h.slice(2)) || {}).world); else if (h.startsWith('w-')) w = W(h.slice(2));
   const k = w && (w.bgm || w.id); return TRACKS[k] ? k : 'main';
 }
@@ -3609,7 +3634,7 @@ $('#app').addEventListener('click', e => { const b = e.target.closest('[data-car
 const CLR = () => typeof CLEAR === 'undefined' ? {} : CLEAR;
 const isClear = () => !!AS.got.complete;
 /* 見た目モード（崩壊・華・水槽・星空・猫・書斎・桜）のあいだは、金のしるしの見た目はお休み（色がまざって崩れるため） */
-const inSkin = () => ['cy', 'cn', 'aq', 'sp', 'nk', 'mu', 'sk'].some(k => document.documentElement.classList.contains(k));
+const inSkin = () => ['cy', 'cn', 'aq', 'sp', 'nk', 'mu', 'sk', 'lm'].some(k => document.documentElement.classList.contains(k));
 if (isClear() && LS.get('oc-gold', false) && !inSkin()) document.documentElement.classList.add('gold');
 function endingShow() {
   if (document.getElementById('endop')) return;
@@ -5718,7 +5743,7 @@ document.addEventListener('click', e => { if (e.target.closest('[data-simple]'))
 let cyBusy = false;
 function cyGo(on) {
   if (cyBusy) return; if (window.OC_SIMPLE) { toast('シンプル表示のあいだは使えません'); return; }
-  const go = () => { try { if (on) { sessionStorage.setItem('oc-cy', '1'); sessionStorage.removeItem('oc-sk'); sessionStorage.removeItem('oc-cn'); sessionStorage.removeItem('oc-aq'); sessionStorage.removeItem('oc-sp'); sessionStorage.removeItem('oc-nk'); sessionStorage.removeItem('oc-mu'); sessionStorage.removeItem('oc-retro'); sessionStorage.removeItem('oc-cytabs'); } else sessionStorage.removeItem('oc-cy'); } catch (e) {} location.reload(); };
+  const go = () => { try { if (on) { sessionStorage.setItem('oc-cy', '1'); sessionStorage.removeItem('oc-sk'); sessionStorage.removeItem('oc-lm'); sessionStorage.removeItem('oc-cn'); sessionStorage.removeItem('oc-aq'); sessionStorage.removeItem('oc-sp'); sessionStorage.removeItem('oc-nk'); sessionStorage.removeItem('oc-mu'); sessionStorage.removeItem('oc-retro'); sessionStorage.removeItem('oc-cytabs'); } else sessionStorage.removeItem('oc-cy'); } catch (e) {} location.reload(); };
   if (calm) { go(); return; }
   cyBusy = true; const o = document.createElement('div'); o.className = 'cyov' + (on ? '' : ' off'); o.setAttribute('aria-hidden', 'true');
   if (on) {
@@ -5745,7 +5770,7 @@ document.addEventListener('input', e => { if (!e.target.matches || !e.target.mat
 let cnBusy = false;
 function cnGo(on) {
   if (cnBusy) return; if (window.OC_SIMPLE) { toast('シンプル表示のあいだは使えません'); return; }
-  const go = () => { try { if (on) { sessionStorage.setItem('oc-cn', '1'); sessionStorage.removeItem('oc-sk'); sessionStorage.removeItem('oc-cy'); sessionStorage.removeItem('oc-aq'); sessionStorage.removeItem('oc-sp'); sessionStorage.removeItem('oc-nk'); sessionStorage.removeItem('oc-mu'); sessionStorage.removeItem('oc-retro'); } else sessionStorage.removeItem('oc-cn'); } catch (e) {} location.reload(); };
+  const go = () => { try { if (on) { sessionStorage.setItem('oc-cn', '1'); sessionStorage.removeItem('oc-sk'); sessionStorage.removeItem('oc-lm'); sessionStorage.removeItem('oc-cy'); sessionStorage.removeItem('oc-aq'); sessionStorage.removeItem('oc-sp'); sessionStorage.removeItem('oc-nk'); sessionStorage.removeItem('oc-mu'); sessionStorage.removeItem('oc-retro'); } else sessionStorage.removeItem('oc-cn'); } catch (e) {} location.reload(); };
   if (calm) { go(); return; }
   cnBusy = true; const o = document.createElement('div'); o.className = 'cnov' + (on ? '' : ' off'); o.setAttribute('aria-hidden', 'true');
   o.innerHTML = on ? `<i class="l"></i><i class="r"></i><div class="cnovc"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" pathLength="1"/></svg><b>華</b><p>${esc(SITE.en || SITE.title)}</p></div>` : `<i class="l"></i><i class="r"></i><div class="cnovc"><p>またのお越しを</p></div>`;
@@ -5761,7 +5786,7 @@ function cnGo(on) {
 let aqBusy = false;
 function aqGo(on) {
   if (aqBusy) return; if (window.OC_SIMPLE) { toast('シンプル表示のあいだは使えません'); return; }
-  const go = () => { try { if (on) { sessionStorage.setItem('oc-aq', '1'); sessionStorage.removeItem('oc-sk'); sessionStorage.removeItem('oc-cy'); sessionStorage.removeItem('oc-cn'); sessionStorage.removeItem('oc-sp'); sessionStorage.removeItem('oc-nk'); sessionStorage.removeItem('oc-mu'); sessionStorage.removeItem('oc-retro'); } else sessionStorage.removeItem('oc-aq'); } catch (e) {} location.reload(); };
+  const go = () => { try { if (on) { sessionStorage.setItem('oc-aq', '1'); sessionStorage.removeItem('oc-sk'); sessionStorage.removeItem('oc-lm'); sessionStorage.removeItem('oc-cy'); sessionStorage.removeItem('oc-cn'); sessionStorage.removeItem('oc-sp'); sessionStorage.removeItem('oc-nk'); sessionStorage.removeItem('oc-mu'); sessionStorage.removeItem('oc-retro'); } else sessionStorage.removeItem('oc-aq'); } catch (e) {} location.reload(); };
   if (calm) { go(); return; }
   aqBusy = true; const o = document.createElement('div'); o.className = 'aqov' + (on ? '' : ' off'); o.setAttribute('aria-hidden', 'true');
   const bub = Array.from({length: 26}, () => `<b style="left:${(Math.random() * 100).toFixed(1)}%;--s:${(5 + Math.random() * 22).toFixed(0)}px;--d:${(Math.random() * 1.2).toFixed(2)}s;--t:${(1.4 + Math.random() * 1.4).toFixed(2)}s"></b>`).join('');
@@ -5778,7 +5803,7 @@ function aqGo(on) {
 let spBusy = false;
 function spGo(on) {
   if (spBusy) return; if (window.OC_SIMPLE) { toast('シンプル表示のあいだは使えません'); return; }
-  const go = () => { try { if (on) { sessionStorage.setItem('oc-sp', '1'); ['oc-cy', 'oc-cn', 'oc-aq', 'oc-nk', 'oc-mu', 'oc-sk', 'oc-retro'].forEach(k => sessionStorage.removeItem(k)); } else sessionStorage.removeItem('oc-sp'); } catch (e) {} location.reload(); };
+  const go = () => { try { if (on) { sessionStorage.setItem('oc-sp', '1'); ['oc-cy', 'oc-cn', 'oc-aq', 'oc-nk', 'oc-mu', 'oc-sk', 'oc-lm', 'oc-retro'].forEach(k => sessionStorage.removeItem(k)); } else sessionStorage.removeItem('oc-sp'); } catch (e) {} location.reload(); };
   if (calm) { go(); return; }
   spBusy = true; const o = document.createElement('div'); o.className = 'spov' + (on ? '' : ' off'); o.setAttribute('aria-hidden', 'true');
   const st = Array.from({length: 70}, () => `<b style="left:${(Math.random() * 100).toFixed(1)}%;top:${(Math.random() * 100).toFixed(1)}%;--s:${(1 + Math.random() * 2.6).toFixed(1)}px;--d:${(Math.random() * 1.2).toFixed(2)}s"></b>`).join('');
@@ -5797,7 +5822,7 @@ document.addEventListener('input', e => { if (!e.target.matches || !e.target.mat
 let nkBusy = false;
 function nkGo(on) {
   if (nkBusy) return; if (window.OC_SIMPLE) { toast('シンプル表示のあいだは使えません'); return; }
-  const go = () => { try { if (on) { sessionStorage.setItem('oc-nk', '1'); ['oc-cy', 'oc-cn', 'oc-aq', 'oc-sp', 'oc-mu', 'oc-sk', 'oc-retro'].forEach(k => sessionStorage.removeItem(k)); } else sessionStorage.removeItem('oc-nk'); sessionStorage.removeItem('oc-mu'); } catch (e) {} location.reload(); };
+  const go = () => { try { if (on) { sessionStorage.setItem('oc-nk', '1'); ['oc-cy', 'oc-cn', 'oc-aq', 'oc-sp', 'oc-mu', 'oc-sk', 'oc-lm', 'oc-retro'].forEach(k => sessionStorage.removeItem(k)); } else sessionStorage.removeItem('oc-nk'); sessionStorage.removeItem('oc-mu'); } catch (e) {} location.reload(); };
   if (calm) { go(); return; }
   nkBusy = true; const o = document.createElement('div'); o.className = 'nkov' + (on ? '' : ' off'); o.setAttribute('aria-hidden', 'true');
   const paw = '<svg viewBox="0 0 24 24"><ellipse cx="12" cy="16" rx="5.2" ry="4.4"/><ellipse cx="5.6" cy="10" rx="2.2" ry="2.8"/><ellipse cx="9.6" cy="6" rx="2.2" ry="2.9"/><ellipse cx="14.4" cy="6" rx="2.2" ry="2.9"/><ellipse cx="18.4" cy="10" rx="2.2" ry="2.8"/></svg>';
@@ -5816,7 +5841,7 @@ function nkGo(on) {
 let muBusy = false;
 function muGo(on) {
   if (muBusy) return; if (window.OC_SIMPLE) { toast('シンプル表示のあいだは使えません'); return; }
-  const go = () => { try { if (on) { sessionStorage.setItem('oc-mu', '1'); ['oc-cy', 'oc-cn', 'oc-aq', 'oc-sp', 'oc-nk', 'oc-sk', 'oc-retro'].forEach(k => sessionStorage.removeItem(k)); } else sessionStorage.removeItem('oc-mu'); } catch (e) {} location.reload(); };
+  const go = () => { try { if (on) { sessionStorage.setItem('oc-mu', '1'); ['oc-cy', 'oc-cn', 'oc-aq', 'oc-sp', 'oc-nk', 'oc-sk', 'oc-lm', 'oc-retro'].forEach(k => sessionStorage.removeItem(k)); } else sessionStorage.removeItem('oc-mu'); } catch (e) {} location.reload(); };
   if (calm) { go(); return; }
   muBusy = true; const o = document.createElement('div'); o.className = 'muov' + (on ? '' : ' off'); o.setAttribute('aria-hidden', 'true');
   o.innerHTML = `<i class="muovl"></i><div class="muovk"><svg viewBox="0 0 120 40"><circle cx="18" cy="20" r="14" fill="none" stroke="#c9a86e" stroke-width="5"/><circle cx="18" cy="20" r="5" fill="#c9a86e"/><path d="M32 17H110V23H32ZM88 23V34H96V23ZM100 23V30H106V23Z" fill="#c9a86e"/></svg></div><div class="muovt"><p>${on ? 'Cabinet of Curiosities' : 'Closing Time'}</p><small>${on ? '書斎の扉をあけます' : '閉館のお時間です'}</small></div>`;
@@ -5831,11 +5856,24 @@ function muGo(on) {
   ['pointerup', 'pointercancel', 'pointerleave', 'scroll'].forEach(k => addEventListener(k, () => { if (tm) stop(); }, {passive: true}));
   document.addEventListener('contextmenu', e => { if (e.target.closest('#ftE')) e.preventDefault(); }); }
 
+/* ---- 境界モードへの出入り（アドレスの最後に #liminal ／ #backrooms ／ #nowhere をつけて開く） ---- */
+let lmBusy = false;
+function lmGo(on) {
+  if (lmBusy) return; if (window.OC_SIMPLE) { toast('シンプル表示のあいだは使えません'); return; }
+  const go = () => { try { if (on) { sessionStorage.setItem('oc-lm', '1'); ['oc-cy', 'oc-cn', 'oc-aq', 'oc-sp', 'oc-nk', 'oc-mu', 'oc-sk', 'oc-retro'].forEach(k => sessionStorage.removeItem(k)); } else sessionStorage.removeItem('oc-lm'); } catch (e) {} location.reload(); };
+  if (calm) { go(); return; }
+  lmBusy = true; const o = document.createElement('div'); o.className = 'lmov'; o.setAttribute('aria-hidden', 'true');
+  if (!document.getElementById('lmovfont')) { const l = document.createElement('link'); l.id = 'lmovfont'; l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=DotGothic16&display=swap'; document.head.appendChild(l); }
+  o.innerHTML = `<div class="w"><div class="tb"><span>${on ? 'ダイヤルアップ接続 - liminal.net' : 'ログオフ'}</span><i>×</i></div><div class="bd"><i class="ic"></i><p>${on ? '接続しています……<br>ユーザー名とパスワードを確認しています。' : 'ログオフしています……<br>設定を保存しています。'}</p></div><div class="pb">${Array.from({length: 14}, (_, i) => `<b style="animation-delay:${(.5 + i * .075).toFixed(2)}s"></b>`).join('')}</div><p class="b">${on ? 'ようこそ、どこでもない場所へ。' : 'またね。'}</p></div>`;
+  document.body.appendChild(o); document.documentElement.style.overflow = 'hidden';
+  if (on) { sfx([[86, .08], [74, .08], [91, .06], [67, .12]], 'square'); setTimeout(() => { try { sfx([[96, .04], [60, .04], [93, .04], [64, .04], [98, .05], [57, .05], [95, .1]], 'sawtooth'); } catch (e) {} }, 600); } else sfx([[79, .1], [72, .1], [67, .25]], 'square');
+  setTimeout(go, 2300);
+}
 /* ---- 桜モードへの出入り（ふつうの見た目のとき、ときどき舞ってくる花びらをつかまえる） ---- */
 let skBusy = false;
 function skGo(on) {
   if (skBusy) return; if (window.OC_SIMPLE) { toast('シンプル表示のあいだは使えません'); return; }
-  const go = () => { try { if (on) { sessionStorage.setItem('oc-sk', '1'); ['oc-cy', 'oc-cn', 'oc-aq', 'oc-sp', 'oc-nk', 'oc-mu', 'oc-retro'].forEach(k => sessionStorage.removeItem(k)); } else sessionStorage.removeItem('oc-sk'); } catch (e) {} location.reload(); };
+  const go = () => { try { if (on) { sessionStorage.setItem('oc-sk', '1'); ['oc-cy', 'oc-cn', 'oc-aq', 'oc-sp', 'oc-nk', 'oc-mu', 'oc-lm', 'oc-retro'].forEach(k => sessionStorage.removeItem(k)); } else sessionStorage.removeItem('oc-sk'); } catch (e) {} location.reload(); };
   if (calm) { go(); return; }
   skBusy = true; const o = document.createElement('div'); o.className = 'skov' + (on ? '' : ' off'); o.setAttribute('aria-hidden', 'true');
   if (!document.getElementById('skovfont')) { const l = document.createElement('link'); l.id = 'skovfont'; l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Yuji+Syuku&display=swap&text=' + encodeURIComponent('桜ノ間またの花見に'); document.head.appendChild(l); }
@@ -5847,7 +5885,7 @@ function skGo(on) {
   if (on) { sfx([[69, .12], [76, .12], [81, .12], [88, .4]], 'triangle'); setTimeout(go, 2500); }
   else { sfx([[88, .12], [81, .12], [76, .12], [69, .4]], 'triangle'); setTimeout(go, 1900); }
 }
-{ let pt = null; const MODES = ['cy', 'cn', 'aq', 'sp', 'nk', 'mu', 'sk'];
+{ let pt = null; const MODES = ['cy', 'cn', 'aq', 'sp', 'nk', 'mu', 'sk', 'lm'];
   const can = () => !window.OC_SIMPLE && !skBusy && !document.hidden && !MODES.some(k => ROOT.classList.contains(k)) && !['abyss', 'shino', 'secret', 'debug'].includes(location.hash.slice(1) || 'home') && !document.querySelector('.muov,.nkov,.cyov,.cnov,.aqov,.spov');
   const spawn = () => { if (pt || !can()) return; pt = document.createElement('button'); pt.type = 'button'; pt.id = 'skpetal'; pt.setAttribute('aria-label', '舞ってきた桜の花びら');
     pt.style.cssText = `--x:${(8 + Math.random() * 70).toFixed(1)}vw;--dx:${(-80 + Math.random() * 200).toFixed(0)}px`; pt.innerHTML = '<i></i>';
@@ -5859,6 +5897,7 @@ function skGo(on) {
 const pages = {radio: radioPage, shino: shinoPage, diary: diaryPage, countdown: countdownPage, gacha: gachaPage, omikuji: kujiPage, mail: mailPage, debug: debugPage, abyss: abyssPage, favs: favsPage, collection: collectionPage, shindan: shindanPage, home, news: newsPage, talks: talksPage, chars: charsPage, worlds: worldsPage, relations: relPage, gallery: galPage, prompts: promptsPage, about: aboutPage, birthdays: birthdaysPage, compare: comparePage, secret: secretPage};
 let isHome = true, routed = false;
 function route(keep) {
+  if (/^#(liminal|backrooms|nowhere)$/i.test(location.hash)) { try { history.replaceState(null, '', location.pathname + location.search + '#home'); } catch (e) { location.hash = '#home'; } lmGo(!ROOT.classList.contains('lm')); }
   if (ro) { ro.disconnect(); ro = null; }
   closeLb(); menu(false);
   const h = location.hash.slice(1) || 'home';
@@ -6084,6 +6123,7 @@ if (ROOT.classList.contains('sp') && window.SP_INSTALL) { try { eval('(' + windo
 if (ROOT.classList.contains('nk') && window.NK_INSTALL) { try { eval('(' + window.NK_INSTALL + ')()'); } catch (e) { console.error(e); ROOT.classList.add('nkok'); } }
 if (ROOT.classList.contains('mu') && window.MU_INSTALL) { try { eval('(' + window.MU_INSTALL + ')()'); } catch (e) { console.error(e); ROOT.classList.add('muok'); } }
 if (ROOT.classList.contains('sk') && window.SK_INSTALL) { try { eval('(' + window.SK_INSTALL + ')()'); } catch (e) { console.error(e); ROOT.classList.add('skok'); } }
+if (ROOT.classList.contains('lm') && window.LM_INSTALL) { try { eval('(' + window.LM_INSTALL + ')()'); } catch (e) { console.error(e); ROOT.classList.add('lmok'); } }
 route();
 }
 </script>
