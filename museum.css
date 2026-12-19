@@ -414,3 +414,5 @@ html.mu:not(.mux) .muttl{white-space:normal!important;word-break:keep-all!import
 #muenv .env{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important;border-radius:0!important}
 #muenv .env::before,#muenv .env::after{display:none!important}
 #muenv .env{display:block!important}
+
+html.mu:not(.mux) .muoff2{margin:18px auto 6px;font-size:13px;padding:10px 26px}

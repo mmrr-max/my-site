@@ -86,6 +86,9 @@ window.NK_INSTALL = function () {
   try { auApply(); } catch (e) {}
   retro = () => toast('ネコウインドウモード中は使えません（フッターの黒猫を3回なでると戻れます）');
 
+  /* フッターにも出口（PCの広い画面ではメニューが出ないため） */
+  const ftx = document.querySelector('footer.ft');
+  if (ftx && !ftx.querySelector('.nkoff')) { const b = document.createElement('button'); b.type = 'button'; b.className = 'nkoff nkoff2'; b.textContent = '猫の窓をとじる（元の見た目）'; b.addEventListener('click', () => nkGo(false)); const n = document.getElementById('fnav'); if (n) n.after(b); else ftx.appendChild(b); }
   const mx = document.getElementById('menu');
   if (mx && !mx.querySelector('.nkoff')) { const b = document.createElement('button'); b.type = 'button'; b.className = 'nkoff'; b.textContent = '猫の窓をとじる（元の見た目）'; b.addEventListener('click', () => nkGo(false)); mx.appendChild(b); }
 

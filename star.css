@@ -380,3 +380,5 @@ html.sp:not(.spx) .cs .vis .bign{left:14px!important;top:14px!important;bottom:1
 
 /* 立ち絵がスクロールについてこないように */
 html.sp:not(.spx) .cs .vis{position:relative!important;top:auto!important}
+
+html.sp:not(.spx) .spoff2{margin:18px auto 6px;font-size:13px;padding:10px 26px}

@@ -76,6 +76,9 @@ window.MU_INSTALL = function () {
   try { auApply(); } catch (e) {}
   retro = () => toast('書斎モード中は使えません（フッターの館名を長押しで戻れます）');
 
+  /* フッターにも出口（PCの広い画面ではメニューが出ないため） */
+  const ftx = document.querySelector('footer.ft');
+  if (ftx && !ftx.querySelector('.muoff')) { const b = document.createElement('button'); b.type = 'button'; b.className = 'muoff muoff2'; b.textContent = '書斎の灯りを消す（元の見た目）'; b.addEventListener('click', () => muGo(false)); const n = document.getElementById('fnav'); if (n) n.after(b); else ftx.appendChild(b); }
   const mx = document.getElementById('menu');
   if (mx && !mx.querySelector('.muoff')) { const b = document.createElement('button'); b.type = 'button'; b.className = 'muoff'; b.textContent = '書斎の灯りを消す（元の見た目）'; b.addEventListener('click', () => muGo(false)); mx.appendChild(b); }
 

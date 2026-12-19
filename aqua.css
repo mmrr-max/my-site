@@ -479,3 +479,5 @@ html.aq:not(.aqx) .cs .vis::before{animation:none!important}
 
 /* 立ち絵がスクロールについてこないように */
 html.aq:not(.aqx) .cs .vis{position:relative!important;top:auto!important}
+
+html.aq:not(.aqx) .aqoff2{margin:18px auto 6px;font-size:13px;padding:10px 26px}

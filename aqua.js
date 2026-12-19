@@ -84,6 +84,9 @@ window.AQ_INSTALL = function () {
   retro = () => toast('水槽モード中は使えません（月齢を5回タップで戻れます）');
 
   /* メニューに「水面へ戻る」 */
+  /* フッターにも出口（PCの広い画面ではメニューが出ないため） */
+  const ftx = document.querySelector('footer.ft');
+  if (ftx && !ftx.querySelector('.aqoff')) { const b = document.createElement('button'); b.type = 'button'; b.className = 'aqoff aqoff2'; b.textContent = '水面へ戻る（元の見た目）'; b.addEventListener('click', () => aqGo(false)); const n = document.getElementById('fnav'); if (n) n.after(b); else ftx.appendChild(b); }
   const mx = document.getElementById('menu');
   if (mx && !mx.querySelector('.aqoff')) { const b = document.createElement('button'); b.type = 'button'; b.className = 'aqoff'; b.textContent = '水面へ戻る（元の見た目）'; b.addEventListener('click', () => aqGo(false)); mx.appendChild(b); }
 

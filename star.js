@@ -83,6 +83,9 @@ window.SP_INSTALL = function () {
   try { auApply(); } catch (e) {}
   retro = () => toast('星空モード中は使えません（検索欄に「ほしぞら」で戻れます）');
 
+  /* フッターにも出口（PCの広い画面ではメニューが出ないため） */
+  const ftx = document.querySelector('footer.ft');
+  if (ftx && !ftx.querySelector('.spoff')) { const b = document.createElement('button'); b.type = 'button'; b.className = 'spoff spoff2'; b.textContent = '地上へ戻る（元の見た目）'; b.addEventListener('click', () => spGo(false)); const n = document.getElementById('fnav'); if (n) n.after(b); else ftx.appendChild(b); }
   const mx = document.getElementById('menu');
   if (mx && !mx.querySelector('.spoff')) { const b = document.createElement('button'); b.type = 'button'; b.className = 'spoff'; b.textContent = '地上へ戻る（元の見た目）'; b.addEventListener('click', () => spGo(false)); mx.appendChild(b); }
 

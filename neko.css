@@ -371,3 +371,5 @@ html.nk:not(.nkx) .nkfold .nkear.l{left:11%}html.nk:not(.nkx) .nkfold .nkear.r{r
 html.nk:not(.nkx) .nkws a:hover .nkfold{filter:drop-shadow(2px 0 0 #1b1820) drop-shadow(-2px 0 0 #1b1820) drop-shadow(0 2px 0 #1b1820) drop-shadow(0 -2px 0 #1b1820) drop-shadow(0 12px 16px rgba(27,24,32,.22))}
 /* セリフが出ても立ち絵を横に動かさない */
 html.nk:not(.nkx) .vis.talking .fg{translate:none!important}
+
+html.nk:not(.nkx) .nkoff2{margin:18px auto 6px;font-size:13px;padding:10px 26px;background:#fbf6ef!important;color:#1e1b22!important}
