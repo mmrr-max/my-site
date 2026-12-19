@@ -5651,7 +5651,7 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-mash
   if (c) { const t = `【${c.name}へ】`; try { navigator.clipboard.writeText(t).then(() => toast(`「${t}」をコピーしました。本文の最初に貼りつけてね`)).catch(() => {}); } catch (x) {} }
   window.open(u, '_blank', 'noopener'); });
 { const _ab = aboutPage; aboutPage = () => { const h = _ab(), u = MASH(); if (!u) return h;
-  const box = `<a class="mashb" href="${esc(u)}" target="_blank" rel="noopener"><i></i><span><b>マシュマロ</b><small>不具合や質問等こちらに</small></span><em>→</em></a>`;
+  const box = `<a class="mashb" href="${esc(u)}" target="_blank" rel="noopener"><i></i><span><b>マシュマロ</b><small>不具合等こちらに</small></span><em>→</em></a>`;
   return h.replace('<div class="links">', `<div class="links">${box}`); }; }
 /* デバッグ */
 document.addEventListener('click', e => { const b = e.target.closest('[data-dbx]'); if (!b) return; const k = b.dataset.dbx;
