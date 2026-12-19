@@ -83,6 +83,9 @@ window.SK_INSTALL = function () {
   try { auApply(); } catch (e) {}
   retro = () => toast('桜モード中は使えません（メニューのいちばん下から戻れます）');
 
+  /* フッターにも出口（PCの広い画面ではメニューが出ないため） */
+  const ft = document.querySelector('footer.ft');
+  if (ft && !ft.querySelector('.skoff')) { const b = document.createElement('button'); b.type = 'button'; b.className = 'skoff skoff2'; b.textContent = '桜の間をでる（元の見た目）'; b.addEventListener('click', () => skGo(false)); const n = document.getElementById('fnav'); if (n) n.after(b); else ft.appendChild(b); }
   const mx = document.getElementById('menu');
   if (mx && !mx.querySelector('.skoff')) { const b = document.createElement('button'); b.type = 'button'; b.className = 'skoff'; b.textContent = '桜の間をでる（元の見た目）'; b.addEventListener('click', () => skGo(false)); mx.appendChild(b); }
 

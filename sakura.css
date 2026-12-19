@@ -72,6 +72,8 @@ html.sk:not(.skx) .menu .x{border-color:var(--sks)!important;color:var(--sks)}
 .skoff{display:none}
 html.sk:not(.skx) .skoff{display:block;margin:26px auto 0;padding:12px 30px;border:1px solid var(--skv);border-radius:0;background:none;color:var(--skv);font:600 14px var(--skf);letter-spacing:.2em;cursor:pointer}
 html.sk:not(.skx) .skoff:hover{background:var(--skv);color:#fff}
+html.sk:not(.skx) .skoff2{margin:18px auto 6px;border-color:#d98a9e;color:#f3c6d1;font-size:13px;padding:10px 26px}
+html.sk:not(.skx) .skoff2:hover{background:#c4473a;border-color:#c4473a;color:#fff}
 
 /* ---------- 和紙の区画 ---------- */
 html.sk:not(.skx) #app{min-height:100svh}
