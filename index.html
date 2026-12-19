@@ -1319,7 +1319,8 @@ html.april .kvt h1{display:inline-block;transform:rotate(180deg)}
 .vbub::after{left:auto!important;right:-8px;bottom:auto!important;top:14px;translate:none!important;rotate:45deg;border-left:0!important;border-bottom:0!important;border-top:1.5px solid var(--cc,var(--accent));border-right:1.5px solid var(--cc,var(--accent))}
 @media(max-width:600px){.vbub{font-size:13.5px;padding:9px 12px}}
 .vis .fg{transition:translate .45s cubic-bezier(.3,.9,.3,1)}
-.vis.talking .fg{translate:var(--shift,0) 0!important}
+/* セリフが出ても立ち絵は動かさない（どのモードも同じ） */
+.vis.talking .fg{translate:none!important}
 </style>
 <style>
 /* 修道院：聖堂の扉がひらく */
@@ -3773,7 +3774,7 @@ function charLines(c, label) {
   return [...own, ...cat, ...tk].map(t => String(t).replace(/^[表裏]/, '').replace(/^「([\s\S]*)」$/, '$1')).filter(Boolean);
 }
 let speakT = null, lastSay = '';
-/* 吹き出しは立ち絵の左側。すき間が足りないときは立ち絵を少し右へずらして、重ならないようにする */
+/* 吹き出しは立ち絵の左側。すき間が足りないときは、立ち絵は動かさずに吹き出しを少し立ち絵に重ねる */
 function figRect(f) {
   const r = f.getBoundingClientRect(); let iw = 0, ih = 0;
   if (f.tagName === 'IMG') { iw = f.naturalWidth; ih = f.naturalHeight; } else if (f.viewBox && f.viewBox.baseVal) { iw = f.viewBox.baseVal.width; ih = f.viewBox.baseVal.height; }
