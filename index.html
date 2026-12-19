@@ -4809,16 +4809,17 @@ function scareRoute(h) { const hr = new Date().getHours(); if (hr < 4 && Math.ra
 
 /* ---- はじめて来た人に、おどろかす演出のON／OFFを聞く ---- */
 function scareAsk(force) {
-  if (!force && (calm || FX3().scare === false || LS.get('oc-scare-asked', false))) return;
+  if (!force && (calm || LS.get('oc-scare-asked', false))) return;
+  const noJS = FX3().scare === false; /* ジャンプスケアをオフにしているときは、その話と選択肢を出さない */
   if (document.querySelector('#op, .rgame, #memeop, #bdop')) { setTimeout(() => scareAsk(force), 700); return; }
   if (document.querySelector('.swarn')) return;
   const o = document.createElement('div'); o.className = 'swarn'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-labelledby', 'swt');
   o.innerHTML = `<div class="swc"><i class="swi" aria-hidden="true">!</i><h2 id="swt">ご注意</h2>
-    <p>このサイトには、<b>急に大きな音と怖い絵が出る演出</b>（ジャンプスケア）や、<b>不気味な演出</b>がふくまれています。</p>
+    <p>このサイトには、${noJS ? '' : '<b>急に大きな音と怖い絵が出る演出</b>（ジャンプスケア）や、'}<b>不気味な演出</b>がふくまれています。</p>
     <p class="sws">苦手な方は、下から選んでください。</p>
-    <div class="swb"><button data-sw="on">すべて見る<small>ホラー演出もジャンプスケアも、そのまま楽しむ</small></button><button data-sw="noscare">ジャンプスケアだけ止める<small>不気味な演出は残して、急に驚かすものだけ出さない</small></button><button data-sw="nohorror">ホラー要素をすべて止める<small>怖い演出・不気味な演出を、いっさい出さない</small></button><button data-sw="simple">演出をすべて止める<small>プロンプトや設定を見るだけの方に。動き・音・隠し要素なしの、ふつうのサイトになります</small></button></div>
+    <div class="swb"><button data-sw="on">すべて見る<small>${noJS ? 'ホラー演出を、そのまま楽しむ' : 'ホラー演出もジャンプスケアも、そのまま楽しむ'}</small></button>${noJS ? '' : '<button data-sw="noscare">ジャンプスケアだけ止める<small>不気味な演出は残して、急に驚かすものだけ出さない</small></button>'}<button data-sw="nohorror">ホラー要素をすべて止める<small>怖い演出・不気味な演出を、いっさい出さない</small></button><button data-sw="simple">演出をすべて止める<small>プロンプトや設定を見るだけの方に。動き・音・隠し要素なしの、ふつうのサイトになります</small></button></div>
     <p class="swn">あとから、ページの一番下のボタンで変えられます。</p></div>`;
-  document.body.appendChild(o); document.documentElement.style.overflow = 'hidden'; o.querySelector('[data-sw="noscare"]').focus({preventScroll: true});
+  document.body.appendChild(o); document.documentElement.style.overflow = 'hidden'; (o.querySelector('[data-sw="noscare"]') || o.querySelector('[data-sw="on"]')).focus({preventScroll: true});
   o.addEventListener('click', e => { const b = e.target.closest('[data-sw]'); if (!b) return;
     if (b.dataset.sw === 'simple') { LS.set('oc-scare-asked', true); simpleSet(true); return; }
     setHorror(b.dataset.sw); LS.set('oc-scare-asked', true);
