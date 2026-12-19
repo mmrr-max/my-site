@@ -341,3 +341,6 @@ html.sk:not(.skx) .vis.talking .fg{translate:none!important}
 }
 html.lite #skbg .sg{display:none}
 @media (prefers-reduced-motion:reduce){html.sk:not(.skx) .skk *,#skbg *,html.sk:not(.skx) .sksi,html.sk:not(.skx) .skmado2{animation:none!important}}
+
+/* 世界観カードの立ち絵が縮まないように（横幅に合わせて縮むのを止める） */
+html.sk:not(.skx) .skwf .fg{flex:none!important;height:220%!important;width:auto!important;max-width:none!important;max-height:none!important;object-fit:contain!important}

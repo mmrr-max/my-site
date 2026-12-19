@@ -481,3 +481,6 @@ html.aq:not(.aqx) .cs .vis::before{animation:none!important}
 html.aq:not(.aqx) .cs .vis{position:relative!important;top:auto!important}
 
 html.aq:not(.aqx) .aqoff2{margin:18px auto 6px;font-size:13px;padding:10px 26px}
+
+/* 世界観カードの立ち絵が縮まないように */
+html.aq:not(.aqx) .aqwf .fg{flex:none!important;height:180%!important;width:auto!important;max-width:none!important;max-height:none!important}

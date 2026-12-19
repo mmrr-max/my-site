@@ -373,3 +373,6 @@ html.nk:not(.nkx) .nkws a:hover .nkfold{filter:drop-shadow(2px 0 0 #1b1820) drop
 html.nk:not(.nkx) .vis.talking .fg{translate:none!important}
 
 html.nk:not(.nkx) .nkoff2{margin:18px auto 6px;font-size:13px;padding:10px 26px;background:#fbf6ef!important;color:#1e1b22!important}
+
+/* 世界観カードの立ち絵が縮まないように（横幅に合わせて縮むのを止める） */
+html.nk:not(.nkx) .nkwf .fg{flex:none!important;height:180%!important;width:auto!important;max-width:none!important;max-height:none!important;object-fit:contain!important}

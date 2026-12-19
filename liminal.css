@@ -384,3 +384,6 @@ html.lm:not(.lmx) .vis.talking .fg{translate:none!important}
 }
 html.lite #lmvhs .gr,html.lite #lmbg .haze{display:none}
 @media (prefers-reduced-motion:reduce){html.lm:not(.lmx) .lmk *,html.lm:not(.lmx) .lmtick span,html.lm:not(.lmx) .lmsv .lp2,html.lm:not(.lmx) .cc .nw{animation:none!important}}
+
+/* 世界観カードの立ち絵が縮まないように（横幅に合わせて縮むのを止める） */
+html.lm:not(.lmx) .lmwf .fg{flex:none!important;height:230%!important;width:auto!important;max-width:none!important;max-height:none!important;object-fit:contain!important}
